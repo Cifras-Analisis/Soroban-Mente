@@ -187,6 +187,13 @@
   .secbtn small { font-size: .95rem; font-weight: bold; opacity: .9; }
   .secbtn[data-sec="soroban"] { background: linear-gradient(160deg, #F77F00, #E63946); }
   .secbtn[data-sec="cog"] { background: linear-gradient(160deg, #6A4C93, #1f5f96); }
+  /* Pantalla de inicio: elegir entre Soroban y Mente y AR Soroban */
+  .appbtn[data-app="sm"] { background: linear-gradient(160deg, #F77F00, #E63946); }
+  .appbtn[data-app="ar"] { background: linear-gradient(160deg, #12082a, #7a1fa2 60%, #19a6c9); }
+  .appbtn small { max-width: 240px; text-align: center; }
+  body.th .appbtn .secemo { display: block; grid-row: 1 / span 3; font-size: 3.4rem; }
+  body.th .appbtn small { text-align: left; }
+  .appback { align-self: flex-start; font-size: .85rem; padding: 6px 12px; opacity: .85; }
   .hlink { border: 0; cursor: pointer; background: rgba(255,255,255,.85); color: #1f5f96; font: inherit; font-weight: bold;
     padding: 8px 16px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
   .hubhead { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -1446,7 +1453,15 @@
   <div id="home">
     <div class="hbox">
       <h1 class="htitle">🧮 Soroban <span>y</span> 🧠 Mente</h1>
+      <div id="homeApp" class="hbox hidden">
+        <h2>¿Dónde quieres seguir?</h2>
+        <div class="secs">
+          <button class="secbtn appbtn" data-app="sm"><span class="secemo">🧮</span><b>Soroban y Mente</b><small>Estudio, juegos de soroban y desarrollo cognitivo</small></button>
+          <button class="secbtn appbtn" data-app="ar"><span class="secemo">🕶️</span><b>AR Soroban</b><small>Soroban con la cámara: mueve las cuentas con los dedos</small></button>
+        </div>
+      </div>
       <div id="homeUsers" class="hbox">
+        <button class="hlink appback" id="appBack">⬅ Cambiar de app</button>
         <h2>¿Quién va a jugar?</h2>
         <div class="ulist" id="uList"></div>
         <div class="uform hidden" id="uForm">
@@ -6923,14 +6938,14 @@
 
   function homeShow(screen) {
     el('home').classList.remove('hidden');
-    ['homeUsers', 'homeSections', 'homeHub', 'homeStats', 'homeSettings', 'homeArcade'].forEach(id => el(id).classList.toggle('hidden', id !== screen));
+    ['homeApp', 'homeUsers', 'homeSections', 'homeHub', 'homeStats', 'homeSettings', 'homeArcade'].forEach(id => el(id).classList.toggle('hidden', id !== screen));
     // El menú de Soroban juegos tiene su propia estética arcade y su música
     document.body.classList.toggle('arcade', screen === 'homeArcade');
     audio.setMuted(screen === 'homeArcade');
     if (screen === 'homeArcade') { renderArcade(); arcMusic.menu(); } else arcMusic.stop();
     if (screen === 'homeSettings') { renderThemes(); turnUI(); }
     // Botón de la esquina para volver a escoger perfil (no hace falta en la propia pantalla de perfiles)
-    el('profileBtn').classList.toggle('hidden', screen === 'homeUsers' || !cur);
+    el('profileBtn').classList.toggle('hidden', screen === 'homeUsers' || screen === 'homeApp' || !cur);
     if (cur) el('profileAv').textContent = cur.avatar;
     if (screen === 'homeStats') pgRender();
     if (screen === 'homeUsers') renderUsers();
@@ -7143,7 +7158,13 @@
     homeShow('homeSections');
   }
 
-  document.querySelectorAll('.secbtn').forEach(b => b.addEventListener('click', () => renderHub(b.dataset.sec)));
+  document.querySelectorAll('.secbtn[data-sec]').forEach(b => b.addEventListener('click', () => renderHub(b.dataset.sec)));
+  // Al iniciar se elige la app: Soroban y Mente sigue aquí; AR Soroban está en la carpeta ar/ del mismo sitio
+  const AR_APP = 'ar/index.html';
+  document.querySelectorAll('.appbtn').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.app === 'ar') location.href = AR_APP; else homeShow('homeUsers');
+  }));
+  el('appBack').addEventListener('click', () => homeShow('homeApp'));
   el('hubBack').addEventListener('click', () => hubSub ? renderHub(curSec) : homeShow('homeSections'));
   el('arcBack').addEventListener('click', () => { arcSfx.select(); if (arcSub) { arcSub = null; renderArcade(); animIn(el('arcGrid')); } else renderHub('soroban'); });
   // Salir de un juego arcade a su menú de juegos (Solo o Battle, según el juego)
@@ -8943,7 +8964,7 @@
   if (ctlM) {
     if (ctlM[3]) try { linkTurn = JSON.parse(unb64u(ctlM[3])); } catch (e) { }
     ctlBoot(ctlM[1].toUpperCase(), +ctlM[2]);
-  } else homeShow('homeUsers');
+  } else homeShow('homeApp');
   fit();
   const ro = new ResizeObserver(fit);
   ro.observe(wrap);

@@ -1,0 +1,29 @@
+{
+  "name": "AR Soroban",
+  "short_name": "AR Soroban",
+  "description": "Soroban en realidad aumentada: mueve las cuentas con los dedos.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e142e",
+  "theme_color": "#0e142e",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
