@@ -387,8 +387,8 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 #introShow{width:min(210px,26vh);height:min(210px,26vh)}
 #startBtn{font-family:var(--pix);font-size:clamp(.9rem,2vw,1.25rem);letter-spacing:2px;padding:18px 40px;margin-top:4px;animation:popIn .3s steps(3) 1.7s both}
 @keyframes popIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
-#appSwitch{text-decoration:none;opacity:.75}
-#appSwitch:hover{opacity:1}
+.app-switch{text-decoration:none;opacity:.75}
+.app-switch:hover{opacity:1}
 .press{z-index:56;font-size:.7rem;color:var(--ui-accent);text-shadow:2px 2px 0 var(--ink);animation:popIn .3s steps(3) 1.9s both,blink 1s steps(1) 2.2s infinite}
 @keyframes blink{50%{opacity:0}}
 
@@ -597,7 +597,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 
 <!-- Intro: animacion arcade; START abre los usuarios -->
 <div id="intro" class="screen on">
-  <a id="appSwitch" class="back-btn" href="../soroban-interactivo.html" title="Volver a elegir entre Soroban y Mente y AR Soroban">⬅ CAMBIAR DE APP</a>
+  <a id="appSwitch" class="back-btn app-switch" href="../soroban-interactivo.html" title="Volver a elegir entre Soroban y Mente y AR Soroban">⬅ CAMBIAR DE APP</a>
   <div id="introLogo" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 9" shape-rendering="crispEdges" role="img" aria-label="Gafas pixel de AR Soroban"><rect x="0" y="0" width="26" height="1" fill="#070b16"/><rect x="0" y="1" width="1" height="1" fill="#070b16"/><rect x="1" y="1" width="24" height="1" fill="#6a8fd4"/><rect x="25" y="1" width="1" height="1" fill="#070b16"/><rect x="0" y="2" width="1" height="1" fill="#070b16"/><rect x="1" y="2" width="2" height="1" fill="#3f63a8"/><rect x="3" y="2" width="8" height="1" fill="#0a0e1a"/><rect x="11" y="2" width="4" height="1" fill="#3f63a8"/><rect x="15" y="2" width="8" height="1" fill="#0a0e1a"/><rect x="23" y="2" width="2" height="1" fill="#3f63a8"/><rect x="25" y="2" width="1" height="1" fill="#070b16"/><rect x="0" y="3" width="2" height="1" fill="#070b16"/><rect x="2" y="3" width="1" height="1" fill="#3f63a8"/><rect x="3" y="3" width="1" height="1" fill="#0a0e1a"/><rect x="4" y="3" width="2" height="1" fill="#a9c4f2"/><rect x="6" y="3" width="5" height="1" fill="#0a0e1a"/><rect x="11" y="3" width="1" height="1" fill="#3f63a8"/><rect x="12" y="3" width="2" height="1" fill="#070b16"/><rect x="14" y="3" width="1" height="1" fill="#3f63a8"/><rect x="15" y="3" width="1" height="1" fill="#0a0e1a"/><rect x="16" y="3" width="2" height="1" fill="#a9c4f2"/><rect x="18" y="3" width="5" height="1" fill="#0a0e1a"/><rect x="23" y="3" width="1" height="1" fill="#3f63a8"/><rect x="24" y="3" width="2" height="1" fill="#070b16"/><rect x="1" y="4" width="1" height="1" fill="#070b16"/><rect x="2" y="4" width="1" height="1" fill="#3f63a8"/><rect x="3" y="4" width="2" height="1" fill="#0a0e1a"/><rect x="5" y="4" width="2" height="1" fill="#a9c4f2"/><rect x="7" y="4" width="4" height="1" fill="#0a0e1a"/><rect x="11" y="4" width="1" height="1" fill="#3f63a8"/><rect x="12" y="4" width="2" height="1" fill="#070b16"/><rect x="14" y="4" width="1" height="1" fill="#3f63a8"/><rect x="15" y="4" width="2" height="1" fill="#0a0e1a"/><rect x="17" y="4" width="2" height="1" fill="#a9c4f2"/><rect x="19" y="4" width="4" height="1" fill="#0a0e1a"/><rect x="23" y="4" width="1" height="1" fill="#3f63a8"/><rect x="24" y="4" width="1" height="1" fill="#070b16"/><rect x="1" y="5" width="1" height="1" fill="#070b16"/><rect x="2" y="5" width="1" height="1" fill="#3f63a8"/><rect x="3" y="5" width="8" height="1" fill="#0a0e1a"/><rect x="11" y="5" width="1" height="1" fill="#3f63a8"/><rect x="12" y="5" width="2" height="1" fill="#070b16"/><rect x="14" y="5" width="1" height="1" fill="#3f63a8"/><rect x="15" y="5" width="8" height="1" fill="#0a0e1a"/><rect x="23" y="5" width="1" height="1" fill="#3f63a8"/><rect x="24" y="5" width="1" height="1" fill="#070b16"/><rect x="1" y="6" width="2" height="1" fill="#070b16"/><rect x="3" y="6" width="1" height="1" fill="#3f63a8"/><rect x="4" y="6" width="6" height="1" fill="#0a0e1a"/><rect x="10" y="6" width="1" height="1" fill="#3f63a8"/><rect x="11" y="6" width="4" height="1" fill="#070b16"/><rect x="15" y="6" width="1" height="1" fill="#3f63a8"/><rect x="16" y="6" width="6" height="1" fill="#0a0e1a"/><rect x="22" y="6" width="1" height="1" fill="#3f63a8"/><rect x="23" y="6" width="2" height="1" fill="#070b16"/><rect x="2" y="7" width="2" height="1" fill="#070b16"/><rect x="4" y="7" width="6" height="1" fill="#3f63a8"/><rect x="10" y="7" width="2" height="1" fill="#070b16"/><rect x="14" y="7" width="2" height="1" fill="#070b16"/><rect x="16" y="7" width="6" height="1" fill="#3f63a8"/><rect x="22" y="7" width="2" height="1" fill="#070b16"/><rect x="3" y="8" width="8" height="1" fill="#070b16"/><rect x="15" y="8" width="8" height="1" fill="#070b16"/></svg></div>
   <h1 id="introTitle" class="title neon">AR SOROBAN</h1>
   <div id="introShow"></div>
@@ -608,6 +608,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 
 <!-- Usuarios -->
 <div id="userScreen" class="screen">
+  <a id="appSwitchUser" class="back-btn app-switch" href="../soroban-interactivo.html" title="Volver a elegir entre Soroban y Mente y AR Soroban">⬅ CAMBIAR DE APP</a>
   <div class="panel">
     <h2>¿Quién juega?</h2>
     <div id="userList"></div>
@@ -622,6 +623,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 
 <!-- Menu principal -->
 <div id="menu" class="screen">
+  <a id="appSwitchMenu" class="back-btn app-switch" href="../soroban-interactivo.html" title="Volver a elegir entre Soroban y Mente y AR Soroban">⬅ CAMBIAR DE APP</a>
   <div class="menu-head"><span id="menuUser" class="chip"></span><span id="menuPoints" class="chip pts"></span></div>
   <div class="menu-brand"><div class="logo small"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 9" shape-rendering="crispEdges" role="img" aria-label="Gafas pixel de AR Soroban"><rect x="0" y="0" width="26" height="1" fill="#070b16"/><rect x="0" y="1" width="1" height="1" fill="#070b16"/><rect x="1" y="1" width="24" height="1" fill="#6a8fd4"/><rect x="25" y="1" width="1" height="1" fill="#070b16"/><rect x="0" y="2" width="1" height="1" fill="#070b16"/><rect x="1" y="2" width="2" height="1" fill="#3f63a8"/><rect x="3" y="2" width="8" height="1" fill="#0a0e1a"/><rect x="11" y="2" width="4" height="1" fill="#3f63a8"/><rect x="15" y="2" width="8" height="1" fill="#0a0e1a"/><rect x="23" y="2" width="2" height="1" fill="#3f63a8"/><rect x="25" y="2" width="1" height="1" fill="#070b16"/><rect x="0" y="3" width="2" height="1" fill="#070b16"/><rect x="2" y="3" width="1" height="1" fill="#3f63a8"/><rect x="3" y="3" width="1" height="1" fill="#0a0e1a"/><rect x="4" y="3" width="2" height="1" fill="#a9c4f2"/><rect x="6" y="3" width="5" height="1" fill="#0a0e1a"/><rect x="11" y="3" width="1" height="1" fill="#3f63a8"/><rect x="12" y="3" width="2" height="1" fill="#070b16"/><rect x="14" y="3" width="1" height="1" fill="#3f63a8"/><rect x="15" y="3" width="1" height="1" fill="#0a0e1a"/><rect x="16" y="3" width="2" height="1" fill="#a9c4f2"/><rect x="18" y="3" width="5" height="1" fill="#0a0e1a"/><rect x="23" y="3" width="1" height="1" fill="#3f63a8"/><rect x="24" y="3" width="2" height="1" fill="#070b16"/><rect x="1" y="4" width="1" height="1" fill="#070b16"/><rect x="2" y="4" width="1" height="1" fill="#3f63a8"/><rect x="3" y="4" width="2" height="1" fill="#0a0e1a"/><rect x="5" y="4" width="2" height="1" fill="#a9c4f2"/><rect x="7" y="4" width="4" height="1" fill="#0a0e1a"/><rect x="11" y="4" width="1" height="1" fill="#3f63a8"/><rect x="12" y="4" width="2" height="1" fill="#070b16"/><rect x="14" y="4" width="1" height="1" fill="#3f63a8"/><rect x="15" y="4" width="2" height="1" fill="#0a0e1a"/><rect x="17" y="4" width="2" height="1" fill="#a9c4f2"/><rect x="19" y="4" width="4" height="1" fill="#0a0e1a"/><rect x="23" y="4" width="1" height="1" fill="#3f63a8"/><rect x="24" y="4" width="1" height="1" fill="#070b16"/><rect x="1" y="5" width="1" height="1" fill="#070b16"/><rect x="2" y="5" width="1" height="1" fill="#3f63a8"/><rect x="3" y="5" width="8" height="1" fill="#0a0e1a"/><rect x="11" y="5" width="1" height="1" fill="#3f63a8"/><rect x="12" y="5" width="2" height="1" fill="#070b16"/><rect x="14" y="5" width="1" height="1" fill="#3f63a8"/><rect x="15" y="5" width="8" height="1" fill="#0a0e1a"/><rect x="23" y="5" width="1" height="1" fill="#3f63a8"/><rect x="24" y="5" width="1" height="1" fill="#070b16"/><rect x="1" y="6" width="2" height="1" fill="#070b16"/><rect x="3" y="6" width="1" height="1" fill="#3f63a8"/><rect x="4" y="6" width="6" height="1" fill="#0a0e1a"/><rect x="10" y="6" width="1" height="1" fill="#3f63a8"/><rect x="11" y="6" width="4" height="1" fill="#070b16"/><rect x="15" y="6" width="1" height="1" fill="#3f63a8"/><rect x="16" y="6" width="6" height="1" fill="#0a0e1a"/><rect x="22" y="6" width="1" height="1" fill="#3f63a8"/><rect x="23" y="6" width="2" height="1" fill="#070b16"/><rect x="2" y="7" width="2" height="1" fill="#070b16"/><rect x="4" y="7" width="6" height="1" fill="#3f63a8"/><rect x="10" y="7" width="2" height="1" fill="#070b16"/><rect x="14" y="7" width="2" height="1" fill="#070b16"/><rect x="16" y="7" width="6" height="1" fill="#3f63a8"/><rect x="22" y="7" width="2" height="1" fill="#070b16"/><rect x="3" y="8" width="8" height="1" fill="#070b16"/><rect x="15" y="8" width="8" height="1" fill="#070b16"/></svg></div><h1 class="menu-title title neon">AR SOROBAN</h1></div>
   <div class="menu-main">
@@ -1885,13 +1887,25 @@ function leaveGame(){
   showMenu();
 }
 // ---------- Puño sobre la pista ----------
-// Puño: las puntas del indice y de al menos otros dos dedos quedan mas cerca de la muneca que su articulacion media.
+// Puño: las puntas del indice y de al menos otros dos dedos quedan mas cerca de la muneca que su articulacion media,
+// y el pulgar y el indice quedan recogidos junto a la palma. Al usar el soroban se doblan el medio, el anular y el
+// menique y el indice se curva hacia abajo para empujar, pero el pulgar (o el indice) apunta lejos de la palma:
+// eso no es puño (captura de la profesora, 2026-12-10: el anillo del puño tapaba la columna del pulgar).
+const FIST_THUMB_REACH=.8,FIST_INDEX_REACH=.75;
 function isFist(lm){
-  const w=lm[0],d=i=>Math.hypot(lm[i].x-w.x,lm[i].y-w.y);
+  // En pixeles del video para que ancho y alto pesen igual
+  const vw=video.videoWidth||1280,vh=video.videoHeight||720,P=i=>({x:lm[i].x*vw,y:lm[i].y*vh});
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),w=P(0),d=i=>dist(P(i),w);
   if(!(d(8)<d(6)))return false;
   let folded=0;
   for(const[tip,pip]of[[8,6],[12,10],[16,14],[20,18]])if(d(tip)<d(pip))folded++;
-  return folded>=3;
+  if(folded<3)return false;
+  const palm=dist(w,P(9));
+  if(!palm)return false;
+  let cx=0,cy=0;
+  for(const i of[0,5,9,13,17]){const q=P(i);cx+=q.x/5;cy+=q.y/5}
+  const reach=i=>dist(P(i),{x:cx,y:cy})/palm;
+  return reach(4)<FIST_THUMB_REACH&&reach(8)<FIST_INDEX_REACH;
 }
 
 function palmPoint(lm){

@@ -575,6 +575,140 @@
   .sclives { font-size: 1.2rem; letter-spacing: 2px; }
   #fall .scstats { color: #12324f; text-shadow: 0 0 6px rgba(255,255,255,.9); }
   #fall .scmsg { color: #12324f; text-shadow: 0 0 6px rgba(255,255,255,.9); font-size: .95rem; }
+  /* Memory Soroban: sorobanes que cruzan de derecha a izquierda; luego casillas para escribir sus números */
+  #memo { position: relative; z-index: 5; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #memo .spanel { background: rgba(20,60,110,.9); border-color: #FFC300; }
+  .mmstage { height: calc(100vh - 265px); min-height: 240px; cursor: default; }
+  .mmq { position: absolute; inset: 0; display: grid; place-items: center; font-size: 7rem; font-weight: 900; color: rgba(44,116,179,.35); }
+  .mmshow { position: absolute; inset: 0; display: flex; gap: 22px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px; }
+  .mmshow figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: scrIn .35s both; }
+  .mmshow svg { height: min(150px, 30vh); width: auto; }
+  .mmshow figcaption { font-weight: 900; font-size: 1.4rem; color: #12324f; }
+  .mmshow figure.ok figcaption { color: #1d9b50; }
+  .mmshow figure.miss figcaption { color: #E63946; }
+  .mmshow figure.miss svg { outline: 4px solid #E63946; outline-offset: 2px; }
+  .mminput { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .mmboxes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .mmboxes input { width: 110px; font: inherit; font-size: 1.15rem; font-weight: bold; text-align: center; padding: 4px 8px; border-radius: 10px;
+    border: 3px solid #2c74b3; outline: none; letter-spacing: 2px; }
+  .mmboxes input.ok { border-color: #1d9b50; background: #e6ffef; }
+  .mmboxes input.bad { border-color: #E63946; background: #ffe9ea; animation: badcell .45s ease; }
+  .mminput .next { margin-top: 0; font-size: .85rem; padding: 5px 12px; }
+  #memo .mmstats, #memo .mmmsg { color: #12324f; text-shadow: 0 0 6px rgba(255,255,255,.9); }
+  #memo .mmmsg { font-size: .95rem; }
+  body.arcade #memo .mmstats, body.arcade #memo .mmmsg { color: var(--ax-c) !important; text-shadow: none !important; }
+  body.arcade #memo .spanel { border-radius: 0 !important; background: rgba(18,8,42,.95) !important; border: 4px solid var(--ax-c) !important; padding: 12px 16px; }
+  body.arcade .mmq { color: rgba(25,240,255,.25); font-family: 'DePixel', 'Pixelify Sans', monospace; }
+  body.arcade .mmshow figcaption { color: var(--ax-y); font-family: 'DePixel', 'Pixelify Sans', monospace; }
+  body.arcade .mmshow figure.ok figcaption { color: var(--ax-g); }
+  body.arcade .mmshow figure.miss figcaption { color: var(--ax-m); }
+  body.arcade .mmshow figure.miss svg { outline-color: var(--ax-m); }
+  body.arcade .mmboxes input { border-radius: 0; background: #0b0620; color: var(--ax-y); border: 3px solid var(--ax-c); font-family: inherit; }
+  body.arcade .mmboxes input.ok { border-color: var(--ax-g); background: rgba(57,255,136,.12); }
+  body.arcade .mmboxes input.bad { border-color: var(--ax-m); background: rgba(255,43,214,.12); }
+  /* "Así se juega": demo animada en bucle a la izquierda de la explicación de cada juego */
+  .hasdemo { width: min(100%, 880px) !important; }
+  .hasdemo:not(.hidden) { display: grid !important; grid-template-columns: 300px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .hasdemo > * { grid-column: 2; }
+  .hasdemo > .gdemo { grid-column: 1; grid-row: 1 / span 40; align-self: center; }
+  .hasdemo .scdemo, .hasdemo .lzexample, .hasdemo .nddemo, .hasdemo .kvdemo, .hasdemo .bbdemo, .hasdemo .fldemo, .hasdemo .dcdemo, .hasdemo > .demo { display: none !important; }
+  @media (max-width: 760px) { .hasdemo:not(.hidden) { display: block !important; } .hasdemo > .gdemo { margin: 0 auto 8px; } }
+  .gdemo { width: 300px; max-width: 100%; box-sizing: border-box; padding: 6px 10px 8px; border-radius: 16px; background: rgba(0,0,0,.22);
+    border: 2px solid rgba(255,255,255,.22); text-align: center; }
+  .gdtitle { font-size: .8rem; font-weight: bold; letter-spacing: .5px; opacity: .85; margin-bottom: 4px; }
+  .gdstage { position: relative; width: 280px; height: 170px; margin: 0 auto; overflow: hidden; border-radius: 12px; isolation: isolate;
+    background: linear-gradient(180deg, #eaf6ff, #cfe8ff); text-align: left; }
+  .gdstage[data-bg=night] { background: linear-gradient(rgba(25,240,255,.08) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgba(25,240,255,.08) 1px, transparent 1px) 0 0 / 20px 20px, #0b0620; }
+  .gdstage[data-bg=space] { background: radial-gradient(circle at 30% 20%, #2b3f8f, #0b1230 70%); }
+  .gdstage[data-bg=dark] { background: #1b2a3a; }
+  .gdstage[data-bg=paper] { background: #f6efe0; }
+  .gdstage[data-bg=meadow] { background: linear-gradient(180deg, #bfe9ff 0 58%, #8fd16a 58%); }
+  .gdstage[data-bg=nightsky] { background: linear-gradient(180deg, #14213d, #3a2f6b); }
+  .gdstage[data-bg=snow] { background: linear-gradient(180deg, #dff3ff, #fff); }
+  .gdstage[data-bg=circus] { background: repeating-linear-gradient(90deg, #fbe3e3 0 20px, #fff 20px 40px); }
+  .gdstage[data-bg=fruity] { background: linear-gradient(180deg, #fff6d6, #ffd9e0); }
+  .gdstage[data-bg=concert] { background: linear-gradient(180deg, #2a1846, #120b24); }
+  .gdstage[data-bg=fantasy] { background: linear-gradient(180deg, #3b2e6e, #13203f); }
+  .gdcap { min-height: 2.6em; margin-top: 6px; font-size: .84rem; font-weight: bold; line-height: 1.25; display: flex; align-items: center; justify-content: center; }
+  .gdcap.gdnew { animation: gdcap .35s both; }
+  @keyframes gdcap { from { opacity: 0; transform: translateY(4px); } }
+  .gdi { position: absolute; left: 0; top: 0; line-height: 1; white-space: nowrap; }
+  .gdhand { font-size: 30px; z-index: 9; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .gdhand.h2 { filter: hue-rotate(160deg) drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .gdring { width: 30px; height: 30px; z-index: 8; pointer-events: none; }
+  .gdring::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ffd166; animation: gdring .6s ease-out forwards; }
+  @keyframes gdring { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+  .gdfloat { z-index: 7; font-size: 17px; font-weight: 900; color: #1d9b50; text-shadow: 0 1px 0 #fff, 0 0 6px rgba(255,255,255,.85); }
+  .gdfloat.bad { color: #e63946; }
+  .gdbig { font-size: 44px; z-index: 6; }
+  .gdlbl { font-size: 12px; font-weight: bold; color: #12324f; }
+  .gdlbl.ok { color: #1d9b50; } .gdlbl.bad { color: #e63946; }
+  .gdab { position: relative; box-sizing: border-box; height: 114px; background: #fdf6e3; border: 3px solid #8a5a2b; border-radius: 6px; }
+  .gdab .gdrod { position: absolute; top: 0; bottom: 0; width: 3px; background: #9b8a74; }
+  .gdab .gdbeam { position: absolute; left: 0; right: 0; top: 27px; height: 5px; background: #5c3b1e; z-index: 1; }
+  .gdab .gdbd { position: absolute; width: 20px; height: 10px; border-radius: 50%; background: #c0392b; z-index: 2; }
+  .gdab .gdbd.e { background: #2a78d6; }
+  .gdab.arc { background: #0b0620; border-color: #19f0ff; border-radius: 0; }
+  .gdab.arc .gdrod { background: #ff2bd6; } .gdab.arc .gdbeam { background: #19f0ff; }
+  .gdab.arc .gdbd { border-radius: 0; background: #ff2bd6; } .gdab.arc .gdbd.e { background: #19f0ff; }
+  .gdab.arc.p2 { border-color: #ffe600; } .gdab.arc.p2 .gdbd.e { background: #ffe600; }
+  .gdab.sober { background: #e9e4da; border-color: #3a2f25; } .gdab.sober .gdbd, .gdab.sober .gdbd.e { background: #4a4a4a; }
+  .gdab.sober .gdrod { background: #6d655c; } .gdab.sober .gdbeam { background: #3a2f25; }
+  .gdab.invis .gdbd { opacity: 0; }
+  .gdglow { width: 34px; height: 22px; z-index: 5; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,200,60,.95), rgba(255,200,60,0)); }
+  .gdcell { width: 34px; height: 34px; box-sizing: border-box; display: grid; place-items: center; font-size: 20px; border: 2px solid rgba(160,200,255,.5); border-radius: 6px; background: rgba(255,255,255,.06); }
+  .gdcell.ok { border-color: #4dff88; background: rgba(77,255,136,.2); }
+  .gdpz { width: 30px; height: 30px; box-sizing: border-box; display: grid; place-items: center; font-size: 20px; background: #fff; border: 1px solid #cdd9e5; }
+  .gdpz.hole { background: #111; }
+  .gdpz.piece { border: 2px solid #2c74b3; border-radius: 4px; }
+  .gdpz.bad { border-color: #e63946; background: #ffe9ea; }
+  .gdpz.ok { border-color: #1d9b50; }
+  .gdfit { width: 24px; height: 24px; border-radius: 4px; background: #9aa9b8; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+  .gdfit.hole { background: #24313d; box-shadow: inset 0 3px 4px rgba(0,0,0,.6); }
+  .gdrline { width: 4px; height: 130px; background: #e63946; box-shadow: 0 0 10px #e63946; }
+  .gdnote { width: 34px; height: 34px; box-sizing: border-box; display: grid; place-items: center; font-size: 20px; background: rgba(255,255,255,.12); border: 3px solid #fff; border-radius: 10px; }
+  .gdnote.hit { background: rgba(255,255,255,.5); }
+  .gdline { width: 280px; height: 3px; background: #e63946; box-shadow: 0 0 8px #e63946; }
+  .gdinp { min-width: 76px; height: 24px; box-sizing: border-box; padding: 0 8px; display: grid; place-items: center; font-size: 15px; font-weight: bold; letter-spacing: 2px;
+    background: #0b0620; color: #ffe600; border: 2px solid #19f0ff; }
+  .gdinp.sm { min-width: 56px; }
+  .gdinp.go { border-color: #ffe600; } .gdinp.ok { border-color: #39ff88; color: #39ff88; }
+  .gdenter { font-size: 14px; color: #ffe600; }
+  .gdsc svg { height: 46px; width: auto; display: block; }
+  .gdsc.big svg { height: 62px; }
+  .gdq { font-size: 54px; font-weight: 900; color: rgba(25,240,255,.35); }
+  .gdchain { font-size: 18px; font-weight: 900; color: #3a2f25; }
+  .gdchain span { margin: 0 2px; } .gdchain .done { opacity: .45; } .gdchain .cur { color: #c0392b; text-decoration: underline; text-underline-offset: 3px; }
+  .gdbal { font-size: 46px; }
+  .gdop { min-width: 40px; padding: 2px 6px; box-sizing: border-box; text-align: center; font-size: 16px; font-weight: 900; background: #1a1040; color: #ffe600; border: 2px solid #ff2bd6; }
+  .gdop.big { font-size: 24px; } .gdop.sm { font-size: 13px; min-width: 34px; } .gdop.cur { border-color: #39ff88; }
+  .gdop.mix { color: #ff2bd6; border-color: #ffe600; } .gdop.atk { color: #ff6b6b; border-color: #ff6b6b; }
+  .gdhud { font-size: 14px; font-weight: bold; color: #19f0ff; } .gdhud.sm { font-size: 11px; }
+  .gdfloor { width: 70px; height: 4px; background: #ff2bd6; } .gdfloor.sm { width: 44px; }
+  .gdtag { font-size: 12px; font-weight: 900; color: #19f0ff; } .gdtag.p2 { color: #ffe600; }
+  .gdball { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #b388ff 45%, #6a1b9a); box-shadow: 0 0 10px #b388ff; }
+  .gdball.p2 { background: radial-gradient(circle at 35% 35%, #fff, #ffd166 45%, #c77800); box-shadow: 0 0 10px #ffd166; }
+  .gdkey { width: 26px; height: 22px; display: grid; place-items: center; font-size: 14px; font-weight: bold; background: #241a4a; color: #fff; border: 2px solid #8f7cff; border-radius: 4px; }
+  .gdkey.on { background: #8f7cff; }
+  .gdrope { fill: none; stroke: #c98b3c; stroke-width: 6; stroke-linecap: round; }
+  .gdtrace { fill: none; stroke: #ffd166; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+  .gdbird { font-size: 26px; } .gdend { font-size: 28px; } .gdknot { font-size: 50px; }
+  .gdhole { width: 58px; height: 16px; border-radius: 50%; background: #4a3426; box-shadow: inset 0 3px 4px rgba(0,0,0,.6); }
+  .gdcrit { font-size: 36px; } .gdcrit i { position: absolute; right: -8px; bottom: -4px; font-size: 17px; font-style: normal; } .gdcrit.hit { filter: brightness(1.4); }
+  .gdtgt { font-size: 26px; } .gdtgt.ok { filter: drop-shadow(0 0 6px #1d9b50); } .gdbow { font-size: 30px; } .gdarrow { font-size: 22px; }
+  .gdwheel { position: relative; width: 84px; height: 84px; box-sizing: border-box; border-radius: 50%; border: 3px solid #7a4a1f;
+    background: radial-gradient(circle, #f2c48d 0 30%, #d9954f 31% 55%, #b86f2e 56%); animation: gdspin 3s linear infinite; }
+  @keyframes gdspin { to { transform: rotate(360deg); } }
+  .gdarm { position: absolute; left: 39px; top: 39px; width: 0; height: 0; }
+  .gdkn { position: absolute; left: -6px; top: 28px; }
+  .gdword { font-size: 20px; font-weight: 900; letter-spacing: 3px; padding: 3px 12px; background: #1f2a44; color: #fff; border-radius: 8px; }
+  .gdfruit { font-size: 30px; }
+  body.arcade .gdemo { border-radius: 0; border: 3px solid var(--ax-c); background: rgba(11,6,32,.6); box-shadow: 4px 4px 0 var(--ax-m); }
+  body.arcade .gdstage { border-radius: 0; }
+  body.arcade .gdtitle { color: var(--ax-y); font-family: 'DePixel', 'Pixelify Sans', monospace; }
+  body.arcade .gdcap { color: var(--ax-ink); }
+  body.msor .gdemo { background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.15); }
+  body.th.msor .gdemo { background: rgba(255,255,255,.05); border-color: var(--line); }
   .rcprog { width: 100%; height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; overflow: hidden; }
   .rcprog i { display: block; height: 100%; width: 0; background: #FFC300; }
   .rcnow { --c: #2a78d6; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 22px; padding: 8px 18px; box-sizing: border-box;
@@ -847,6 +981,70 @@
   }
   .bead:hover  { transform: scale(1.08); }
   .bead:active { transform: scale(.96); }
+
+  /* ---------- Mental Soroban: cuentas invisibles ---------- */
+  .msor { width: min(100%, 780px); display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 2; }
+  .msmenu { width: min(100%, 600px); padding: 12px 18px 14px; }
+  .msmenu h2 { margin: 2px 0 6px; color: #2c74b3; font-size: 1.6rem; }
+  .msintro { margin: 0 auto 8px; padding-left: 20px; max-width: 520px; text-align: left; font-size: .86rem; color: #333; line-height: 1.35; }
+  .msopts { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .82rem; }
+  .msopts .seg { flex-wrap: wrap; justify-content: center; border-radius: 14px; }
+  .msrec { min-height: 1.2em; margin: 8px 0 2px; font-weight: bold; color: #2a9d8f; font-size: .9rem; }
+  .msmenu > .next { font-size: 1.05rem; padding: 7px 28px; margin-top: 6px; }
+  .msplay { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .msbar { width: min(100%, 780px); padding: 8px 14px; }
+  .mschain { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 14px; font-size: 1.9rem; font-weight: bold; color: #1f3b57; line-height: 1.25; }
+  .mst { padding: 0 4px; border-bottom: 4px solid transparent; transition: color .2s, border-color .2s, opacity .2s; white-space: nowrap; }
+  .mst.done { color: #8a9aab; opacity: .8; }
+  .mst.cur { color: #E63946; border-bottom-color: #E63946; }
+  .mseq { color: #2a9d8f; white-space: nowrap; }
+  .mstools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: 6px; }
+  .mstools .hint, .mstools .next { margin-top: 0; }
+  .mstools .hint:disabled { opacity: .45; cursor: default; }
+  .msclock { font-weight: bold; font-variant-numeric: tabular-nums; color: #fff; background: #2c74b3; border-radius: 999px; padding: 3px 12px; font-size: .95rem; }
+  .msmsg { min-height: 1.3em; margin-top: 4px; font-size: .95rem; font-weight: bold; color: #2a9d8f; }
+  .msmsg.bad { color: #E63946; }
+  body.th .mschain, body.th .msbinfo { color: var(--ink); }
+  body.th .mst.done, body.th .msintro { color: var(--mute); }
+  body.th .msmenu h2 { color: var(--acc); }
+  body.th .msclock { background: var(--acc); color: var(--btnink); }
+  /* Marco sobrio (menos infantil): madera oscura, varillas finas y cuentas de un solo color */
+  body.msor #frame { background: linear-gradient(160deg, #4a3a2e 0%, #2e241c 55%, #1b1511 100%); border-radius: 10px; padding: 18px;
+    box-shadow: 0 16px 36px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+  body.msor #board { background: linear-gradient(180deg, #efe9de 0%, #e2dacb 100%); border-radius: 3px; box-shadow: inset 0 3px 10px rgba(0,0,0,.22); }
+  body.msor .rod { width: 5px; margin-left: -2.5px; background: linear-gradient(90deg, #6d6d6d, #c4c4c4 50%, #6d6d6d); border-radius: 2px; }
+  body.msor .beam { background: linear-gradient(180deg, #3b2e24 0%, #1f1813 100%); }
+  body.msor .dot { background: #f3eee4; }
+  body.msor .bead { background: linear-gradient(135deg, #8a7462 0%, #4b3a2e 45%, #241a13 100%) !important; transition: top .22s ease-out, transform .12s, opacity .35s; }
+  body.msor .bead:hover { transform: none; }
+  /* Invisibles: sin cursor de mano solo encima de las cuentas (todo el soroban lo muestra igual) y el toque lo decide
+     el lugar tocado (msTap), no la cuenta: así no se puede tantear dónde están */
+  body.msor #board.invis .bead { opacity: 0; pointer-events: none; }
+  body.msor #board.invis, body.msor #board.invis * { cursor: pointer; }
+  body.msor #board.slow .bead { transition: top 1s ease-in-out, opacity .35s; }
+  body.msor #board.msbusy, body.msor #board.msdone { pointer-events: none; }
+  .col.msbad { background: rgba(230, 57, 70, .25) !important; }
+  .col.msgood { background: rgba(42, 157, 143, .25) !important; }
+  .msglow { position: absolute; z-index: 6; pointer-events: none; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,236,140,.95), rgba(255,200,60,.6) 55%, rgba(255,200,60,0) 100%);
+    transition: top .45s ease-in-out, opacity .4s; }
+  .msglow.out { opacity: 0; }
+  /* Balón de deporte que se infla con una bomba manual */
+  .msside { display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 3; }
+  .msside svg { width: clamp(220px, 25vw, 360px); height: auto; aspect-ratio: 270 / 282; overflow: visible; }
+  .msside svg.hurt { animation: shake .35s; }
+  .msbinfo { font-size: .85rem; font-weight: bold; color: #1f3b57; text-align: center; background: rgba(255,255,255,.75); border-radius: 999px; padding: 2px 10px; }
+  body.th .msbinfo { background: var(--panel); }
+  @media (min-width: 1000px) { body.msor .msside { position: fixed; right: max(16px, 3vw); top: 54%; transform: translateY(-50%); } }
+  @media (max-width: 999px) { .msside { flex-direction: row; } .msside svg { width: 150px; } }
+  .msteach { position: fixed; left: 8px; bottom: 8px; z-index: 5; border: 0; background: transparent; font-size: .85rem; opacity: .12; cursor: pointer; padding: 4px; }
+  .msteach:hover { opacity: .45; }
+  .msteach.on { opacity: .3; }
+  .mskey { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35); }
+  .mskeybox { background: #fff; border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .mskeybox input { font: inherit; font-size: 1.2rem; text-align: center; width: 130px; padding: 4px; border: 2px solid #2c74b3; border-radius: 8px; }
+  .mskeyerr { min-height: 1.2em; color: #E63946; font-weight: bold; font-size: .85rem; }
+  body.th .mskeybox { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
 
   @media (max-width: 420px) {
     .options { grid-template-columns: repeat(2, 1fr); }
@@ -1481,7 +1679,7 @@
           <button class="secbtn" data-sec="cog"><span class="secemo">🧠</span><svg class="secico" viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M46 14c-10-6-26 0-26 14-8 4-10 18-2 24-2 12 10 22 22 18 2 4 4 6 6 8"/><path d="M46 14c10-6 26 0 26 14 8 4 10 18 2 24 2 12-10 22-22 18-2 4-4 6-6 8"/><line x1="46" y1="14" x2="46" y2="78"/><path d="M46 36h-12l-6-6"/><path d="M46 52h14l6 6"/><circle cx="28" cy="30" r="3" fill="currentColor"/><circle cx="66" cy="58" r="3" fill="currentColor"/></svg><b>Desarrollo cognitivo</b><small>Memoria, visualización, atención y coordinación</small><span class="secgo"><i>Entrar ›</i></span></button>
         </div>
         <div class="recentbox empty" id="recentBox"><h3>Seguir jugando</h3><div class="recentrow" id="recentRow"></div></div>
-        <div class="sbtns"><button class="hlink" id="progressBtn">📈 Mis avances</button><button class="hlink" id="rmHomeBtn">📱 Modo celular</button><button class="hlink" id="settingsBtn">⚙️ Configuración</button><button class="hlink" id="switchUser">🔄 Cambiar de usuario</button></div>
+        <div class="sbtns"><button class="hlink" id="progressBtn">📈 Mis avances</button><button class="hlink" id="rmHomeBtn">📱 Modo celular</button><button class="hlink" id="settingsBtn">⚙️ Configuración</button><button class="hlink" id="switchUser">🔄 Cambiar de usuario</button><button class="hlink appback" id="appSecBtn">🔀 Cambiar de app</button></div>
       </div>
       <div id="homeStats" class="hbox hidden">
         <div class="hubhead"><button class="hlink" id="pgBack">⬅ Volver</button><h2 id="pgTitle"></h2></div>
@@ -1548,6 +1746,7 @@
       <div class="menu hidden" id="menu">
         <button class="homeitem" id="homeBtn">🏠 Inicio</button>
         <button class="homeitem" id="setMenuBtn">⚙️ Configuración</button>
+        <button class="homeitem" id="appMenuBtn">🔀 Cambiar de app</button>
         <div class="menu-group" data-sec="soroban">🧮 Soroban</div>
         <div class="menu-sub" data-sec="soroban">🧑‍🎓 Estudio</div>
         <button data-mode="free" data-sec="soroban" class="sub on">🧮 Libre</button>
@@ -1555,8 +1754,10 @@
         <button data-mode="test" data-sec="soroban" class="sub">✅ Prueba</button>
         <button data-mode="quiz" data-sec="soroban" class="sub">🧠 Memoria de fórmulas</button>
         <button data-mode="mental" data-sec="soroban" class="sub">🎧 Ábaco mental</button>
+        <button data-mode="msoroban" data-sec="soroban" class="sub">💭 Mental Soroban</button>
         <div class="menu-sub" data-sec="soroban">🕹️ Soroban juegos</div>
         <button data-mode="fall" data-sec="soroban" class="sub">🌧️ Sorobanes cayendo</button>
+        <button data-mode="memory" data-sec="soroban" class="sub">🧠 Memory Soroban</button>
         <button data-mode="marathon" data-sec="soroban" class="sub">🏃 Marathon</button>
         <button data-mode="thunder" data-sec="soroban" class="sub">⚡ Thunder</button>
         <button data-mode="faster" data-sec="soroban" class="sub">⏩ Faster-faster</button>
@@ -1814,6 +2015,44 @@
       <div class="sbtns">
         <button class="next" id="scAgain">▶ Jugar otra vez</button>
         <button class="next sbtn2" id="scOverMenu">🏠 Menú</button>
+      </div>
+    </div>
+  </div>
+  <div id="memo" class="hidden">
+    <div class="spanel" id="mmMenu">
+      <h2>🧠 Memory Soroban</h2>
+      <ol>
+        <li>Por la pantalla <b>pasan sorobanes</b> deslizándose. ¡Fíjate bien en su número!</li>
+        <li>Cuando terminan de pasar, <b>escribe sus números</b> en las casillas (en el orden que quieras) y pulsa <b>Enter ⏎</b>.</li>
+        <li>Primero pasa uno solo; después pasan <b>dos o más</b> a la vez, con menos cifras cada uno.</li>
+        <li>Cada ronda va un poco más rápido. Tienes <b>3 vidas</b>: un número mal te quita una.</li>
+      </ol>
+      <div class="rec" id="mmRecord"></div>
+      <div class="sbtns"><button class="next" id="mmPlay">▶ JUGAR</button><button class="next sbtn2" id="mmToGames">🕹️ JUEGOS</button></div>
+    </div>
+    <div class="sbar hidden" id="mmBar">
+      <div class="sleft"><button class="pausebtn" id="mmPauseBtn" title="Pausar">⏸</button><span class="sclives" id="mmLives"></span></div>
+      <div class="sstats mmstats" id="mmStats"></div>
+      <div class="fright"><span class="slevel" id="mmLevel">Ronda 1</span><span class="fcount" id="mmCount" title="Rondas superadas">0</span></div>
+    </div>
+    <div class="spanel pause hidden" id="mmPause">
+      <h2>⏸ Pausa</h2>
+      <p class="rec" id="mmPauseInfo"></p>
+      <div class="sbtns">
+        <button class="next" id="mmResume">▶ Continuar</button>
+        <button class="next sbtn2" id="mmRestart">🔄 Reiniciar</button>
+        <button class="next sbtn2" id="mmToMenu">🏠 Menú</button>
+      </div>
+    </div>
+    <div class="smsg mmmsg" id="mmMsg"></div>
+    <div class="pzone scstage mmstage hidden" id="mmStage"></div>
+    <div class="pzone mminput hidden" id="mmInputRow"><div class="mmboxes" id="mmBoxes"></div><button class="next" id="mmSend">⏎ Enter</button></div>
+    <div class="sover hidden" id="mmOver">
+      <h2>¡Fin del juego! 🧠</h2>
+      <p id="mmOverInfo"></p>
+      <div class="sbtns">
+        <button class="next" id="mmAgain">▶ Jugar otra vez</button>
+        <button class="next sbtn2" id="mmOverMenu">🏠 Menú</button>
       </div>
     </div>
   </div>
@@ -2115,6 +2354,60 @@
     </div>
   </div>
 
+  <div class="msor hidden" id="msor">
+    <div class="card msmenu" id="msMenu">
+      <h2>💭 Mental Soroban</h2>
+      <ul class="msintro">
+        <li>Las cuentas son <b>invisibles</b>: imagina el soroban y toca donde estaría cada cuenta.</li>
+        <li>Al tocar una cuenta <b>brilla</b> su lugar y el brillo va hasta donde queda. Tocar donde <b>no hay cuenta</b> también es un error.</li>
+        <li>Si un movimiento no va, verás <b>despacio</b> qué pasó y cómo se hace; luego lo repites.</li>
+        <li><b>👁 Pista:</b> las cuentas se ven 3 segundos (máximo <b>2 pistas</b> por ejercicio).</li>
+        <li>Cada ejercicio bien hecho <b>infla el balón</b> con la bomba; a los 5 explota. Cada error le hace <b>un corte</b>; con 5 se desinfla.</li>
+      </ul>
+      <div class="msopts">
+        <div class="seg" id="msD"><span>Cifras</span><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div>
+        <div class="seg" id="msF" title="Puedes marcar una o varias"><span>Fórmulas</span><button data-v="D">Simple</button><button data-v="SF">SF · Amigo pequeño</button><button data-v="BF">BF · Amigo grande</button></div>
+        <div class="seg" id="msN"><span>Operaciones por ejercicio</span><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+        <div class="seg" id="msS"><span>Inicio</span><button data-v="0">Soroban en 0</button><button data-v="1">Colocar el primer número</button></div>
+        <div class="seg" id="msC"><span>Contrarreloj</span><button data-v="0">No</button><button data-v="1">Sí ⏱️</button></div>
+      </div>
+      <p class="msrec" id="msRec"></p>
+      <button class="next" id="msGo">▶ Empezar</button>
+    </div>
+    <div class="msplay hidden" id="msPlay">
+      <div class="card msbar">
+        <div class="mschain" id="msChain"></div>
+        <div class="mstools">
+          <span class="msclock hidden" id="msClock">⏱️ 0:00</span>
+          <button class="hint" id="msPeek">👁 Pista (3 s)</button>
+          <button class="hint" id="msCfgBtn">⚙️ Ajustes</button>
+          <button class="next hidden" id="msNext">Siguiente ▶</button>
+        </div>
+        <div class="msmsg" id="msMsg"></div>
+      </div>
+      <div class="msside" id="msSide">
+        <svg id="msSvg" viewBox="0 0 270 282" role="img" aria-label="Balón que se infla con una bomba">
+          <path d="M54 262 C 92 290, 166 288, 178 266" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>
+          <g id="msPumpH"><rect x="35" y="122" width="6" height="56" fill="#9a9a9a"/><rect x="12" y="114" width="52" height="11" rx="5" fill="#2f2f2f"/></g>
+          <rect x="22" y="170" width="32" height="100" rx="7" fill="#3d7fb3" stroke="#245a83" stroke-width="3"/>
+          <rect x="27" y="180" width="6" height="78" rx="3" fill="#fff" opacity=".25"/>
+          <rect x="6" y="268" width="66" height="9" rx="4" fill="#4b4b4b"/>
+          <g transform="translate(178 266)"><g id="msBal"></g></g>
+        </svg>
+        <div class="msbinfo" id="msBInfo"></div>
+      </div>
+      <button class="msteach" id="msTeach" title="Profe">🔑</button>
+    </div>
+    <div class="mskey hidden" id="msKey">
+      <div class="mskeybox">
+        <b>🔑 Clave de la profe</b>
+        <input id="msKeyIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+        <div class="sbtns"><button class="next" id="msKeyOk">Aceptar</button><button class="next sbtn2" id="msKeyNo">Cancelar</button></div>
+        <div class="mskeyerr" id="msKeyErr"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="wrap">
     <div id="frame">
       <div id="board"></div>
@@ -2265,7 +2558,7 @@
     const availH = lay ? document.documentElement.clientHeight - 190 : document.documentElement.clientHeight - wrap.offsetTop - 18;
     const cap = visibleCols === COLS ? 1.3 : 3;
     const fitAll = Math.min(cap, w, availH / frame.offsetHeight);
-    const scale = lay ? Math.max(0.25, fitAll * 0.78) : mode === 'test' || ARC[mode] ? Math.max(0.3, fitAll) : Math.max(Math.min(1, w), fitAll);
+    const scale = lay ? Math.max(0.25, fitAll * 0.78) : mode === 'test' || mode === 'msoroban' || ARC[mode] ? Math.max(0.3, fitAll) : Math.max(Math.min(1, w), fitAll);
     frame.style.transform = 'scale(' + scale + ')';
     wrap.style.height = (frame.offsetHeight * scale) + 'px';
     wrap.style.width = lay ? (frame.offsetWidth * scale) + 'px' : '';
@@ -2546,7 +2839,7 @@
 
   let mode = 'free', digits = 1, level = 1, mLevel = 0, mDur = 1;
   // Soroban juegos (estética arcade); ARC = los que usan el panel #arc y el ábaco grande
-  const ARCADE_MODES = ['fall', 'marathon', 'thunder', 'faster', 'balance', 'tbattle', 'sbattle', 'bbattle'];
+  const ARCADE_MODES = ['fall', 'memory', 'marathon', 'thunder', 'faster', 'balance', 'tbattle', 'sbattle', 'bbattle'];
   const ARC = { marathon: 1, thunder: 1, faster: 1 };
   // Soroban Battle y Balance: panel #duel, con sus propios ábacos pixel (uno por jugador)
   const DUEL = { balance: 1, tbattle: 1, sbattle: 1, bbattle: 1 };
@@ -2589,6 +2882,8 @@
     if (m !== 'ritmo') { rcStop(); rcIntroStop(); }
     el('fall').classList.toggle('hidden', m !== 'fall');
     if (m !== 'fall') scStop();
+    el('memo').classList.toggle('hidden', m !== 'memory');
+    if (m !== 'memory') mmStop();
     audio.setMuted(m === 'ritmo' || arcade);
     el('space').classList.toggle('hidden', m !== 'grid');
     el('fit').classList.toggle('hidden', m !== 'fit');
@@ -2605,8 +2900,12 @@
     if (m !== 'puzzle') pzStop();
     if (m !== 'lazos') lzG.stop();
     if (m !== 'nudos') ndG.stop();
-    ui.settings.classList.toggle('hidden', m === 'free' || cog);
-    ui.card.classList.toggle('hidden', m === 'free' || cog);
+    // Mental Soroban: su panel, marco sobrio y cuentas invisibles solo en este modo
+    el('msor').classList.toggle('hidden', m !== 'msoroban');
+    document.body.classList.toggle('msor', m === 'msoroban');
+    if (m !== 'msoroban') { msStop(); msTeacher = false; }
+    ui.settings.classList.toggle('hidden', m === 'free' || m === 'msoroban' || cog);
+    ui.card.classList.toggle('hidden', m === 'free' || m === 'msoroban' || cog);
     el('formulasBtn').classList.toggle('hidden', cog);
     if (m !== 'grid') gridStop();
     if (cog) {
@@ -2616,8 +2915,19 @@
       wrap.classList.add('hidden');
       el('mbtns').classList.add('hidden');
       setActiveCol(null);
-      if (m === 'grid') gridMenu(); else if (m === 'fit') fitMenu(); else if (m === 'hole') holeMenu(); else if (m === 'key') keyMenu(); else if (m === 'lazos') lzG.menu(); else if (m === 'nudos') ndG.menu(); else if (WAIT[m]) WAIT[m].menu(); else if (m === 'ritmo') rcMenu(); else if (m === 'fall') { scMenu(); arcMusic.menu(); } else if (ARC[m]) arcMenu(m); else if (DUEL[m]) duelMenu(m); else pzMenu();
+      if (m === 'grid') gridMenu(); else if (m === 'fit') fitMenu(); else if (m === 'hole') holeMenu(); else if (m === 'key') keyMenu(); else if (m === 'lazos') lzG.menu(); else if (m === 'nudos') ndG.menu(); else if (WAIT[m]) WAIT[m].menu(); else if (m === 'ritmo') rcMenu(); else if (m === 'fall') { scMenu(); arcMusic.menu(); } else if (m === 'memory') { mmMenu(); arcMusic.menu(); } else if (ARC[m]) arcMenu(m); else if (DUEL[m]) duelMenu(m); else pzMenu();
+      setTimeout(() => demoShow(m), 0);
       animIn(el(ARC[m] ? 'arc' : DUEL[m] ? 'duel' : m === 'grid' ? 'space' : m));
+      return;
+    }
+    if (m === 'msoroban') {
+      mentalRun++;
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      el('mbtns').classList.add('hidden');
+      setActiveCol(null);
+      // Sin animIn en #msor ni #msPlay: su animación (con fill both) los volvería el marco de los elementos fijos (balón, botón de la profe)
+      msMenu();
+      setTimeout(() => demoShow('msoroban'), 0);
       return;
     }
     ui.card.classList.toggle('quiz', m === 'quiz');
@@ -2703,6 +3013,8 @@
     if (ARC[mode]) { arcStart(); return; }
     if (DUEL[mode]) { duelStart(); return; }
     if (mode === 'fall') { scStart(); return; }
+    if (mode === 'memory') { mmStart(); return; }
+    if (mode === 'msoroban') { msRestart(); return; }
     if (mode === 'grid') { gridStart(); return; }
     if (mode === 'fit') { fitStart(); return; }
     if (mode === 'hole') { holeStart(); return; }
@@ -2720,7 +3032,7 @@
   const menu = el('menu'), menuBtn = el('menuBtn');
   const ICON_FIT = '<svg class="micon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h8v12h8v8H4z" fill="#b4cad4" stroke="#45606d" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.6 3.6h4.8v1.6H5.6z" fill="#e4eef2"/></svg>', ICON_GRID = '<svg class="micon" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="4" fill="#101a3a"/><g fill="rgba(77,255,136,.1)" stroke="#4dff88" stroke-width="1.5"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></g><path d="M17 4.6l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#FFC300"/><circle cx="7" cy="17" r="2.2" fill="#6AF5E6"/></svg>';
   const MODE_LABEL = { free: '🧮 Libre', practice: '🎲 Práctica', test: '✅ Prueba',
-    quiz: '🧠 Memoria de fórmulas', mental: '🎧 Ábaco mental', fall: '🌧️ Sorobanes cayendo', marathon: '🏃 Marathon', thunder: '⚡ Thunder', faster: '⏩ Faster-faster', balance: '🔮 Balance', tbattle: '⚡ Thunder Battle', sbattle: '🛡️ Survival Battle', bbattle: '⚖️ Balance Battle', grid: ICON_GRID + ' Memoria espacial', fit: ICON_FIT + ' Fichas y agujeros', hole: '🕳️ Agujero negro', key: '🔑 Llaves', puzzle: '🖼️ Rompecabezas', lazos: '🐦 Lazos', nudos: '🪢 Nudos', mapache: '🦝 Espera al mapache', bombas: '💣 Espera a la bomba', flecha: '🏹 Única flecha', cuchillos: '🔪 Cuchillos a la diana', color: '🎨 Dale al color', ritmo: '🥁 Ritmo corporal' };
+    quiz: '🧠 Memoria de fórmulas', mental: '🎧 Ábaco mental', msoroban: '💭 Mental Soroban', fall: '🌧️ Sorobanes cayendo', memory: '🧠 Memory Soroban', marathon: '🏃 Marathon', thunder: '⚡ Thunder', faster: '⏩ Faster-faster', balance: '🔮 Balance', tbattle: '⚡ Thunder Battle', sbattle: '🛡️ Survival Battle', bbattle: '⚖️ Balance Battle', grid: ICON_GRID + ' Memoria espacial', fit: ICON_FIT + ' Fichas y agujeros', hole: '🕳️ Agujero negro', key: '🔑 Llaves', puzzle: '🖼️ Rompecabezas', lazos: '🐦 Lazos', nudos: '🪢 Nudos', mapache: '🦝 Espera al mapache', bombas: '💣 Espera a la bomba', flecha: '🏹 Única flecha', cuchillos: '🔪 Cuchillos a la diana', color: '🎨 Dale al color', ritmo: '🥁 Ritmo corporal' };
   menuBtn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('hidden'); });
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && e.target !== menuBtn) menu.classList.add('hidden'); });
   menu.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => {
@@ -2763,6 +3075,429 @@
     document.querySelectorAll('#segLevel button').forEach(x => x.classList.toggle('on', x === b));
     newExercise();
   }));
+
+  // ---------- Mental Soroban: soroban de cuentas invisibles ----------
+  // Pedido de la profesora (2026-12-10). Las cuentas no se ven: el estudiante imagina el soroban y toca donde estaría
+  // cada cuenta. Al tocar, brilla el lugar de la cuenta y el brillo va hasta donde queda (confirma qué se movió).
+  // Cada movimiento se valida como en Thunder (moveCheck). Si no va: se aplica sin verse, luego una animación lenta
+  // muestra lo que hizo y los pasos correctos, y el soroban vuelve (invisible) al número de antes para repetirlo.
+  // Ejercicio bien hecho: el resultado queda a la vista y la bomba infla el balón; a los 5 explota y llega otro tipo de balón.
+  // Cada error le hace un corte; con 5 cortes se desinfla y suena la canción de perder.
+  // Clave de la profe "321": deja las cuentas a la vista sin límite (es pública en GitHub, a propósito: solo evita
+  // que el estudiante las deje visibles con facilidad cuando comparte pantalla). Esconderlas no pide clave.
+  const MS_KEY = '321', MS_PEEK = 3000, MS_PEEKS = 2, MS_PER_BALLOON = 5, MS_MAX_CUTS = 5;
+  const MS_LOSE_SONG = 'Soundtrack/ivan_luzan-game-over-160612.mp3';
+  let ms = null, msTeacher = false;
+  let msCfg = { d: 1, f: ['D', 'SF', 'BF'], n: 2, s: 0, c: 0 };
+  // Balones de deporte (la válvula queda en 0,0, donde entra la manguera; el balón crece hacia arriba)
+  const MS_R = 84, MS_CY = -88;
+  const msPoly = (cx, cy, r, rot = -90) => Array.from({ length: 5 }, (_, i) => {
+    const a = (rot + i * 72) * Math.PI / 180;
+    return (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1);
+  }).join(' ') + ' Z';
+  const msRound = (fill, inner) => '<clipPath id="msBallClip"><circle cx="0" cy="' + MS_CY + '" r="' + MS_R + '"/></clipPath>' +
+    '<circle cx="0" cy="' + MS_CY + '" r="' + MS_R + '" fill="' + fill + '"/><g clip-path="url(#msBallClip)">' + inner + '</g>' +
+    '<circle cx="0" cy="' + MS_CY + '" r="' + MS_R + '" fill="none" stroke="#1d1d1d" stroke-width="3"/>';
+  const MS_BAL = [
+    { n: 'Balón de fútbol', e: '⚽', body: () => {
+      let h = '<path d="' + msPoly(0, MS_CY, 25) + '" fill="#1d1d1d"/>';
+      for (let i = 0; i < 5; i++) {
+        const a = (-90 + i * 72) * Math.PI / 180, x = 68 * Math.cos(a), y = MS_CY + 68 * Math.sin(a);
+        h += '<path d="M' + (25 * Math.cos(a)).toFixed(1) + ' ' + (MS_CY + 25 * Math.sin(a)).toFixed(1) + ' L' + (46 * Math.cos(a)).toFixed(1) + ' ' + (MS_CY + 46 * Math.sin(a)).toFixed(1) + '" stroke="#1d1d1d" stroke-width="3"/>' +
+          '<path d="' + msPoly(x, y, 23, -90 + i * 72 + 180) + '" fill="#1d1d1d"/>';
+      }
+      return msRound('#fbfbfb', h);
+    } },
+    { n: 'Balón de baloncesto', e: '🏀', body: () => msRound('#e8762c',
+      '<g fill="none" stroke="#3a1a05" stroke-width="4"><path d="M0 -172 V-4"/><path d="M-84 ' + MS_CY + ' H84"/>' +
+      '<path d="M-58 -150 Q -18 ' + MS_CY + ' -58 -26"/><path d="M58 -150 Q 18 ' + MS_CY + ' 58 -26"/></g>') },
+    { n: 'Balón de voleibol', e: '🏐', body: () => msRound('#fbfbfb',
+      '<path d="M-90 -58 C -40 -34, 40 -40, 90 -70 L90 -40 C 40 -10, -40 -6, -90 -28 Z" fill="#1d6fd6"/>' +
+      '<path d="M-46 -180 C -14 -140, -10 -96, -34 -10 L-62 -14 C -36 -96, -42 -140, -76 -176 Z" fill="#ffd23f"/>' +
+      '<path d="M30 -176 C 60 -150, 80 -124, 96 -112 L92 -84 C 70 -100, 46 -126, 10 -160 Z" fill="#1d6fd6"/>' +
+      '<g fill="none" stroke="#9aa4ae" stroke-width="2"><path d="M-90 -58 C -40 -34, 40 -40, 90 -70"/><path d="M-46 -180 C -14 -140, -10 -96, -34 -10"/></g>') },
+    { n: 'Balón de rugby', e: '🏉', body: () => '<g transform="rotate(-24 0 -74)"><ellipse cx="0" cy="-74" rx="96" ry="62" fill="#a0522d" stroke="#4a2008" stroke-width="3"/>' +
+      '<path d="M-70 -110 Q 0 -128 70 -110" fill="none" stroke="#fff" stroke-width="5"/><path d="M-70 -38 Q 0 -20 70 -38" fill="none" stroke="#fff" stroke-width="5"/>' +
+      '<path d="M-34 -74 H34" stroke="#fff" stroke-width="4"/>' + [-24, -12, 0, 12, 24].map(x => '<path d="M' + x + ' -82 V-66" stroke="#fff" stroke-width="4"/>').join('') + '</g>' },
+    { n: 'Balón de playa', e: '🏖️', body: () => {
+      const col = ['#e63946', '#fbfbfb', '#1d6fd6', '#ffd23f', '#fbfbfb', '#2a9d4a'];
+      let h = '';
+      col.forEach((c, i) => {
+        const a1 = (-90 + i * 60) * Math.PI / 180, a2 = (-30 + i * 60) * Math.PI / 180, R = MS_R + 4;
+        h += '<path d="M0 ' + MS_CY + ' L' + (R * Math.cos(a1)).toFixed(1) + ' ' + (MS_CY + R * Math.sin(a1)).toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + (R * Math.cos(a2)).toFixed(1) + ' ' + (MS_CY + R * Math.sin(a2)).toFixed(1) + ' Z" fill="' + c + '"/>';
+      });
+      return msRound('#fbfbfb', h + '<circle cx="0" cy="' + MS_CY + '" r="13" fill="#fbfbfb" stroke="#ccc" stroke-width="2"/>');
+    } }];
+  const MS_CUT_POS = [[-30, -122], [30, -100], [-12, -52], [40, -142], [-46, -80]];
+  const msBestKey = (c = msCfg) => 'msBest_' + c.d + [...c.f].sort().join('') + c.n + (c.s ? 'p' : '0');
+
+  function msLoadCfg() {
+    const c = uGet('msCfg');
+    if (!c || typeof c !== 'object') return;
+    if ([1, 2, 3, 4].includes(c.d)) msCfg.d = c.d;
+    if (Array.isArray(c.f)) { const f = c.f.filter(x => ['D', 'SF', 'BF'].includes(x)); if (f.length) msCfg.f = f; }
+    if ([1, 2, 3, 4, 5].includes(c.n)) msCfg.n = c.n;
+    msCfg.s = c.s ? 1 : 0; msCfg.c = c.c ? 1 : 0;
+  }
+  function msPaintCfg() {
+    const set = (id, on) => document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', on(b.dataset.v)));
+    set('msD', v => +v === msCfg.d); set('msF', v => msCfg.f.includes(v)); set('msN', v => +v === msCfg.n);
+    set('msS', v => +v === msCfg.s); set('msC', v => +v === msCfg.c);
+    const best = uGet(msBestKey()), balloons = uGet('msBalloons');
+    el('msRec').textContent = (best ? '🏆 Mejor balón con estos ajustes: ' + fmtClock(best) : msCfg.c ? '⏱️ Aún no hay récord con estos ajustes' : '') +
+      (balloons ? (best || msCfg.c ? ' · ' : '') + '⚽ Balones completos: ' + balloons : '');
+  }
+  [['msD', 'd'], ['msN', 'n'], ['msS', 's'], ['msC', 'c']].forEach(([id, k]) => document.querySelectorAll('#' + id + ' button').forEach(b => b.addEventListener('click', () => {
+    msCfg[k] = +b.dataset.v; uSet('msCfg', msCfg); msPaintCfg();
+  })));
+  document.querySelectorAll('#msF button').forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.v;
+    if (msCfg.f.includes(f)) { if (msCfg.f.length > 1) msCfg.f = msCfg.f.filter(x => x !== f); }
+    else msCfg.f = [...msCfg.f, f];
+    uSet('msCfg', msCfg); msPaintCfg();
+  }));
+
+  function msMenu() {
+    msStop();
+    el('msMenu').classList.remove('hidden');
+    el('msPlay').classList.add('hidden');
+    wrap.classList.add('hidden');
+    msLoadCfg(); msPaintCfg();
+    animIn(el('msMenu'));
+  }
+  function msStop() {
+    if (ms) { ms.tok = null; clearInterval(ms.clockT); clearTimeout(ms.peekT); ms = null; }
+    if (beadHook === msBead) beadHook = null;
+    board.classList.remove('invis', 'slow', 'msbusy', 'msdone');
+    cols.forEach(k => k.el.classList.remove('msbad', 'msgood'));
+    board.querySelectorAll('.msglow').forEach(g => g.remove());
+    el('msKey').classList.add('hidden');
+  }
+  function msStart() {
+    msStop();
+    ms = { cfg: { ...msCfg, f: [...msCfg.f] }, bal: 0, k: 0, cuts: 0, acc: 0, runSince: 0, s: 0.28, tok: {}, peek: false, reveal: false,
+      busy: false, done: false, errs: 0, peeks: 0, peekLeft: MS_PEEKS };
+    el('msMenu').classList.add('hidden');
+    el('msPlay').classList.remove('hidden');
+    wrap.classList.remove('hidden');
+    setVisibleCols(ms.cfg.d + 1);
+    el('msClock').classList.toggle('hidden', !ms.cfg.c);
+    msTeachUI();
+    msBalloonDraw(true);
+    beadHook = msBead;
+    msNewEx();
+    ms.clockT = setInterval(msClockTick, 200);
+    animIn(el('msPlay').querySelector('.msbar')); animIn(wrap);
+    fit();
+  }
+  el('msGo').addEventListener('click', msStart);
+  el('msCfgBtn').addEventListener('click', msMenu);
+  el('msNext').addEventListener('click', () => { if (ms && ms.done && !ms.busy) msNewEx(); });
+
+  // Cadena: primer número de d cifras y n operaciones encadenadas (cada una sobre el resultado anterior),
+  // solo con las fórmulas elegidas; se prefieren cadenas que usen amigo pequeño o grande si están marcados.
+  function msChain(c) {
+    const allowed = new Set(c.f), lo = 10 ** (c.d - 1), hi = 10 ** c.d - 1, cap = 10 ** (c.d + 1) - 1, want = c.f.filter(x => x !== 'D');
+    let best = null;
+    for (let t = 0; t < 80; t++) {
+      const first = rand(Math.max(1, lo), hi), ops = [], used = new Set();
+      let total = first, ok = true;
+      for (let i = 0; i < c.n; i++) {
+        const o = arcNextOp(total, c.d, allowed, c.f[rand(0, c.f.length - 1)], cap);
+        const ty = typesOf(solve(total, o.b, o.op));
+        if (!fitsFormulas(ty, allowed) || o.result < 0 || o.result > cap) { ok = false; break; }
+        ty.forEach(x => used.add(x)); ops.push(o); total = o.result;
+      }
+      if (!ok) continue;
+      best = { first, ops };
+      if (!want.length || want.some(x => used.has(x))) break;
+    }
+    return best || { first: Math.max(1, lo), ops: Array.from({ length: c.n }, () => ({ op: '+', b: 0, result: lo })) };
+  }
+  const msTermText = t => t.first ? String(t.b) : (t.op === '+' ? '+ ' : '− ') + t.b;
+  const msTermLabel = t => t.first ? 'poner el ' + t.b : t.from + (t.op === '+' ? ' + ' : ' − ') + t.b;
+  function msNewEx() {
+    const ch = msChain(ms.cfg);
+    let from = 0;
+    ms.terms = [{ op: '+', b: ch.first, first: true }, ...ch.ops].map(o => {
+      const to = o.op === '+' ? from + o.b : from - o.b, t = { from, to, op: o.op, b: o.b, first: !!o.first };
+      from = to; return t;
+    });
+    ms.result = from;
+    ms.ti = ms.cfg.s ? 1 : 0;
+    ms.done = false; ms.busy = false; ms.reveal = false; ms.peek = false; ms.moves = [];
+    ms.peekLeft = MS_PEEKS;  // pistas de este ejercicio
+    clearTimeout(ms.peekT);
+    board.classList.remove('msdone', 'msbusy', 'slow');
+    cols.forEach(k => k.el.classList.remove('msbad', 'msgood'));
+    const T = ms.terms[ms.ti];
+    setValue(T.from);
+    ms.check = moveCheck(T.from, T.to);
+    ms.runSince = performance.now();
+    el('msNext').classList.add('hidden');
+    msChainUI(); msVis();
+    msSay(ms.ti === 0 ? 'Pon el ' + T.b + ' en el soroban (las cuentas no se ven).' : 'El ' + ms.terms[0].b + ' ya está puesto: sigue con ' + msTermText(T) + '.');
+  }
+  function msRestart() {
+    if (!ms || ms.busy || ms.done) return;
+    ms.tok = {};
+    ms.ti = ms.cfg.s ? 1 : 0; ms.moves = [];
+    const T = ms.terms[ms.ti];
+    setValue(T.from);
+    ms.check = moveCheck(T.from, T.to);
+    msChainUI();
+    msSay('Empiezas otra vez el mismo ejercicio.');
+  }
+  function msChainUI() {
+    el('msChain').innerHTML = ms.terms.map((t, i) => '<span class="mst' + (ms.done || i < ms.ti ? ' done' : i === ms.ti ? ' cur' : '') + '">' + msTermText(t) + '</span>').join('') +
+      '<span class="mseq">= ' + (ms.done ? ms.result : '?') + '</span>';
+  }
+  function msSay(t, bad) { const m = el('msMsg'); m.textContent = t; m.classList.toggle('bad', !!bad); }
+  function msVis() {
+    if (!ms) return;
+    const v = msTeacher || ms.peek || ms.done || ms.reveal;
+    board.classList.toggle('invis', !v);
+    const pk = el('msPeek');
+    pk.disabled = v || ms.busy || ms.peekLeft <= 0;
+    pk.textContent = ms.peekLeft > 0 ? '👁 Pista (3 s) · ' + ms.peekLeft : '👁 Sin pistas';
+    pk.title = 'Máximo ' + MS_PEEKS + ' pistas por ejercicio';
+  }
+  function msElapsed() { return ms ? (ms.acc + (ms.runSince ? performance.now() - ms.runSince : 0)) / 1000 : 0; }
+  function msClockTick() { if (ms && ms.cfg.c) el('msClock').textContent = '⏱️ ' + fmtClock(Math.floor(msElapsed())); }
+
+  // Brillo: aparece donde está la cuenta tocada y viaja hasta donde queda (todas las que se mueven con ella)
+  const msBeadTop = (part, i, v) => part === 'heaven' ? (v ? TRAVEL : 0) + BEAD_PAD : HEAVEN_H + BEAM_H + (i < v ? 0 : TRAVEL) + i * SLOT + BEAD_PAD;
+  function msGlow(c, part, prev, now) {
+    const list = part === 'heaven' ? [0] : Array.from({ length: Math.abs(now - prev) }, (_, j) => Math.min(prev, now) + j);
+    list.forEach(i => {
+      const g = document.createElement('div');
+      g.className = 'msglow';
+      Object.assign(g.style, { left: (BEAD_LEFT - 12) + 'px', width: (BEAD_W + 24) + 'px', height: (BEAD_H + 24) + 'px', top: (msBeadTop(part, i, prev) - 12) + 'px' });
+      cols[c].el.appendChild(g);
+      setTimeout(() => { g.style.top = (msBeadTop(part, i, now) - 12) + 'px'; }, 220);
+      setTimeout(() => g.classList.add('out'), 900);
+      setTimeout(() => g.remove(), 1350);
+    });
+  }
+
+  function msBead(c, part, prev, now) {
+    if (!ms || mode !== 'msoroban') return;
+    msGlow(c, part, prev, now);
+    if (ms.busy || ms.done) return;
+    if (!ms.check(c)) { msWrong({ c, part, prev, now }); return; }
+    ms.moves.push({ c, part, prev, now });
+    const T = ms.terms[ms.ti];
+    if (getValue() !== T.to) return;
+    ms.ti++; ms.moves = [];
+    if (ms.ti >= ms.terms.length) { msSolved(); return; }
+    audio.point();
+    const N = ms.terms[ms.ti];
+    ms.check = moveCheck(N.from, N.to);
+    msChainUI();
+    msSay('✔ Bien. Ahora ' + msTermText(N) + '.');
+  }
+  function msSolved() {
+    ms.done = true;
+    ms.acc += performance.now() - ms.runSince; ms.runSince = 0;
+    board.classList.add('msdone');
+    msChainUI(); msVis();
+    track('msoroban'); addPoints(2 + ms.cfg.d); audio.correct();
+    msSay('🎉 ¡Correcto! Resultado: ' + ms.result + '. Así se ve en el soroban.');
+    el('msNext').classList.remove('hidden');
+    msPump();
+  }
+
+  // Con las cuentas invisibles el toque se decide por el LUGAR tocado: si ahí hay una cuenta se mueve como siempre;
+  // si es el hueco donde no hay ninguna, cuenta como error (así no se puede tantear sin consecuencias dónde están).
+  function msPress(c, part, i) {
+    const s = state[c], prev = s[part];
+    if (part === 'heaven') s.heaven ^= 1; else s.earth = i < s.earth ? i : i + 1;
+    render(c);
+    if (beadHook) beadHook(c, part, prev, s[part]);
+    onChange();
+    rmBoardSync(false);
+  }
+  board.addEventListener('pointerdown', e => {
+    if (mode !== 'msoroban' || !ms || ms.busy || ms.done || !board.classList.contains('invis')) return;
+    const colEl = e.target.closest && e.target.closest('.col'), c = cols.findIndex(k => k.el === colEl);
+    if (c < 0) return;
+    e.preventDefault();
+    const r = colEl.getBoundingClientRect(), y = (e.clientY - r.top) * INNER_H / r.height, st = state[c];
+    if (y < HEAVEN_H) {
+      // Cielo: la cuenta está arriba (0) o abajo junto a la barra (1)
+      if ((y < (SLOT + TRAVEL) / 2 ? 0 : 1) === st.heaven) msPress(c, 'heaven', 0); else msWrong({ c, part: 'heaven', miss: true });
+      return;
+    }
+    const ye = y - HEAVEN_H - BEAM_H;
+    if (ye < 0) return;  // la barra se ve: tocarla no dice nada
+    for (let i = 0; i < 4; i++) {
+      const top = (i < st.earth ? 0 : TRAVEL) + i * SLOT;
+      if (ye >= top && ye < top + SLOT) { msPress(c, 'earth', i); return; }
+    }
+    msWrong({ c, part: 'earth', miss: true });
+  });
+
+  async function msWrong(mv) {
+    const T = ms.terms[ms.ti], tok = ms.tok = {}, alive = () => ms && ms.tok === tok;
+    ms.busy = true; board.classList.add('msbusy'); el('msPeek').disabled = true;
+    ms.errs++; countError(true);
+    ms.cuts = Math.min(MS_MAX_CUTS, ms.cuts + 1);
+    msBalloonDraw(); const sv = el('msSvg'); sv.classList.remove('hurt'); void sv.getBoundingClientRect(); sv.classList.add('hurt');
+    if (mv.miss) {
+      // 1) Tocó un hueco: se ven las cuentas para que vea dónde estaban
+      msSay('✖ Ahí no había ninguna cuenta. Mira dónde están…', true);
+      ms.peek = false; ms.reveal = true; msVis();
+      board.classList.add('slow');
+      cols[mv.c].el.classList.add('msbad');
+      await sleep(2600); if (!alive()) return;
+      cols[mv.c].el.classList.remove('msbad');
+    } else {
+      const { d, col, how, why } = badMove({ from: T.from, result: T.to, op: T.op, b: T.b }, mv);
+      msSay('✖ Ese movimiento no va. Mira despacio qué pasó…', true);
+      await sleep(700); if (!alive()) return;
+      // 1) Lo que hizo: la columna vuelve a como estaba, se ven las cuentas y el movimiento se repite despacio
+      state[mv.c][mv.part] = mv.prev; render(mv.c);
+      ms.peek = false; ms.reveal = true; msVis();
+      await sleep(900); if (!alive()) return;
+      board.classList.add('slow');
+      cols[mv.c].el.classList.add('msbad');
+      state[mv.c][mv.part] = mv.now; render(mv.c);
+      msSay('Hiciste ' + fmt(d) + ' en las ' + col + ' (' + how + '): ' + why, true);
+      await sleep(3000); if (!alive()) return;
+      cols[mv.c].el.classList.remove('msbad');
+    }
+    // 2) Cómo se hace: vuelve al número de antes y se muestran los pasos uno a uno
+    msSay('Así se hace ' + msTermLabel(T) + ':');
+    setValue(T.from);
+    await sleep(1400); if (!alive()) return;
+    const steps = solve(T.from, T.b, T.op);
+    for (let i = 0; i < steps.length; i++) {
+      const sp = steps[i], c = COLS - 1 - sp.p, st = state[c];
+      const dd = st.heaven * 5 + st.earth + sp.delta / 10 ** sp.p, h = dd >= 5 ? 1 : 0;
+      cols.forEach(k => k.el.classList.remove('msgood')); cols[c].el.classList.add('msgood');
+      msSay('Paso ' + (i + 1) + ' de ' + steps.length + ': ' + fmt(sp.delta) + ' en las ' + COL_NAMES[sp.p] + ' (' + STEP_TYPE[sp.type] + ')');
+      if (h !== st.heaven) { st.heaven = h; render(c); await sleep(1300); if (!alive()) return; }
+      if (dd % 5 !== st.earth) { st.earth = dd % 5; render(c); await sleep(1300); if (!alive()) return; }
+    }
+    cols.forEach(k => k.el.classList.remove('msgood'));
+    const lost = ms.cuts >= MS_MAX_CUTS;
+    if (!lost) { msSay('Ahora tú: otra vez ' + msTermLabel(T) + '.'); await sleep(1600); if (!alive()) return; }
+    // 3) Se esconden y el soroban vuelve (invisible) al número de antes
+    ms.reveal = false; msVis();
+    await sleep(400); if (!alive()) return;
+    board.classList.remove('slow');
+    setValue(T.from); ms.moves = [];
+    ms.check = moveCheck(T.from, T.to);
+    if (lost) { msDeflate(); return; }
+    ms.busy = false; board.classList.remove('msbusy'); msVis();
+  }
+
+  // ----- Balón -----
+  function msBalloonDraw(fresh) {
+    if (!ms) return;
+    const T = MS_BAL[ms.bal % MS_BAL.length], g = el('msBal');
+    if (fresh || g.dataset.t !== T.n) {
+      // Válvula abajo (donde entra la manguera), el balón y un brillo
+      g.innerHTML = '<rect x="-7" y="-9" width="14" height="11" rx="3" fill="#333"/>' + T.body() +
+        '<ellipse cx="-34" cy="-136" rx="13" ry="22" fill="#fff" opacity=".35" transform="rotate(-35 -34 -136)"/><g class="mscuts"></g>';
+      g.dataset.t = T.n; g.removeAttribute('opacity');
+      if (fresh) { ms.s = 0.01; msScale(0.01, 0); }
+    }
+    g.querySelector('.mscuts').innerHTML = MS_CUT_POS.slice(0, ms.cuts).map(([x, y]) =>
+      '<path transform="translate(' + x + ' ' + y + ')" d="M-10 -5 L-4 3 L2 -4 L9 4" fill="none" stroke="#2b0b0b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+    msScale(0.34 + 0.132 * ms.k, 500);
+    el('msBInfo').textContent = T.e + ' ' + T.n + ' · ' + ms.k + '/' + MS_PER_BALLOON + ' · ✂️ ' + ms.cuts + '/' + MS_MAX_CUTS;
+  }
+  // Animación con requestAnimationFrame (las transformaciones CSS en <g> de SVG no son fiables)
+  function msTween(ms_, step, done) {
+    const t0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - t0) / ms_); step(k); if (k < 1) requestAnimationFrame(f); else if (done) done(); };
+    requestAnimationFrame(f);
+  }
+  function msScale(to, dur) {
+    const g = el('msBal'), from = ms.s;
+    ms.s = to;
+    // Desinflado se ve un poco aplastado; al inflarse se va poniendo redondo
+    const tf = v => 'scale(' + v.toFixed(3) + ' ' + (v * (0.7 + 0.3 * Math.max(0, Math.min(1, (v - 0.3) / 0.7)))).toFixed(3) + ')';
+    if (!dur) { g.setAttribute('transform', tf(to)); return; }
+    const back = k => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);  // un poco de rebote al inflar
+    msTween(dur, k => g.setAttribute('transform', tf(from + (to - from) * back(k))));
+  }
+  function msPump() {
+    const h = el('msPumpH');
+    msTween(240, k => h.setAttribute('transform', 'translate(0 ' + 28 * k + ')'), () => msTween(240, k => h.setAttribute('transform', 'translate(0 ' + 28 * (1 - k) + ')')));
+    audio.point();
+    ms.k++;
+    if (ms.k >= MS_PER_BALLOON) { msBalloonDraw(); setTimeout(msBoom, 520); }
+    else msBalloonDraw();
+  }
+  function msBoom() {
+    if (!ms) return;
+    const c = ms.cfg, t = Math.round(msElapsed() * 10) / 10, key = msBestKey(c), prev = uGet(key), g = el('msBal'), s0 = ms.s;
+    msTween(200, k => { g.setAttribute('transform', 'scale(' + s0 * (1 + 0.45 * k) + ')'); g.setAttribute('opacity', 1 - k); });
+    const r = el('msSvg').getBoundingClientRect();
+    spawn('bigemoji', '💥', { left: (r.left + r.width * 0.66) + 'px', top: (r.top + r.height * 0.45) + 'px' }, 1100);
+    fx.confetti(160, true); audio.fanfare();
+    uSet('msBalloons', uGet('msBalloons') + 1);
+    let txt = '💥 ¡Balón completo!';
+    if (c.c) {
+      const rec = !prev || t < prev;
+      if (rec) uSet(key, t);
+      txt += ' Tiempo: ' + fmtClock(t) + (rec ? ' · 🏆 ¡Nuevo récord!' : ' · Récord: ' + fmtClock(prev));
+    }
+    msSay(txt);
+    setTimeout(() => { if (!ms) return; ms.bal++; ms.k = 0; ms.cuts = 0; ms.acc = 0; ms.runSince = 0; msBalloonDraw(true); }, 1000);
+  }
+  function msLoseSong() {
+    try {
+      const a = new Audio(MS_LOSE_SONG);
+      a.volume = Math.min(1, Math.max(0, +el('volFx').value / 100));
+      const p = a.play();
+      if (p && p.catch) p.catch(() => { if (!arcSfx.play('over')) audio.fail(); });
+    } catch (e) { audio.fail(); }
+  }
+  function msDeflate() {
+    ms.busy = true; board.classList.add('msbusy');
+    const g = el('msBal'), s0 = ms.s;
+    msLoseSong();
+    msSay('😢 El balón se desinfló con 5 cortes. Empiezas con uno nuevo.', true);
+    ms.acc = 0; ms.runSince = 0;
+    msTween(2400, k => g.setAttribute('transform', 'translate(' + 10 * Math.sin(k * 22) * (1 - k) + ' ' + 6 * k + ') rotate(' + 16 * Math.sin(k * 18) * (1 - k) + ') scale(' + s0 * (1 - 0.8 * k) + ', ' + s0 * (1 - 0.86 * k) + ')'));
+    setTimeout(() => {
+      if (!ms) return;
+      ms.k = 0; ms.cuts = 0;
+      msBalloonDraw(true);
+      ms.busy = false; board.classList.remove('msbusy');
+      msNewEx();
+    }, 3300);
+  }
+
+  // ----- Pista de 3 segundos y clave de la profe -----
+  el('msPeek').addEventListener('click', () => {
+    if (!ms || ms.busy || ms.done || msTeacher || ms.peek || ms.peekLeft <= 0) return;
+    ms.peek = true; ms.peeks++; ms.peekLeft--; msVis();
+    clearTimeout(ms.peekT);
+    ms.peekT = setTimeout(() => { if (!ms) return; ms.peek = false; msVis(); }, MS_PEEK);
+  });
+  function msTeachUI() {
+    const b = el('msTeach');
+    b.textContent = msTeacher ? '🙈' : '🔑';
+    b.title = msTeacher ? 'Volver a esconder las cuentas' : 'Profe';
+    b.classList.toggle('on', msTeacher);
+  }
+  el('msTeach').addEventListener('click', () => {
+    if (msTeacher) { msTeacher = false; msTeachUI(); msVis(); return; }
+    el('msKeyIn').value = ''; el('msKeyErr').textContent = '';
+    el('msKey').classList.remove('hidden');
+    el('msKeyIn').focus();
+  });
+  function msKeyTry() {
+    if (el('msKeyIn').value === MS_KEY) { msTeacher = true; el('msKey').classList.add('hidden'); msTeachUI(); msVis(); }
+    else { el('msKeyErr').textContent = 'Clave incorrecta'; el('msKeyIn').value = ''; el('msKeyIn').focus(); }
+  }
+  el('msKeyOk').addEventListener('click', msKeyTry);
+  el('msKeyNo').addEventListener('click', () => el('msKey').classList.add('hidden'));
+  el('msKeyIn').addEventListener('keydown', e => { if (e.key === 'Enter') msKeyTry(); else if (e.key === 'Escape') el('msKey').classList.add('hidden'); });
 
   // ---------- Memoria: prueba de fórmulas ----------
   const QUIZ_LEN = 10;
@@ -6197,6 +6932,774 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'fall') scPause(); });
 
+  // ---------- Soroban juegos: Memory Soroban ----------
+  // Pedido de la profesora (2026-12-10): por rondas pasan sorobanes deslizándose; al terminar de pasar se escriben sus
+  // números (en cualquier orden). Al principio pasa uno solo; luego dos o más, pero con menos cifras. La velocidad
+  // sube con cada ronda y baja un poco cuando pasan más sorobanes. 3 vidas: una ronda con algún número mal quita una
+  // (y se repite con otros números). Récord: rondas superadas.
+  // [sorobanes, cifras] de cada ronda; al acabar la lista se repiten las 4 últimas, cada vez más rápido
+  const MM_ROUNDS = [[1, 1], [1, 1], [1, 2], [1, 2], [1, 3], [2, 1], [2, 1], [1, 3], [2, 2], [2, 2], [1, 4], [3, 1], [2, 2], [3, 1], [2, 3], [3, 2], [4, 1], [3, 2]];
+  const MM_H = 170; // alto máximo de cada soroban que pasa (con varios, se reparte el alto del escenario)
+  let mm = null;
+  const mmLevel = r => MM_ROUNDS[r <= MM_ROUNDS.length ? r - 1 : MM_ROUNDS.length - 4 + (r - 1 - MM_ROUNDS.length) % 4];
+  // Segundos que tarda un soroban en cruzar: menos con cada ronda; con más sorobanes (o más cifras), un poco más
+  const mmCross = (r, k, d) => Math.max(1.6, 6 - 0.28 * (r - 1)) * (1 + 0.18 * (k - 1)) * (1 + 0.1 * (d - 1));
+  function mmMenu() {
+    mmStop();
+    const best = uGet('memBest');
+    el('mmRecord').textContent = best ? '🏆 Récord: ' + best + (best === 1 ? ' ronda' : ' rondas') : '';
+    el('mmMenu').classList.remove('hidden');
+    ['mmBar', 'mmStage', 'mmInputRow', 'mmOver', 'mmPause'].forEach(id => el(id).classList.add('hidden'));
+    el('mmMsg').textContent = '';
+  }
+  function mmStop() {
+    if (mm) mm.dead = true;
+    mm = null;
+    el('mmPause').classList.add('hidden');
+  }
+  function mmStart() {
+    mmStop();
+    track('memoryPlays');
+    mm = { r: 1, lives: 3, cleared: 0, nums: 0, paused: false, dead: false, phase: 'show', items: [], waitT: 0 };
+    ['mmMenu', 'mmOver'].forEach(id => el(id).classList.add('hidden'));
+    ['mmBar', 'mmStage'].forEach(id => el(id).classList.remove('hidden'));
+    el('mmInputRow').classList.add('hidden');
+    mmRound();
+    const me = mm;
+    let last = performance.now();
+    const loop = now => {
+      if (mm !== me || me.dead) return;
+      const dt = me.paused ? 0 : Math.min(0.05, (now - last) / 1000);
+      last = now;
+      mmTick(dt);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  function mmHud() {
+    el('mmLives').textContent = '❤️'.repeat(Math.max(0, mm.lives)) + '🤍'.repeat(3 - Math.max(0, mm.lives));
+    el('mmCount').textContent = mm.cleared;
+    el('mmLevel').textContent = 'Ronda ' + mm.r;
+    const [k, d] = mmLevel(mm.r);
+    el('mmStats').textContent = k + (k === 1 ? ' soroban' : ' sorobanes') + ' · ' + d + (d === 1 ? ' cifra' : ' cifras');
+  }
+  function mmRound() {
+    const [k, d] = mmLevel(mm.r), stage = el('mmStage'), W = stage.clientWidth, H = stage.clientHeight, T = mmCross(mm.r, k, d);
+    stage.innerHTML = '';
+    mm.phase = 'show'; mm.k = k; mm.d = d;
+    const nums = [];
+    while (nums.length < k) {
+      const n = d === 1 ? rand(mm.r < 3 ? 1 : 0, 9) : rand(10 ** (d - 1), 10 ** d - 1);
+      // Al repetir una ronda tras un error, no se repiten los mismos números
+      if (!nums.includes(n) && !(mm.prev || []).includes(n)) nums.push(n);
+    }
+    mm.prev = nums;
+    // Cada soroban en su carril (altura) y saliendo un poco después del anterior
+    const lanes = shuffle(Array.from({ length: k }, (_, i) => i)), laneH = H / k, hh = Math.max(56, Math.min(MM_H, Math.floor(laneH) - 10));
+    mm.items = nums.map((n, i) => {
+      const div = document.createElement('div');
+      div.className = 'scab mmab';
+      div.innerHTML = scAbacus(n, d);
+      const svg = div.querySelector('svg');
+      svg.style.height = hh + 'px'; svg.style.width = 'auto';
+      const w = (16 + SC_COL * d) * hh / 124, y = Math.max(4, laneH * lanes[i] + (laneH - hh) / 2);
+      div.style.transform = 'translate(' + (W + 10) + 'px,' + y.toFixed(0) + 'px)';
+      stage.appendChild(div);
+      return { n, el: div, w, x: W + 10, y, delay: i * T * 0.42, speed: (W + w + 20) / T };
+    });
+    el('mmMsg').textContent = k === 1 ? '👀 Mira el soroban que pasa…' : '👀 Mira los ' + k + ' sorobanes que pasan…';
+    mmHud();
+  }
+  function mmTick(dt) {
+    if (mm.phase === 'result') {
+      mm.waitT -= dt;
+      if (mm.waitT > 0) return;
+      if (mm.lives <= 0) { mmOver(); return; }
+      el('mmInputRow').classList.add('hidden');
+      mmRound();
+      return;
+    }
+    if (mm.phase !== 'show') return;
+    let alive = 0;
+    mm.items.forEach(it => {
+      if (it.delay > 0) { it.delay -= dt; alive++; return; }
+      it.x -= it.speed * dt;
+      it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(0) + 'px)';
+      if (it.x + it.w > -10) alive++;
+    });
+    if (!alive) mmAsk();
+  }
+  const mmInputs = () => [...el('mmBoxes').children];
+  function mmAsk() {
+    mm.phase = 'ask';
+    el('mmStage').innerHTML = '<div class="mmq">?</div>';
+    const box = el('mmBoxes');
+    box.innerHTML = '';
+    for (let i = 0; i < mm.k; i++) {
+      const inp = document.createElement('input');
+      inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 6;
+      inp.placeholder = mm.k > 1 ? 'Nº ' + (i + 1) : 'Número';
+      inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); });
+      inp.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const empty = mmInputs().find(x => !x.value);
+        if (empty && inp.value) empty.focus(); else mmCheck();
+      });
+      box.appendChild(inp);
+    }
+    el('mmInputRow').classList.remove('hidden');
+    box.firstChild.focus();
+    el('mmMsg').textContent = mm.k === 1 ? '✍️ ¿Qué número tenía el soroban?' : '✍️ Escribe los ' + mm.k + ' números, en el orden que quieras';
+  }
+  function mmCheck() {
+    if (!mm || mm.phase !== 'ask' || mm.paused) return;
+    const inputs = mmInputs(), empty = inputs.find(x => !x.value);
+    if (empty) { empty.focus(); el('mmMsg').textContent = '✍️ Falta escribir ' + (inputs.filter(x => !x.value).length === 1 ? 'un número' : 'algunos números'); return; }
+    // No importa el orden: cada número escrito se busca entre los que pasaron (sin repetir)
+    const pool = mm.items.map((_, i) => i), hit = new Set();
+    let ok = 0;
+    inputs.forEach(inp => {
+      const n = parseInt(inp.value, 10), j = pool.findIndex(i => mm.items[i].n === n);
+      if (j >= 0) { hit.add(pool[j]); pool.splice(j, 1); ok++; inp.classList.add('ok'); } else inp.classList.add('bad');
+      inp.disabled = true;
+    });
+    const all = ok === mm.k;
+    mm.nums += ok;
+    // Se muestran quietos los sorobanes que pasaron, con su número
+    el('mmStage').innerHTML = '<div class="mmshow">' + mm.items.map((it, i) => '<figure class="' + (hit.has(i) ? 'ok' : 'miss') + '">' + scAbacus(it.n, mm.d) + '<figcaption>' + it.n + '</figcaption></figure>').join('') + '</div>';
+    if (all) {
+      mm.cleared++; track('memory');
+      streak++; renderScore(); addPoints(1 + mm.k * mm.d);
+      audio.correct(); fx.stars(6);
+      el('mmMsg').textContent = '✔ ¡Bien! ' + (mm.k === 1 ? 'Era el ' + mm.items[0].n : 'Eran ' + mm.items.map(it => it.n).join(' y '));
+      mm.r++;
+    } else {
+      mm.lives--;
+      countError(true);
+      el('mmMsg').textContent = '✖ ' + (mm.k === 1 ? 'Era el ' + mm.items[0].n : 'Eran ' + mm.items.map(it => it.n).join(' y ')) + (mm.lives > 0 ? ' · Otra vez esta ronda' : '');
+    }
+    mmHud();
+    mm.phase = 'result';
+    mm.waitT = all ? 1.6 : 2.8;
+  }
+  function mmOver() {
+    const score = mm.cleared, nums = mm.nums, isBest = score > uGet('memBest');
+    if (isBest) uSet('memBest', score);
+    mmStop();
+    ['mmBar', 'mmStage', 'mmInputRow'].forEach(id => el(id).classList.add('hidden'));
+    el('mmOverInfo').innerHTML = '🧠 Rondas superadas: <b>' + score + '</b><br>🔢 Números recordados: <b>' + nums + '</b>' + (isBest && score ? '<br>🏆 ¡Nuevo récord!' : '');
+    el('mmOver').classList.remove('hidden');
+    el('mmMsg').textContent = '';
+    if (!arcSfx.play('over')) audio.fanfare();
+    fx.confetti(120, true); fx.bigMsg('¡Fin del juego!');
+  }
+  function mmPause() {
+    if (!mm || mm.paused) return;
+    mm.paused = true;
+    el('mmPauseInfo').textContent = '🧠 Ronda ' + mm.r + ' · ' + '❤️'.repeat(Math.max(0, mm.lives));
+    el('mmPause').classList.remove('hidden');
+  }
+  function mmResume() {
+    if (!mm || !mm.paused) return;
+    mm.paused = false;
+    el('mmPause').classList.add('hidden');
+    if (mm.phase === 'ask') { const e = mmInputs().find(x => !x.value) || mmInputs()[0]; if (e) e.focus(); }
+  }
+  el('mmPlay').addEventListener('click', mmStart);
+  el('mmAgain').addEventListener('click', mmStart);
+  el('mmRestart').addEventListener('click', mmStart);
+  el('mmToMenu').addEventListener('click', mmMenu);
+  el('mmOverMenu').addEventListener('click', mmMenu);
+  el('mmPauseBtn').addEventListener('click', mmPause);
+  el('mmResume').addEventListener('click', mmResume);
+  el('mmSend').addEventListener('click', mmCheck);
+  el('mmToGames').addEventListener('click', () => { arcSfx.select(); toArcadeMenu(); });
+  el('mmStage').addEventListener('pointerdown', () => setTimeout(() => { if (mm && mm.phase === 'ask') { const e = mmInputs().find(x => !x.value); if (e) e.focus(); } }, 0));
+  document.addEventListener('keydown', e => {
+    if (mode !== 'memory' || !mm) return;
+    if (e.key === 'Escape') { e.preventDefault(); mm.paused ? mmResume() : mmPause(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'memory') mmPause(); });
+
+  // ---------- "Así se juega": demo animada en bucle junto a la explicación de cada juego ----------
+  // Pedido de la profesora (2026-12-10): en todos los juegos, un "video" corto que se repite mostrando cómo se juega.
+  // Cada demo es un guion async sobre un escenario pequeño (280×170) con una mano 👆 que toca y un texto abajo.
+  // Se detiene sola cuando su menú se oculta (al empezar a jugar) y vuelve a empezar cuando el menú aparece.
+  const DW = 280, DH = 170, DSTOP = { demoStop: true };
+  const DEMO_PANEL = { grid: 'sMenu', puzzle: 'pzMenu', key: 'kMenu', fit: 'fMenu', ritmo: 'rcMenu', fall: 'scMenu', memory: 'mmMenu', msoroban: 'msMenu',
+    marathon: 'arcMenu', thunder: 'arcMenu', faster: 'arcMenu', balance: 'duMenu', tbattle: 'duMenu', sbattle: 'duMenu', bbattle: 'duMenu',
+    lazos: 'lzMenu', nudos: 'ndMenu', mapache: 'mpMenu', bombas: 'bbMenu', flecha: 'flMenu', cuchillos: 'kvMenu', color: 'dcMenu' };
+  let demoCur = null;
+  function demoApi(box, tok) {
+    const stage = box.querySelector('.gdstage'), cap = box.querySelector('.gdcap');
+    const alive = () => !!demoCur && demoCur.tok === tok && box.isConnected && box.offsetParent !== null;
+    const wait = ms => new Promise((res, rej) => {
+      const end = performance.now() + ms;
+      const step = () => {
+        if (!alive()) return rej(DSTOP);
+        const left = end - performance.now();
+        if (left <= 0) res(); else setTimeout(step, Math.min(left, 200));
+      };
+      step();
+    });
+    // Promesa que nadie espera: si la demo se corta, que no quede un error suelto en la consola
+    const soft = p => { p.catch(() => {}); return p; };
+    const put = (e, p, ms = 0, ease = 'ease-in-out') => {
+      const d = e._d || (e._d = { x: 0, y: 0, s: 1, r: 0, o: 1 });
+      if (ms) void e.offsetWidth;
+      Object.assign(d, p);
+      e.style.transition = ms ? 'transform ' + ms + 'ms ' + ease + ', opacity ' + Math.min(ms, 450) + 'ms' : 'none';
+      e.style.transform = 'translate(' + d.x + 'px,' + d.y + 'px) translate(-50%,-50%) scale(' + d.s + ') rotate(' + d.r + 'deg)';
+      e.style.opacity = d.o;
+    };
+    const D = {
+      stage, alive, wait, put,
+      reset() {
+        stage.innerHTML = ''; stage.dataset.bg = ''; cap.textContent = '';
+        D.hand = D.add('👆', DW / 2, DH + 40, 'gdhand', { o: 0 });
+      },
+      bg(k) { stage.dataset.bg = k; },
+      add(html, x, y, cls = '', p = {}) {
+        const e = document.createElement('div');
+        e.className = 'gdi ' + cls; e.innerHTML = html;
+        stage.appendChild(e); put(e, { x, y, ...p });
+        return e;
+      },
+      mv(e, p, ms = 400, ease) { put(e, p, ms, ease); return soft(wait(ms)); },
+      say(t) { cap.innerHTML = t; cap.classList.remove('gdnew'); void cap.offsetWidth; cap.classList.add('gdnew'); },
+      hand2() { return D.add('👆', DW - 40, DH + 40, 'gdhand h2', { o: 0 }); },
+      async tap(x, y, ms = 450, h = D.hand) {
+        await D.mv(h, { x: x + 4, y: y + 15, o: 1, s: 1 }, ms);
+        D.ring(x, y);
+        await D.mv(h, { s: 0.8 }, 110);
+        await D.mv(h, { s: 1 }, 120);
+      },
+      hide(h = D.hand) { return D.mv(h, { y: DH + 40, o: 0 }, 400); },
+      ring(x, y) { const r = D.add('', x, y, 'gdring'); setTimeout(() => r.remove(), 650); },
+      float(t, x, y, cls = '') { const f = D.add(t, x, y, 'gdfloat ' + cls); D.mv(f, { y: y - 28, o: 0 }, 1100); setTimeout(() => f.remove(), 1150); return f; },
+      async type(e, s) { for (const ch of s) { e.textContent += ch; await wait(260); } },
+      async enter(e) { e.classList.add('go'); const k = D.add('⏎', e._d.x + 44, e._d.y, 'gdenter'); await wait(320); e.classList.remove('go'); k.remove(); },
+      // Posición en pantalla de un elemento que se está moviendo (para tocarlo o hacerlo estallar donde va)
+      here(e) {
+        const r = e.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / DW || 1;
+        return { x: (r.left + r.width / 2 - s.left) / k, y: (r.top + r.height / 2 - s.top) / k };
+      },
+      freeze(e) { put(e, D.here(e), 0); },
+      // Soroban pequeño: set(v) mueve las cuentas; x(c) / y(c, parte, k) dan dónde está cada cuenta (para tocarla)
+      abacus(x, y, cols, v = 0, cls = '') {
+        const W = cols * 24 + 10, H = 114;
+        const w = D.add('<div class="gdab ' + cls + '" style="width:' + W + 'px"><i class="gdbeam"></i></div>', x, y, 'gdabw');
+        const box = w.firstChild, cs = [];
+        for (let c = 0; c < cols; c++) {
+          const cx = 14 + 24 * c;
+          box.insertAdjacentHTML('beforeend', '<i class="gdrod" style="left:' + (cx - 1.5) + 'px"></i>');
+          const mk = k => { const b = document.createElement('b'); b.className = 'gdbd ' + k; b.style.left = (cx - 10) + 'px'; box.appendChild(b); return b; };
+          cs.push([mk('h'), mk('e'), mk('e'), mk('e'), mk('e')]);
+        }
+        const dig = (val, c) => +String(val).padStart(cols, '0').slice(-cols)[c];
+        const top = (val, c, part, k) => { const d = dig(val, c); return part === 'h' ? (d >= 5 ? 16 : 2) : (k < d % 5 ? 33 + 10 * k : 97 - 10 * (3 - k)); };
+        const A = {
+          el: w, v,
+          set(nv, ms = 380) {
+            A.v = nv;
+            cs.forEach((col, c) => col.forEach((b, i) => { b.style.transition = 'top ' + ms + 'ms ease-out'; b.style.top = top(nv, c, i ? 'e' : 'h', i - 1) + 'px'; }));
+            return soft(wait(ms));
+          },
+          x: c => w._d.x - W / 2 + 3 + 14 + 24 * c,
+          y: (c, part, k = 0, val = A.v) => w._d.y - H / 2 + 3 + top(val, c, part, k) + 5
+        };
+        A.set(v, 0);
+        return A;
+      }
+    };
+    return D;
+  }
+  function demoShow(m) {
+    const pid = DEMO_PANEL[m], panel = pid && DEMOS[m] && el(pid);
+    if (!panel || panel.classList.contains('hidden') || panel.offsetParent === null) return;
+    if (demoCur && demoCur.m === m && demoCur.alive()) return;
+    let box = panel.querySelector(':scope > .gdemo');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'gdemo';
+      box.innerHTML = '<div class="gdtitle">▶ Así se juega</div><div class="gdstage"></div><div class="gdcap"></div>';
+      panel.prepend(box);
+      panel.classList.add('hasdemo');
+    }
+    const tok = {}, D = demoApi(box, tok);
+    demoCur = { m, tok, alive: D.alive };
+    (async () => {
+      while (D.alive()) {
+        D.reset();
+        try { await DEMOS[m](D); await D.wait(1200); } catch (e) { if (e !== DSTOP) console.error(e); return; }
+      }
+    })();
+  }
+  // El menú de un juego aparece por muchos caminos (lista de actividades, botón Menú, fin de partida…): se revisa cada poco
+  setInterval(() => { if (!document.hidden && DEMO_PANEL[mode]) demoShow(mode); }, 700);
+
+  // Thunder y Faster-faster: operaciones seguidas sobre el resultado anterior
+  async function dmOps(D, faster) {
+    D.bg('night');
+    const A = D.abacus(80, 95, 2, 0, 'arc');
+    const op = D.add('', 205, 75, 'gdop big'), hud = D.add('', 205, 125, 'gdhud'), clk = D.add('', 205, 25, 'gdhud');
+    const t0 = performance.now(), fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    const show = () => { const s = Math.floor((performance.now() - t0) / 1000); clk.textContent = faster ? '⏳ ' + fmt(180 - s) : '⏱ ' + fmt(s); };
+    show();
+    const iv = setInterval(show, 250);
+    try {
+      D.say(faster ? 'Tienes 3 minutos: haz todas las operaciones que puedas' : '20 operaciones, cada una sobre el resultado anterior');
+      const seq = [['+6', [[1, 'h', 0, 5], [1, 'e', 0, 6]]], ['+7', [[0, 'e', 0, 16], [1, 'h', 0, 11], [1, 'e', 2, 13]]], ['−5', [[0, 'e', 0, 3], [1, 'h', 0, 8]]]];
+      for (const [i, [t, mv]] of seq.entries()) {
+        op.textContent = t; hud.textContent = faster ? '✔ ' + i : (i + 1) + ' / 20';
+        D.put(op, { s: 1.3 }, 0); D.put(op, { s: 1 }, 250);
+        if (i === 1) D.say('Mueve las cuentas con las fórmulas: amigos del 5 y del 10');
+        for (const [c, p, k, nv] of mv) { await D.tap(A.x(c), A.y(c, p, k)); await A.set(nv, 300); }
+        D.float('✔', 205, 52);
+        await D.wait(250);
+      }
+      hud.textContent = faster ? '✔ 3' : '3 / 20';
+      await D.hide();
+      D.say(faster ? '¿Cuántas logras antes de que se acabe el tiempo?' : '¡Termínalas en el menor tiempo! ⏱');
+      await D.wait(1800);
+    } finally { clearInterval(iv); }
+  }
+
+  const DEMOS = {
+    grid: async D => {
+      D.bg('space');
+      const cells = [];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) cells.push(D.add('', 80 + 40 * c, 40 + 40 * r, 'gdcell'));
+      const pick = [1, 6, 8], figs = ['🛰️', '👨‍🚀', '🌌'];
+      D.say('Aparecen figuras en la cuadrícula: ¡mira dónde están!');
+      pick.forEach((i, k) => { cells[i].textContent = figs[k]; });
+      await D.wait(2200);
+      pick.forEach(i => { cells[i].textContent = ''; });
+      D.say('Se esconden… ¿dónde estaban?');
+      await D.wait(1200);
+      D.say('Toca las casillas donde estaban');
+      for (const [k, i] of pick.entries()) { await D.tap(cells[i]._d.x, cells[i]._d.y); cells[i].textContent = figs[k]; cells[i].classList.add('ok'); }
+      await D.hide();
+      D.say('✔ ¡Todas! La siguiente ronda es más difícil');
+      await D.wait(1500);
+    },
+    puzzle: async D => {
+      D.bg('sky');
+      const pic = ['🌞', '🌈', '☁️', '🌳', '🏠', '🌳', '🌷', '🐶', '🌷'], cells = [];
+      pic.forEach((e, i) => cells.push(D.add(i === 4 ? '' : e, 110 + 30 * (i % 3), 24 + 30 * Math.floor(i / 3), 'gdpz' + (i === 4 ? ' hole' : ''))));
+      const P = [D.add('🏠', 70, 140, 'gdpz piece', { r: 90 }), D.add('🐱', 140, 140, 'gdpz piece'), D.add('🏠', 210, 140, 'gdpz piece')];
+      D.say('A la imagen le falta una pieza: el hueco negro');
+      await D.wait(1800);
+      D.say('Solo una encaja: igual forma e igual dibujo');
+      await D.tap(70, 140);
+      P[0].classList.add('bad'); D.float('✖ girada', 70, 116, 'bad');
+      D.say('¡Ojo con las trampas! Esta está girada');
+      await D.wait(1300);
+      P[0].classList.remove('bad');
+      D.say('Esta sí: mismo dibujo y bien derecha');
+      await D.tap(210, 140);
+      await D.hide();
+      await D.mv(P[2], { x: 140, y: 54 }, 650);
+      cells[4].classList.remove('hole'); P[2].classList.add('ok');
+      D.say('✔ ¡Encajó! Completa todas las imágenes que puedas');
+      await D.wait(1600);
+    },
+    key: async D => {
+      D.bg('dark');
+      const disc = n => '<svg viewBox="-36 -36 72 72" width="72" height="72"><circle r="30" fill="#f4a261" stroke="#8a4b17" stroke-width="3"/>' +
+        n.map(x => '<rect x="' + (x - 4) + '" y="' + (-Math.sqrt(900 - x * x) - 4).toFixed(1) + '" width="8" height="11" fill="#1b2a3a"/>').join('') + '</svg>';
+      const key = t => '<svg viewBox="-42 -14 84 26" width="84" height="26"><rect x="-40" y="0" width="80" height="9" rx="3" fill="#cfd8e3" stroke="#5c6b7a" stroke-width="1.5"/>' +
+        t.map(x => '<rect x="' + (x - 3.5) + '" y="-8" width="7" height="9" fill="#cfd8e3" stroke="#5c6b7a" stroke-width="1.5"/>').join('') + '</svg>';
+      const N = [12, -14];
+      const d = D.add(disc(N), 140, 50);
+      D.add(key(N), 50, 145); const K = D.add(key(N.map(x => -x)), 140, 145); D.add(key([-4, 18]), 230, 145);
+      D.say('El círculo tiene muescas (huecos) en su borde');
+      await D.wait(1600);
+      D.say('Imagínalo dándose la vuelta: ¡las muescas quedan abajo!');
+      await D.mv(d, { r: 180 }, 1300);
+      await D.wait(500);
+      D.say('Toca la llave que encaja');
+      await D.tap(140, 150);
+      await D.hide();
+      await D.mv(d, { y: 110 }, 700);
+      K.classList.add('ok'); D.ring(140, 140);
+      D.say('✔ ¡Encaja! Los dientes entran en las muescas');
+      await D.wait(1700);
+    },
+    fit: async D => {
+      D.bg('sky');
+      const holes = [0, 5], col = ['#e63946', '#2a9d8f', '#f4a261', '#457b9d', '#e9c46a', '#8338ec', '#ff6b6b', '#06d6a0', '#118ab2'], P = [];
+      D.add('Objetivo', 76, 20, 'gdlbl'); D.add('Caja', 204, 20, 'gdlbl');
+      for (let i = 0; i < 9; i++) D.add('', 50 + 26 * (i % 3), 56 + 26 * Math.floor(i / 3), 'gdfit' + (holes.includes(i) ? ' hole' : ''));
+      for (let i = 0; i < 9; i++) { const p = D.add('', 178 + 26 * (i % 3), 56 + 26 * Math.floor(i / 3), 'gdfit'); p.style.background = col[i]; P.push(p); }
+      D.say('La forma objetivo tiene huecos oscuros');
+      await D.wait(1700);
+      D.say('Toca piezas de la caja para quitarlas');
+      for (const i of holes) { await D.tap(P[i]._d.x, P[i]._d.y); await D.mv(P[i], { s: 0.1, o: 0 }, 250); }
+      await D.hide();
+      D.say('✔ ¡Quedaron los mismos huecos!');
+      await D.wait(1600);
+    },
+    ritmo: async D => {
+      D.bg('concert');
+      D.add('', 60, 85, 'gdrline');
+      const seq = ['clap', 'snapR', 'clap', 'shL'], v = 90;
+      const notes = seq.map((g, i) => { const n = D.add(RC_G[g].e, 330 + 75 * i, 85, 'gdnote'); n.style.borderColor = RC_G[g].c; return n; });
+      D.say('La partitura avanza hacia la línea roja');
+      notes.forEach(n => D.mv(n, { x: -60 }, (n._d.x + 60) / v * 1000, 'linear'));
+      let t = 0;
+      for (const [i, n] of notes.entries()) {
+        const hit = (330 + 75 * i - 60) / v * 1000;
+        await D.wait(hit - t); t = hit;
+        const g = RC_G[seq[i]];
+        D.say(g.v);
+        n.classList.add('hit');
+        const b = D.add(g.e, 170, 80, 'gdbig'); D.mv(b, { s: 1.6, o: 0 }, 700);
+      }
+      await D.wait(700);
+      D.say('Cuando la nota llega a la línea roja, ¡haz ese gesto!');
+      await D.wait(1500);
+    },
+    fall: async D => {
+      D.bg('night');
+      D.add('', 140, 128, 'gdline');
+      const inp = D.add('', 140, 152, 'gdinp');
+      const a = D.add(scAbacus(7, 1), 85, -30, 'gdsc'), b = D.add(scAbacus(38, 2), 195, -30, 'gdsc');
+      D.say('Caen sorobanes, cada uno con un número');
+      D.mv(a, { y: 95 }, 5200, 'linear');
+      await D.wait(900);
+      D.mv(b, { y: 95 }, 5200, 'linear');
+      await D.wait(1300);
+      D.say('Escribe el número que ves y pulsa Enter ⏎');
+      for (const [s, e] of [['7', a], ['38', b]]) {
+        await D.type(inp, s); await D.enter(inp);
+        D.freeze(e); D.put(e, { s: 1.3, o: 0 }, 350); D.float('✔ ' + s, e._d.x, e._d.y);
+        inp.textContent = '';
+        await D.wait(600);
+      }
+      D.say('¡Léelos antes de que crucen la línea roja!');
+      await D.wait(1600);
+    },
+    memory: async D => {
+      D.bg('night');
+      D.say('Mira el soroban que pasa: ¿qué número tiene?');
+      const a = D.add(scAbacus(25, 2), 330, 72, 'gdsc big');
+      await D.mv(a, { x: -60 }, 3200, 'linear');
+      const q = D.add('?', 140, 70, 'gdq'), i1 = D.add('', 140, 150, 'gdinp');
+      D.say('Escribe su número y pulsa Enter ⏎');
+      await D.type(i1, '25'); await D.enter(i1); i1.classList.add('ok');
+      q.remove();
+      const s = D.add(scAbacus(25, 2), 140, 70, 'gdsc big'); D.float('✔', 178, 40);
+      await D.wait(1300);
+      s.remove(); i1.remove();
+      D.say('Después pasan dos o más, con menos cifras');
+      const b = D.add(scAbacus(3, 1), 320, 42, 'gdsc'), c = D.add(scAbacus(8, 1), 380, 106, 'gdsc');
+      D.mv(b, { x: -40 }, 2900, 'linear');
+      await D.mv(c, { x: -40 }, 3400, 'linear');
+      const q2 = D.add('?', 140, 70, 'gdq'), i2 = D.add('', 100, 150, 'gdinp sm'), i3 = D.add('', 180, 150, 'gdinp sm');
+      D.say('Escríbelos en el orden que quieras');
+      await D.type(i2, '8'); await D.enter(i2); await D.type(i3, '3'); await D.enter(i3);
+      i2.classList.add('ok'); i3.classList.add('ok'); q2.remove();
+      D.say('✔ ¡Bien! Tienes 3 vidas: ❤️❤️❤️');
+      await D.wait(1600);
+    },
+    msoroban: async D => {
+      D.bg('paper');
+      const A = D.abacus(78, 95, 2, 0, 'sober invis');
+      const ch = D.add('', 200, 24, 'gdchain'), bal = D.add('⚽', 212, 110, 'gdbal', { s: 0.55 });
+      const chain = i => { ch.innerHTML = ['3', '+ 4'].map((t, k) => '<span class="' + (k < i ? 'done' : k === i ? 'cur' : '') + '">' + t + '</span>').join(' ') + ' = ' + (i > 1 ? '<b>7</b>' : '?'); };
+      // Toca donde estaría la cuenta: su lugar brilla y el brillo viaja hasta donde queda
+      const glowTap = async (c, p, k, nv) => {
+        const x = A.x(c), y0 = A.y(c, p, k), y1 = A.y(c, p, k, nv);
+        await D.tap(x, y0);
+        const g = D.add('', x, y0, 'gdglow');
+        A.set(nv);
+        await D.mv(g, { y: y1 }, 450);
+        D.mv(g, { o: 0 }, 400);
+      };
+      chain(0);
+      D.say('Las cuentas no se ven: imagina el soroban');
+      await D.wait(1700);
+      D.say('Toca donde estaría cada cuenta: su lugar brilla');
+      await glowTap(1, 'e', 2, 3);
+      chain(1);
+      D.say('+4 con el amigo del 5: baja el 5 y quita 1');
+      await glowTap(1, 'h', 0, 8);
+      await glowTap(1, 'e', 2, 7);
+      await D.hide();
+      chain(2);
+      A.el.firstChild.classList.remove('invis');
+      D.say('✔ ¡Correcto! El resultado queda a la vista');
+      await D.mv(bal, { s: 0.85 }, 500);
+      D.float('+1', 236, 72);
+      await D.wait(1200);
+      D.say('Cada ejercicio bien hecho infla el balón; a los 5 ¡explota! 🎉');
+      await D.wait(1900);
+    },
+    marathon: async D => {
+      D.bg('night');
+      const A = D.abacus(80, 90, 2, 0, 'arc');
+      D.add('', 212, 162, 'gdfloor');
+      const ops = ['+3', '+5', '−2'].map(t => D.add(t, 212, -20, 'gdop'));
+      D.say('Las operaciones bajan por la columna y se apilan');
+      for (const [i, o] of ops.entries()) await D.mv(o, { y: 144 - 24 * i }, 650, 'ease-in');
+      D.say('Haz siempre la de más abajo, sobre el resultado anterior');
+      const steps = [[1, 'e', 2, 3], [1, 'h', 0, 8], [1, 'e', 1, 6]];
+      for (const [i, [c, p, k, nv]] of steps.entries()) {
+        ops[i].classList.add('cur');
+        await D.tap(A.x(c), A.y(c, p, k)); await A.set(nv);
+        D.put(ops[i], { s: 1.4, o: 0 }, 300); D.float('✔', 212, ops[i]._d.y - 6);
+        ops.slice(i + 1).forEach(o => D.put(o, { y: o._d.y + 24 }, 300));
+        await D.wait(350);
+      }
+      await D.hide();
+      D.say('Un movimiento equivocado o tocar el suelo termina la carrera');
+      await D.wait(1900);
+    },
+    thunder: D => dmOps(D, false),
+    faster: D => dmOps(D, true),
+    balance: async D => {
+      D.bg('fantasy');
+      const A = D.abacus(90, 104, 2, 0, 'arc'), ball = D.add('', 90, 40, 'gdball');
+      D.add('←', 40, 156, 'gdkey'); const kR = D.add('→', 140, 156, 'gdkey');
+      D.say('Una bolita mágica descansa sobre tu soroban');
+      await D.wait(1400);
+      D.say('El viento la empuja… inclina con ← → para que no se caiga');
+      D.put(A.el, { r: -7 }, 700); await D.mv(ball, { x: 62, y: 44 }, 700);
+      kR.classList.add('on');
+      D.put(A.el, { r: 4 }, 600); await D.mv(ball, { x: 98, y: 39 }, 600);
+      kR.classList.remove('on');
+      D.put(A.el, { r: 0 }, 400); await D.mv(ball, { x: 90, y: 40 }, 400);
+      D.say('Y a la vez resuelve las operaciones que bajan');
+      const o = D.add('+4', 218, -20, 'gdop');
+      await D.mv(o, { y: 140 }, 900, 'ease-in');
+      await D.tap(A.x(1), A.y(1, 'e', 3)); await A.set(4);
+      D.put(o, { s: 1.4, o: 0 }, 300); D.float('✔', 218, 120);
+      await D.hide();
+      D.say('Pierdes si la bolita se cae o se juntan 3 operaciones');
+      await D.wait(1900);
+    },
+    tbattle: async D => {
+      D.bg('night');
+      const A = D.abacus(62, 102, 2, 0, 'arc'), B = D.abacus(218, 102, 2, 0, 'arc p2'), H2 = D.hand2();
+      D.add('J1', 62, 30, 'gdtag'); D.add('J2', 218, 30, 'gdtag p2');
+      const op = D.add('', 140, 70, 'gdop big'), pa = D.add('0/20', 62, 162, 'gdhud'), pb = D.add('0/20', 218, 162, 'gdhud');
+      D.say('Los dos reciben las mismas operaciones');
+      op.textContent = '+3';
+      await D.tap(A.x(1), A.y(1, 'e', 2)); A.set(3); pa.textContent = '1/20';
+      await D.tap(B.x(1), B.y(1, 'e', 2), 450, H2); B.set(3); pb.textContent = '1/20';
+      D.say('Cada uno sobre su resultado anterior');
+      op.textContent = '+5';
+      await D.tap(A.x(1), A.y(1, 'h', 0)); A.set(8); pa.textContent = '2/20';
+      await D.tap(B.x(1), B.y(1, 'h', 0), 450, H2); B.set(8); pb.textContent = '2/20';
+      await D.hide(); await D.hide(H2);
+      D.say('Gana quien termine primero las 20 operaciones 🏆');
+      pa.textContent = '20/20 🏆'; D.float('¡J1 gana!', 62, 50);
+      await D.wait(1900);
+    },
+    sbattle: async D => {
+      D.bg('night');
+      const A = D.abacus(42, 100, 2, 0, 'arc'), B = D.abacus(182, 100, 2, 0, 'arc p2'), CX = [108, 248], st = [[], []];
+      D.add('J1', 42, 26, 'gdtag'); D.add('J2', 182, 26, 'gdtag p2');
+      CX.forEach(x => D.add('', x, 164, 'gdfloor sm'));
+      const drop = (p, t, cls = '') => { const o = D.add(t, CX[p], -20, 'gdop sm ' + cls); st[p].push(o); return D.mv(o, { y: 150 - 22 * (st[p].length - 1) }, 600, 'ease-in'); };
+      const pop = p => { const o = st[p].shift(); D.put(o, { s: 1.4, o: 0 }, 300); st[p].forEach(q => D.put(q, { y: q._d.y + 22 }, 300)); };
+      D.say('Las operaciones bajan por la columna de cada jugador y se apilan');
+      drop(0, '+6'); await drop(1, '+6');
+      drop(0, '⚔+7', 'mix'); await drop(1, '⚔+7', 'mix');
+      D.say('Haz siempre la de más abajo');
+      for (const [c, p, k, nv] of [[1, 'h', 0, 5], [1, 'e', 0, 6]]) { await D.tap(A.x(c), A.y(c, p, k)); await A.set(nv, 300); }
+      pop(0);
+      D.say('⚔ Método mixto: si la resuelves, a tu rival le cae otra');
+      for (const [c, p, k, nv] of [[0, 'e', 0, 16], [1, 'h', 0, 11], [1, 'e', 2, 13]]) { await D.tap(A.x(c), A.y(c, p, k)); await A.set(nv, 300); }
+      pop(0);
+      await D.hide();
+      const atk = D.add('+4', CX[0], 130, 'gdop sm atk');
+      await D.mv(atk, { x: CX[1], y: 20 }, 650);
+      atk.remove();
+      await drop(1, '+4');
+      D.say('Si se te acumulan 6, pierdes');
+      await D.wait(1900);
+    },
+    bbattle: async D => {
+      D.bg('fantasy');
+      const A = D.abacus(70, 104, 2, 0, 'arc'), B = D.abacus(210, 104, 2, 0, 'arc p2');
+      const ba = D.add('', 70, 40, 'gdball'), bb = D.add('', 210, 40, 'gdball p2'), op = D.add('+3', 140, 24, 'gdop sm');
+      D.add('J1: A / D', 70, 162, 'gdhud sm'); D.add('J2: ← →', 210, 162, 'gdhud sm');
+      D.say('Cada jugador mantiene su bolita sobre su soroban');
+      D.put(A.el, { r: 6 }, 600); D.mv(ba, { x: 92, y: 43 }, 600); D.put(B.el, { r: -6 }, 600); await D.mv(bb, { x: 188, y: 43 }, 600);
+      D.put(A.el, { r: 0 }, 500); D.mv(ba, { x: 70, y: 40 }, 500); D.put(B.el, { r: 0 }, 500); await D.mv(bb, { x: 210, y: 40 }, 500);
+      D.say('…mientras los dos resuelven las mismas operaciones');
+      await D.tap(A.x(1), A.y(1, 'e', 2)); A.set(3);
+      await D.hide();
+      op.textContent = '+5';
+      D.put(B.el, { r: -14 }, 500); await D.mv(bb, { x: 178, y: 50 }, 500);
+      await D.mv(bb, { x: 150, y: 200 }, 600, 'ease-in');
+      D.say('¡A J2 se le cayó la bolita! Gana J1 🏆');
+      D.float('🏆', 70, 22);
+      await D.wait(1900);
+    },
+    lazos: async D => {
+      D.bg('paper');
+      const X = [55, 140, 225], ends = ['🐯', '🪺', '🧱'], R = [[0, 2], [1, 0], [2, 1]];
+      const path = ([a, b]) => 'M' + X[a] + ' 34 C' + X[a] + ' 95 ' + X[b] + ' 70 ' + X[b] + ' 130';
+      const svg = D.add('<svg width="280" height="170" viewBox="0 0 280 170">' + R.map(r => '<path class="gdrope" d="' + path(r) + '"/>').join('') +
+        R.map(r => '<path class="gdtrace" d="' + path(r) + '"/>').join('') + '</svg>', 140, 85);
+      const birds = X.map(x => D.add('🐦', x, 20, 'gdbird'));
+      X.forEach((x, i) => D.add(ends[i], x, 148, 'gdend'));
+      const tr = [...svg.querySelectorAll('.gdtrace')];
+      const trace = async i => {
+        const p = tr[i], L = p.getTotalLength();
+        p.style.transition = 'none'; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.opacity = 1;
+        void p.getBoundingClientRect();
+        p.style.transition = 'stroke-dashoffset 1.3s linear'; p.style.strokeDashoffset = 0;
+        await D.wait(1300);
+      };
+      D.say('Cada pájaro tiene un lazo… ¡están enredados!');
+      await D.wait(1600);
+      D.say('Sigue cada lazo con la vista');
+      await trace(0); D.float('✖', 225, 126, 'bad');
+      await D.wait(500);
+      await trace(2); D.float('🪺 ✔', 140, 126);
+      D.say('Este llega al nido: ¡tócalo!');
+      await D.tap(225, 20);
+      await D.hide();
+      const p = tr[2], L = p.getTotalLength();
+      for (let q = 0; q <= 1.0001; q += 0.04) { const pt = p.getPointAtLength(L * q); D.put(birds[2], { x: pt.x, y: pt.y }); await D.wait(40); }
+      D.say('✔ ¡Llegó a su nido! 🪺');
+      await D.wait(1600);
+    },
+    nudos: async D => {
+      D.bg('paper');
+      const a = ndMake('l13', true) || ndMake('inf', true), b = ndMake('t23', false);
+      if (!a || !b) { D.say('Toca la cuerda que queda suelta al halar las puntas'); await D.wait(3000); return; }
+      const L = D.add('<svg viewBox="0 0 200 200" width="110" height="110">' + ndSVG(a, '#6ab04c') + '</svg>', 75, 70);
+      const K = D.add('<svg viewBox="0 0 200 200" width="110" height="110">' + ndSVG(b, '#e76f51') + '</svg>', 205, 70);
+      D.say('Cada dibujo es una sola cuerda con dos puntas');
+      await D.wait(1700);
+      D.say('Fíjate en los cruces: ¿por encima o por debajo?');
+      await D.wait(1900);
+      D.say('Si halas las puntas, solo una queda suelta');
+      const s1 = D.add('<svg width="120" height="16"><path d="M6 8 H114" stroke="#6ab04c" stroke-width="7" stroke-linecap="round"/></svg>', 75, 70, '', { o: 0 });
+      const s2 = D.add('🪢', 205, 70, 'gdknot', { o: 0 });
+      D.put(L, { s: 0.6, o: 0 }, 700); D.put(s1, { o: 1 }, 700); D.put(K, { s: 0.5, o: 0 }, 700);
+      await D.mv(s2, { o: 1 }, 700);
+      D.add('✔ suelta', 75, 140, 'gdlbl ok'); D.add('✖ nudo', 205, 140, 'gdlbl bad');
+      await D.wait(1700);
+      D.put(s1, { o: 0 }, 400); D.put(s2, { o: 0 }, 400); D.put(L, { s: 1, o: 1 }, 400); await D.mv(K, { s: 1, o: 1 }, 400);
+      D.say('Toca la que queda suelta');
+      await D.tap(75, 70);
+      await D.hide();
+      D.float('✔', 75, 40);
+      await D.wait(1300);
+    },
+    mapache: async D => {
+      D.bg('meadow');
+      const X = [60, 140, 220];
+      X.forEach(x => D.add('', x, 132, 'gdhole'));
+      const up = async (i, html) => { const m = D.add(html, X[i], 132, 'gdcrit', { s: 0.2, o: 0 }); await D.mv(m, { y: 104, s: 1, o: 1 }, 300); return m; };
+      const down = m => D.mv(m, { y: 132, s: 0.2, o: 0 }, 300);
+      D.say('Mapache normal: tócalo una vez');
+      let m = await up(0, '🦝');
+      await D.tap(60, 104); D.float('+1', 60, 82); await down(m);
+      D.say('Con armadura 🛡️: tócalo dos veces');
+      m = await up(2, '🦝<i>🛡️</i>');
+      await D.tap(220, 104); m.classList.add('hit'); await D.tap(220, 104); D.float('+1', 220, 82); await down(m);
+      await D.hide();
+      D.say('Con vendas 🩹: ¡no lo toques! Espera a que se vaya');
+      m = await up(1, '🦝<i>🩹</i>');
+      await D.wait(2000);
+      await down(m); D.float('✔', 140, 100);
+      await D.wait(1100);
+    },
+    bombas: async D => {
+      D.bg('nightsky');
+      const bomb = (k, c) => '<svg class="bb" viewBox="-56 -70 112 126" width="56" height="63"><g class="bbin">' + bbSVG(k, c) + '</g></svg>';
+      const r = D.add(bomb('sphere', 'red'), 90, 200), b = D.add(bomb('dyn', 'blue'), 205, 215);
+      D.say('Las bombas flotan como globos');
+      D.mv(b, { y: 70 }, 3600, 'ease-out');
+      await D.mv(r, { y: 85 }, 1800, 'ease-out');
+      D.say('Roja: espera a que parpadee…');
+      await D.wait(1200);
+      r.firstChild.classList.add('warn');
+      D.say('¡Ahora! Dispárale mientras parpadea');
+      await D.wait(300);
+      await D.tap(90, 85);
+      D.put(r, { s: 1.5, o: 0 }, 250); const f = D.add('🎆', 90, 85, 'gdbig'); D.mv(f, { s: 1.4, o: 0 }, 900); D.float('+1', 90, 58);
+      await D.hide();
+      D.say('Las azules no se tocan: estallan solas');
+      await D.wait(700);
+      b.firstChild.classList.add('warn');
+      await D.wait(900);
+      D.freeze(b); D.put(b, { s: 1.4, o: 0 }, 250); const g = D.add('💥', b._d.x, b._d.y, 'gdbig'); D.mv(g, { s: 1.4, o: 0 }, 900);
+      await D.wait(1300);
+    },
+    flecha: async D => {
+      D.bg('snow');
+      const T = [30, 62, 94].map((y, i) => D.add('🎯', [140, 140, 140][i], y, 'gdtgt'));
+      D.add('🏹', 140, 152, 'gdbow', { r: -45 });
+      D.say('Las dianas se mueven de un lado a otro');
+      await Promise.all([D.mv(T[0], { x: 225 }, 1100), D.mv(T[1], { x: 55 }, 1100), D.mv(T[2], { x: 200 }, 1100)]);
+      await Promise.all([D.mv(T[0], { x: 70 }, 1300), D.mv(T[1], { x: 210 }, 1300), D.mv(T[2], { x: 90 }, 1300)]);
+      D.say('Espera a que todas queden en línea…');
+      await Promise.all(T.map(t => D.mv(t, { x: 140 }, 1300)));
+      D.say('…¡y lanza tu única flecha!');
+      await D.tap(140, 152);
+      await D.hide();
+      const ar = D.add('❄️', 140, 135, 'gdarrow');
+      await D.mv(ar, { y: -20 }, 600, 'linear');
+      T.forEach(t => t.classList.add('ok')); D.float('✔ ¡Todas!', 140, 70);
+      await D.wait(1500);
+    },
+    cuchillos: async D => {
+      D.bg('circus');
+      const W = D.add('<div class="gdwheel"></div>', 140, 58), wheel = W.firstChild;
+      const knife = '<svg viewBox="-6 -24 12 48" width="12" height="44"><path d="M0 -24 L5 -6 L5 4 L-5 4 L-5 -6 Z" fill="#dfe6ee" stroke="#6b7a89"/>' +
+        '<rect x="-4" y="4" width="8" height="18" rx="3" fill="#8a4b17"/></svg>';
+      D.say('El círculo gira. Toca para lanzar cada cuchillo 🔪');
+      for (let i = 0; i < 3; i++) {
+        const k = D.add(knife, 140, 150);
+        await D.wait(650);
+        await D.tap(205, 150);
+        await D.mv(k, { y: 110 }, 200, 'ease-in');
+        const m = new DOMMatrix(getComputedStyle(wheel).transform), ang = Math.atan2(m.b, m.a) * 180 / Math.PI;
+        k.remove();
+        wheel.insertAdjacentHTML('beforeend', '<div class="gdarm" style="transform:rotate(' + (-ang).toFixed(1) + 'deg)"><div class="gdkn">' + knife + '</div></div>');
+        D.float('+1', 140, 122);
+        if (i === 0) D.say('Espera el momento justo para que se clave');
+      }
+      await D.hide();
+      D.say('¡Si un cuchillo choca con otro, pierdes el nivel!');
+      await D.wait(2000);
+    },
+    color: async D => {
+      D.bg('fruity');
+      const word = D.add('ROJO', 140, 152, 'gdword');
+      const F = [['🍎', 60], ['🍌', 118], ['🍓', 178], ['🫐', 232]];
+      const fr = F.map(([e, x], i) => { const f = D.add(e, x, 205 + 28 * i, 'gdfruit'); D.mv(f, { y: -40 }, 5400 + 300 * i, 'linear'); return f; });
+      D.say('Las frutas suben. Abajo dice a qué color dispararle');
+      await D.wait(1600);
+      D.say('Toca las frutas ROJAS: +1 punto');
+      for (const i of [0, 2]) {
+        const p = D.here(fr[i]);
+        await D.tap(p.x, p.y - 22);
+        D.freeze(fr[i]); D.put(fr[i], { s: 1.5, o: 0 }, 250); D.float('+1', fr[i]._d.x, fr[i]._d.y);
+      }
+      await D.hide();
+      D.say('Si la palabra se borra, ¡frena y espera la nueva!');
+      await D.mv(word, { o: 0.15 }, 1000);
+      word.textContent = 'AMARILLO';
+      await D.mv(word, { o: 1 }, 300);
+      const ban = D.add('🍌', 200, 200, 'gdfruit');
+      await D.mv(ban, { y: 80 }, 1500, 'ease-out');
+      await D.tap(200, 80);
+      D.put(ban, { s: 1.5, o: 0 }, 250); D.float('+1', 200, 60);
+      await D.hide();
+      await D.wait(1000);
+    }
+  };
+
   // ---------- Desarrollo cognitivo · Visualización: rompecabezas ----------
   const PZ_TIME = 90, PZ_W = 600, PZ_S = 120, PZ_M = 0.4, PZ_BOX = Math.round(PZ_S * (1 + 2 * PZ_M));
   let pz = null, pzTick = null, pzRun = 0, pzBest = 0, pzSrc = 'photo', pzScene = 0;
@@ -6904,9 +8407,11 @@
         { m: 'practice', i: '🎲', n: 'Práctica', d: 'Sumas y restas con las fórmulas que elijas', st: () => '✔ ' + uStat('practice') + ' resueltas' },
         { m: 'test', i: '✅', n: 'Prueba', d: 'Resuelve moviendo las cuentas y comprueba', st: () => '✔ ' + uStat('test') + ' completadas' },
         { m: 'quiz', i: '🧠', n: 'Memoria de fórmulas', d: 'Recuerda los amigos del 5 y del 10', st: () => '✔ ' + uStat('quiz') + ' aciertos' },
-        { m: 'mental', i: '🎧', n: 'Ábaco mental', d: 'Escucha y calcula sin ábaco', st: () => '✔ ' + uStat('mental') + ' dictados' }] },
+        { m: 'mental', i: '🎧', n: 'Ábaco mental', d: 'Escucha y calcula sin ábaco', st: () => '✔ ' + uStat('mental') + ' dictados' },
+        { m: 'msoroban', i: '💭', n: 'Mental Soroban', d: 'Cuentas invisibles: imagina el soroban y muévelo', st: () => '⚽ ' + uGet('msBalloons') + ' balones · ✔ ' + uStat('msoroban') + ' ejercicios' }] },
       { group: '🕹️ Soroban juegos', key: 'arcade', items: [
         { m: 'fall', i: '🌧️', n: 'Sorobanes cayendo', d: 'Lee los sorobanes antes de la línea roja', st: () => '🏆 ' + uGet('fallBest') + ' números · ' + uStat('fallPlays') + ' partidas' },
+        { m: 'memory', i: '🧠', n: 'Memory Soroban', d: 'Mira los sorobanes que pasan y recuerda sus números', st: () => '🏆 ' + uGet('memBest') + ' rondas · ' + uStat('memoryPlays') + ' partidas' },
         { m: 'marathon', i: '🏃', n: 'Marathon', d: 'Sumas y restas seguidas antes de que el número toque el suelo', st: () => '🏆 ' + fmtClock(uGet('mrBestTime')) + ' · ' + uGet('mrBestWaves') + ' olas · ' + uStat('marathonPlays') + ' partidas' },
         { m: 'thunder', i: '⚡', n: 'Thunder', d: '20 operaciones contrarreloj', st: () => '🏆 ' + (uGet('thBest') ? fmtClock(uGet('thBest')) : '—') + ' · ' + uStat('thunderPlays') + ' partidas' },
         { m: 'faster', i: '⏩', n: 'Faster-faster', d: 'Todas las operaciones que puedas en 3 minutos', st: () => '🏆 ' + uGet('ffBest') + ' operaciones · ' + uStat('fasterPlays') + ' partidas' },
@@ -7061,7 +8566,7 @@
 
   function renderSections() {
     el('hello').textContent = '¡Hola, ' + cur.name + '! ' + cur.avatar;
-    const done = ['practice', 'test', 'quiz', 'mental', 'fall', 'marathon', 'thunder', 'faster', 'grid', 'fit', 'hole', 'key', 'puzzle', 'lazos', 'nudos', 'mapache', 'bombas', 'flecha', 'cuchillos', 'color', 'ritmo'].reduce((a, key) => a + uStat(key), 0);
+    const done = ['practice', 'test', 'quiz', 'mental', 'msoroban', 'fall', 'memory', 'marathon', 'thunder', 'faster', 'grid', 'fit', 'hole', 'key', 'puzzle', 'lazos', 'nudos', 'mapache', 'bombas', 'flecha', 'cuchillos', 'color', 'ritmo'].reduce((a, key) => a + uStat(key), 0);
     el('uStats').innerHTML = '<span>⭐ ' + score + ' puntos</span><span>🏆 Récord ' + best + '</span><span>✔ ' + done + ' logros</span><span>❌ ' + totalErrors + ' errores</span>';
     // Seguir jugando: las últimas actividades abiertas
     const all = ['soroban', 'cog'].flatMap(sec => ACTS[sec].flatMap(g => g.items.map(a => ({ ...a, sec, cat: g.group || '🧮 Soroban' }))));
@@ -7106,7 +8611,7 @@
 
   // Soroban tiene dos niveles: primero Estudio / Soroban juegos, luego sus actividades
   let hubSub = null;
-  const SUB_INFO = { study: 'Libre, práctica, prueba, fórmulas y ábaco mental', arcade: 'Soroban Solo y Soroban Battle: Marathon, Thunder, Balance…' };
+  const SUB_INFO = { study: 'Libre, práctica, prueba, fórmulas, ábaco mental y Mental Soroban', arcade: 'Soroban Solo y Soroban Battle: Memory Soroban, Marathon, Thunder, Balance…' };
   function renderHub(sec, sub = null) {
     curSec = sec; hubSub = sub;
     if (sub === 'arcade') { homeShow('homeArcade'); return; }
@@ -7165,6 +8670,9 @@
     if (b.dataset.app === 'ar') location.href = AR_APP; else homeShow('homeUsers');
   }));
   el('appBack').addEventListener('click', () => homeShow('homeApp'));
+  // También desde el menú de secciones y desde ☰ (sale de la actividad en curso)
+  el('appSecBtn').addEventListener('click', () => homeShow('homeApp'));
+  el('appMenuBtn').addEventListener('click', () => { menu.classList.add('hidden'); setMode('free'); homeShow('homeApp'); });
   el('hubBack').addEventListener('click', () => hubSub ? renderHub(curSec) : homeShow('homeSections'));
   el('arcBack').addEventListener('click', () => { arcSfx.select(); if (arcSub) { arcSub = null; renderArcade(); animIn(el('arcGrid')); } else renderHub('soroban'); });
   // Salir de un juego arcade a su menú de juegos (Solo o Battle, según el juego)
@@ -7186,8 +8694,8 @@
   // ---------- Avances por perfil: registro diario y gráficas ----------
   const PG_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948'];
   const PG_CATS = [
-    { id: 'soroban', n: '🧑‍🎓 Soroban: estudio', acts: [['practice', '🎲 Práctica'], ['test', '✅ Prueba'], ['quiz', '🧠 Fórmulas'], ['mental', '🎧 Ábaco mental']] },
-    { id: 'sarc', n: '🕹️ Soroban juegos', acts: [['fall', '🌧️ Sorobanes cayendo'], ['marathon', '🏃 Marathon'], ['thunder', '⚡ Thunder'], ['faster', '⏩ Faster-faster'], ['balance', '🔮 Balance']] },
+    { id: 'soroban', n: '🧑‍🎓 Soroban: estudio', acts: [['practice', '🎲 Práctica'], ['test', '✅ Prueba'], ['quiz', '🧠 Fórmulas'], ['mental', '🎧 Ábaco mental'], ['msoroban', '💭 Mental Soroban']] },
+    { id: 'sarc', n: '🕹️ Soroban juegos', acts: [['fall', '🌧️ Sorobanes cayendo'], ['memory', '🧠 Memory Soroban'], ['marathon', '🏃 Marathon'], ['thunder', '⚡ Thunder'], ['faster', '⏩ Faster-faster'], ['balance', '🔮 Balance']] },
     { id: 'mem', n: '🧠 Memoria', acts: [['grid', '🔭 Memoria espacial'], ['hole', '🕳️ Agujero negro']] },
     { id: 'vis', n: '👁️ Visualización', acts: [['fit', '🧩 Fichas y agujeros'], ['key', '🔑 Llaves'], ['puzzle', '🖼️ Rompecabezas'], ['nudos', '🪢 Nudos']] },
     { id: 'aten', n: '🎯 Atención', acts: [['lazos', '🐦 Lazos']] },
@@ -7490,6 +8998,8 @@
     return '<svg viewBox="0 0 ' + rows[0].length + ' ' + rows.length + '" shape-rendering="crispEdges" aria-hidden="true">' + h + '</svg>';
   }
   const PIX = {
+    memory: pixSvg(['..MMMMMMMM..', '.MM......MM.', 'MM.C.C.C..MM', 'M..C.C.C...M', 'MYYYYYYYYYYM', 'M..C.C.C...M', 'M..C.C.C...M',
+      'MM.C.C.C..MM', '.MM......MM.', '..MMMMMMMM..', '....GGGG....', '....GGGG....']),
     fall: pixSvg(['...WWWW.....', '..WWWWWW.W..', '.WWWWWWWWWW.', 'WWWWWWWWWWWW', '.WWWWWWWWWW.', '............',
       '..C...C...C.', '..C...C...C.', '............', '....C...C...', '....C...C...', 'MMMMMMMMMMMM']),
     marathon: pixSvg(['......GG....', '......GG....', '....GGG.....', '...G.GGG....', '..G..GG.G...', '.....GG..G..',
@@ -7519,7 +9029,7 @@
     grid.innerHTML = '';
     el('arcHead').textContent = arcSub === 'solo' ? '🎮 SOROBAN SOLO' : arcSub === 'battle' ? '⚔️ SOROBAN BATTLE' : '🕹️ SOROBAN JUEGOS';
     if (!arcSub) {
-      [['solo', 'SOROBAN SOLO', 'Sorobanes cayendo, Marathon, Thunder, Faster-faster y Balance'],
+      [['solo', 'SOROBAN SOLO', 'Sorobanes cayendo, Memory Soroban, Marathon, Thunder, Faster-faster y Balance'],
        ['battle', 'SOROBAN BATTLE', 'Dos jugadores: Thunder Battle, Survival Battle y Balance Battle']].forEach(([k, n, d]) => {
         const b = document.createElement('button');
         b.className = 'acart big';
@@ -8319,7 +9829,8 @@
     const home = !el('home').classList.contains('hidden');
     if (!home && DUEL[mode]) return duelViews();
     const title = home ? '🏠 Menú' : actName(mode);
-    const board = !home && !wrap.classList.contains('hidden');
+    // En Mental Soroban el celular es touchpad: mostrar el ábaco allí dejaría ver las cuentas invisibles
+    const board = !home && !wrap.classList.contains('hidden') && mode !== 'msoroban';
     const pad = { v: 'pad', ratio: +(innerWidth / innerHeight).toFixed(3), title };
     return {
       1: board ? { v: 'abacus', cols: visibleCols, value: getValue(), title } : pad,
@@ -8372,7 +9883,7 @@
     const key = (key, target = document) => target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
     if (k === 'pause') { if (DUEL[mode]) duelPauseToggle(); else key('p'); return; }
     if (k === 'fire') { key('ArrowUp'); return; }
-    const a = document.activeElement, inp = a && a.matches && a.matches('input:not([type=range])') ? a : mode === 'fall' ? el('scInput') : null;
+    const a = document.activeElement, inp = a && a.matches && a.matches('input:not([type=range])') ? a : mode === 'fall' ? el('scInput') : mode === 'memory' && mm && mm.phase === 'ask' ? (mmInputs().find(x => !x.value) || mmInputs().slice(-1)[0]) : null;
     if (!inp) return;
     if (/^\d$/.test(k)) inp.value += k;
     else if (k === 'back') inp.value = inp.value.slice(0, -1);
@@ -8969,6 +10480,7 @@
   const ro = new ResizeObserver(fit);
   ro.observe(wrap);
   ro.observe(document.getElementById('card'));
+  ro.observe(document.getElementById('msor'));  // Mental Soroban: si la barra crece (mensaje en dos líneas), el ábaco se reacomoda
   window.addEventListener('resize', fit);
 </script>
 </body>
