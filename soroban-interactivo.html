@@ -1021,6 +1021,11 @@
      el lugar tocado (msTap), no la cuenta: así no se puede tantear dónde están */
   body.msor #board.invis .bead { opacity: 0; pointer-events: none; }
   body.msor #board.invis, body.msor #board.invis * { cursor: pointer; }
+  /* Todas las posiciones donde PUEDE estar una cuenta, sombreadas igual (no dicen dónde está): sirven para apuntar el toque */
+  .msghost { position: absolute; display: none; z-index: 3; pointer-events: none; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: rgba(70,52,36,.16); transition: background .12s; }
+  body.msor #board.invis .msghost { display: block; }
+  body.msor #board.invis .msghost.hov { background: rgba(255,190,40,.55); }
   body.msor #board.slow .bead { transition: top 1s ease-in-out, opacity .35s; }
   body.msor #board.msbusy, body.msor #board.msdone { pointer-events: none; }
   .col.msbad { background: rgba(230, 57, 70, .25) !important; }
@@ -2360,7 +2365,8 @@
       <ul class="msintro">
         <li>Las cuentas son <b>invisibles</b>: imagina el soroban y toca donde estaría cada cuenta.</li>
         <li>Al tocar una cuenta <b>brilla</b> su lugar y el brillo va hasta donde queda. Tocar donde <b>no hay cuenta</b> también es un error.</li>
-        <li>Si un movimiento no va, verás <b>despacio</b> qué pasó y cómo se hace; luego lo repites.</li>
+        <li>Las posiciones donde <b>puede</b> estar una cuenta están sombreadas: toca la que creas que tiene cuenta.</li>
+        <li>Si un movimiento no va, la primera vez en ese número verás <b>despacio</b> qué pasó y cómo se hace; si vuelves a fallar ahí, solo se deshace.</li>
         <li><b>👁 Pista:</b> las cuentas se ven 3 segundos (máximo <b>2 pistas</b> por ejercicio).</li>
         <li>Cada ejercicio bien hecho <b>infla el balón</b> con la bomba; a los 5 explota. Cada error le hace <b>un corte</b>; con 5 se desinfla.</li>
       </ul>
@@ -3176,13 +3182,14 @@
   function msStart() {
     msStop();
     ms = { cfg: { ...msCfg, f: [...msCfg.f] }, bal: 0, k: 0, cuts: 0, acc: 0, runSince: 0, s: 0.28, tok: {}, peek: false, reveal: false,
-      busy: false, done: false, errs: 0, peeks: 0, peekLeft: MS_PEEKS };
+      busy: false, done: false, errs: 0, peeks: 0, peekLeft: MS_PEEKS, shown: new Set() };
     el('msMenu').classList.add('hidden');
     el('msPlay').classList.remove('hidden');
     wrap.classList.remove('hidden');
     setVisibleCols(ms.cfg.d + 1);
     el('msClock').classList.toggle('hidden', !ms.cfg.c);
     msTeachUI();
+    msGhosts();
     msBalloonDraw(true);
     beadHook = msBead;
     msNewEx();
@@ -3227,6 +3234,7 @@
     ms.ti = ms.cfg.s ? 1 : 0;
     ms.done = false; ms.busy = false; ms.reveal = false; ms.peek = false; ms.moves = [];
     ms.peekLeft = MS_PEEKS;  // pistas de este ejercicio
+    ms.shown = new Set();   // números de la cadena en los que ya se mostró la corrección
     clearTimeout(ms.peekT);
     board.classList.remove('msdone', 'msbusy', 'slow');
     cols.forEach(k => k.el.classList.remove('msbad', 'msgood'));
@@ -3317,27 +3325,68 @@
     onChange();
     rmBoardSync(false);
   }
-  board.addEventListener('pointerdown', e => {
-    if (mode !== 'msoroban' || !ms || ms.busy || ms.done || !board.classList.contains('invis')) return;
+  // Posiciones posibles de cada cuenta (centro en y, dentro de la columna). Cielo: arriba (at 0) o junto a la barra (at 1).
+  // Tierra: cada cuenta i puede estar arriba (junto a la barra) o abajo.
+  const MS_GH = [{ p: 'heaven', i: 0, at: 0, y: BEAD_PAD + BEAD_H / 2 }, { p: 'heaven', i: 0, at: 1, y: TRAVEL + BEAD_PAD + BEAD_H / 2 }];
+  for (let i = 0; i < 4; i++) {
+    MS_GH.push({ p: 'earth', i, up: true, y: HEAVEN_H + BEAM_H + i * SLOT + SLOT / 2 });
+    MS_GH.push({ p: 'earth', i, up: false, y: HEAVEN_H + BEAM_H + TRAVEL + i * SLOT + SLOT / 2 });
+  }
+  const MS_GW = 66, MS_GHH = 20;  // las 8 posiciones de la tierra quedan separadas (la más cercana está a 22)
+  function msGhosts() {
+    cols.forEach(k => {
+      if (k.ghosts) return;
+      k.ghosts = MS_GH.map(g => {
+        const d = document.createElement('div');
+        d.className = 'msghost';
+        Object.assign(d.style, { left: (COL_W - MS_GW) / 2 + 'px', width: MS_GW + 'px', height: MS_GHH + 'px', top: (g.y - MS_GHH / 2) + 'px' });
+        k.el.appendChild(d);
+        return d;
+      });
+    });
+  }
+  // Columna y posición sombreada más cercana al punto tocado (null en la barra o fuera de las columnas)
+  function msGhostAt(e) {
     const colEl = e.target.closest && e.target.closest('.col'), c = cols.findIndex(k => k.el === colEl);
-    if (c < 0) return;
+    if (c < 0) return null;
+    const r = colEl.getBoundingClientRect(), y = (e.clientY - r.top) * INNER_H / r.height;
+    if (y >= HEAVEN_H && y <= HEAVEN_H + BEAM_H) return null;
+    const part = y < HEAVEN_H ? 'heaven' : 'earth';
+    let best = -1;
+    MS_GH.forEach((g, j) => { if (g.p === part && (best < 0 || Math.abs(g.y - y) < Math.abs(MS_GH[best].y - y))) best = j; });
+    return { c, j: best, g: MS_GH[best] };
+  }
+  const msInvisPlay = () => mode === 'msoroban' && ms && !ms.busy && !ms.done && board.classList.contains('invis');
+  function msHover(e) {
+    const h = msInvisPlay() ? msGhostAt(e) : null;
+    cols.forEach((k, c) => k.ghosts && k.ghosts.forEach((d, j) => d.classList.toggle('hov', !!h && h.c === c && h.j === j)));
+  }
+  board.addEventListener('pointermove', msHover);
+  board.addEventListener('pointerleave', () => cols.forEach(k => k.ghosts && k.ghosts.forEach(d => d.classList.remove('hov'))));
+  board.addEventListener('pointerdown', e => {
+    if (!msInvisPlay()) return;
+    const h = msGhostAt(e);
+    if (!h) return;
     e.preventDefault();
-    const r = colEl.getBoundingClientRect(), y = (e.clientY - r.top) * INNER_H / r.height, st = state[c];
-    if (y < HEAVEN_H) {
-      // Cielo: la cuenta está arriba (0) o abajo junto a la barra (1)
-      if ((y < (SLOT + TRAVEL) / 2 ? 0 : 1) === st.heaven) msPress(c, 'heaven', 0); else msWrong({ c, part: 'heaven', miss: true });
-      return;
-    }
-    const ye = y - HEAVEN_H - BEAM_H;
-    if (ye < 0) return;  // la barra se ve: tocarla no dice nada
-    for (let i = 0; i < 4; i++) {
-      const top = (i < st.earth ? 0 : TRAVEL) + i * SLOT;
-      if (ye >= top && ye < top + SLOT) { msPress(c, 'earth', i); return; }
-    }
-    msWrong({ c, part: 'earth', miss: true });
+    const { c, g } = h, st = state[c];
+    // ¿Hay de verdad una cuenta en la posición tocada? Si la hay se mueve; si no, es un error.
+    const there = g.p === 'heaven' ? st.heaven === g.at : (g.i < st.earth) === g.up;
+    if (there) msPress(c, g.p, g.i); else msWrong({ c, part: g.p, miss: true });
+    msHover(e);
   });
 
+  // Error repetido en el mismo número de la cadena: sin volver a mostrar la corrección; el movimiento se deshace y hay corte
+  function msWrongAgain(mv) {
+    ms.errs++; countError(true);
+    ms.cuts = Math.min(MS_MAX_CUTS, ms.cuts + 1);
+    msBalloonDraw(); const sv = el('msSvg'); sv.classList.remove('hurt'); void sv.getBoundingClientRect(); sv.classList.add('hurt');
+    if (!mv.miss) { state[mv.c][mv.part] = mv.prev; render(mv.c); }
+    msSay(mv.miss ? '✖ Ahí no hay ninguna cuenta. Inténtalo otra vez.' : '✖ Ese movimiento no va: se deshizo. Inténtalo otra vez.', true);
+    if (ms.cuts >= MS_MAX_CUTS) msDeflate();
+  }
   async function msWrong(mv) {
+    if (ms.shown.has(ms.ti)) { msWrongAgain(mv); return; }
+    ms.shown.add(ms.ti);
     const T = ms.terms[ms.ti], tok = ms.tok = {}, alive = () => ms && ms.tok === tok;
     ms.busy = true; board.classList.add('msbusy'); el('msPeek').disabled = true;
     ms.errs++; countError(true);

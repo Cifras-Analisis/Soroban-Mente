@@ -586,6 +586,49 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 [data-layout=portrait] #onb.try{align-items:flex-end;justify-content:center}
 [data-layout=portrait] #onb.try .onb-panel{width:auto;min-width:0;margin:0 8px 8px;max-height:40vh}
 @media(max-width:640px){.onb-panel{grid-template-columns:1fr;padding:14px}.onb-head,.onb-btns{grid-column:1}#onbArt{max-width:220px;justify-self:center}}
+/* ---------- Mental Soroban (modulo 25g) ---------- */
+#game.mode-mental #methodBtns,#game.mode-mental #digitBtns,#game.mode-mental #valueDisplay,#game.mode-mental #howBtn,#game.mode-mental #exStars{display:none}
+/* El balon ocupa la esquina de la mascota (que lo tapaba) */
+#game.mode-mental #mascot{display:none!important}
+#mentalMsg{display:none;margin-top:6px;font-size:.62rem;line-height:1.8;color:var(--ui-text)}
+#mentalMsg.bad{color:#ff9db0}
+#game.mode-mental #mentalMsg{display:block}
+#mentalBall{display:none;position:relative;flex-direction:column;align-items:center;gap:4px}
+#game.mode-mental #mentalBall{display:flex}
+#mentalSvg{width:100%;max-width:250px;height:auto;aspect-ratio:270/282;overflow:visible}
+#mentalSvg.hurt{animation:mnShake .35s}
+@keyframes mnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#mentalInfo{font-size:.5rem;line-height:1.7;color:var(--ui-text);background:var(--ui-panel);padding:4px 8px;text-align:center;box-shadow:0 0 0 2px var(--ui-border)}
+#mentalKeyBtn{position:absolute;right:0;bottom:0;opacity:.2;padding:3px 6px;font-size:.7rem;pointer-events:auto}
+#mentalKeyBtn:hover,#mentalKeyBtn:focus-visible{opacity:1}
+#mentalKeyPop{display:none;position:fixed;z-index:60;left:50%;top:42%;transform:translate(-50%,-50%);width:min(340px,90vw);align-items:center;text-align:center}
+#mentalKeyPop.on{display:flex}
+#mentalKeyPop input{font:inherit;font-size:1.1rem;padding:8px;width:10ch;text-align:center}
+#hintCard.off{opacity:.45}
+#board.invis .bead{opacity:0!important}
+.mghost{position:absolute;display:none;z-index:3;pointer-events:none;border-radius:50%;background:rgba(40,25,10,.2);box-shadow:inset 0 0 0 1px rgba(40,25,10,.2)}
+#board.invis .mghost{display:block}
+#board.invis .mghost.hov{background:rgba(255,205,50,.9);box-shadow:0 0 12px 3px rgba(255,205,50,.75)}
+#board.slow .bead{transition:top 1s ease-in-out}
+.col.mbad{background:rgba(230,57,70,.32)!important}
+.col.mgood{background:rgba(42,157,143,.32)!important}
+.mglow{position:absolute;z-index:6;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,140,.95),rgba(255,200,60,.6) 55%,rgba(255,200,60,0) 100%);transition:top .45s ease-in-out,opacity .4s}
+.mglow.out{opacity:0}
+.mconf{position:absolute;width:8px;height:12px;pointer-events:none;animation:mnConf 1.4s ease-out forwards}
+@keyframes mnConf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.mboom{position:absolute;left:50%;top:22%;font-size:3rem;pointer-events:none;animation:mnBoom 1s ease-out forwards;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+@keyframes mnBoom{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+.mental-rules{margin:0;padding-left:20px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ui-muted)}
+.mental-rules b{color:var(--ui-text)}
+#mnRec{min-height:1em}
+[data-layout=portrait] #mentalSvg{max-width:110px}
+[data-layout=portrait] #game.mode-mental #exercise{flex:2.2}
+[data-layout=portrait] #game.mode-mental #hintCard{flex:.9;min-width:0}
+[data-layout=portrait] #game.mode-mental #hintCard .front{font-size:.55rem}
+[data-layout=portrait] #mentalBall{flex:1.1;min-width:0}
+[data-layout=portrait] #mentalInfo{font-size:.42rem;padding:3px 4px}
+[data-layout=short] #mentalSvg{max-width:130px}
+@media(prefers-reduced-motion:reduce){#board.slow .bead{transition:top .3s}.mconf,.mboom,#mentalSvg.hurt{animation:none}}
 </style>
 </head>
 <body class="skin-navidad">
@@ -649,6 +692,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
   <div class="mode-cards">
     <button id="freeBtn" class="mode-card"><i>🧮</i><b>Ábaco libre</b><span>Mueve las cuentas como quieras y mira el valor. Sin consignas.</span></button>
     <button id="drillBtn" class="mode-card"><i>🎯</i><b>Ejercicios</b><span>Ciclos con el método, las fórmulas y las cifras que elijas arriba. No cambia tu carrera; vale la mitad de puntos.</span></button>
+    <button id="mentalBtn" class="mode-card"><i>🧠</i><b>Mental Soroban</b><span>Las cuentas son invisibles: imagina el soroban y muévelo de memoria. Cada ejercicio infla un balón.</span></button>
     <button id="retoBtn" class="mode-card"><i>📝</i><b>Reto de la profe</b><span>Operaciones escritas por la profe o recibidas por enlace en el chat de Zoom.</span></button>
     <button id="tutorialBtn" class="mode-card"><i>🎓</i><b>Tutorial</b><span>Repite el tutorial de movimientos: cómo sumar, restar, la pinza y borrar.</span></button>
   </div>
@@ -716,6 +760,29 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
     </div>
   </div>
   <button id="compGo" class="big-btn">▶ Empezar</button>
+</div>
+
+<!-- Mental Soroban: ajustes (modulo 25g) -->
+<div id="mentalScreen" class="screen">
+  <button id="mentalBack" class="back-btn">◀ Práctica</button>
+  <h2>🧠 MENTAL SOROBAN</h2>
+  <div class="panel set-panel">
+    <ul class="mental-rules">
+      <li>Las cuentas son <b>invisibles</b>: imagina el soroban y muévelas con los gestos de siempre.</li>
+      <li>Las posiciones donde <b>puede</b> haber una cuenta están sombreadas: detén el dedo en la que creas que tiene cuenta y empuja.</li>
+      <li>Al moverla, su lugar <b>brilla</b> y el brillo va hasta donde queda. Empujar donde <b>no hay cuenta</b> también es un error.</li>
+      <li>Si un movimiento no va, la primera vez en ese número verás <b>despacio</b> qué pasó y cómo se hace; si vuelves a fallar ahí, solo se deshace.</li>
+      <li><b>👁 Pista</b> (puño sobre la tarjeta, clic o P): las cuentas se ven 3 segundos, máximo <b>2 por ejercicio</b>.</li>
+      <li>Cada ejercicio bien hecho <b>infla el balón</b> con la bomba; a los 5 explota. Cada error le hace <b>un corte</b>; con 5 se desinfla.</li>
+    </ul>
+    <div class="opt-row"><span>Cifras</span><div class="seg" id="mnD"></div></div>
+    <div class="opt-row"><span>Fórmulas (una o varias)</span><div class="seg" id="mnF"></div></div>
+    <div class="opt-row"><span>Operaciones por ejercicio</span><div class="seg" id="mnN"></div></div>
+    <div class="opt-row"><span>Inicio</span><div class="seg" id="mnS"></div></div>
+    <div class="opt-row"><span>Contrarreloj</span><div class="seg" id="mnC"></div></div>
+    <p id="mnRec" class="note small"></p>
+    <button id="mentalGo" class="big-btn">▶ Empezar</button>
+  </div>
 </div>
 
 <!-- Configuracion -->
@@ -812,15 +879,34 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
       <div id="exProgress"></div>
       <div id="exOp"></div>
       <div id="exStars"></div>
+      <div id="mentalMsg"></div>
       <button id="howBtn">▶ Cómo se hace</button>
       <div id="retoEnd"><button id="retoAgain" class="tb-btn">🔁 Otra vez</button><button id="retoNew" class="tb-btn">📝 Otro reto</button></div>
     </div>
     <div id="hintCard" title="Pon el puño sobre la tarjeta, haz clic o pulsa P">
       <div class="flip">
-        <div class="face front">Pista<small>puño · clic · P</small></div>
+        <div class="face front" id="hintFront">Pista<small>puño · clic · P</small></div>
         <div class="face back" id="hintBack"></div>
       </div>
     </div>
+    <div id="mentalBall">
+      <svg id="mentalSvg" viewBox="0 0 270 282" role="img" aria-label="Balón que se infla con una bomba">
+        <path d="M54 262 C 92 290, 166 288, 178 266" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>
+        <g id="mentalPumpH"><rect x="35" y="122" width="6" height="56" fill="#9a9a9a"/><rect x="12" y="114" width="52" height="11" rx="5" fill="#2f2f2f"/></g>
+        <rect x="22" y="170" width="32" height="100" rx="7" fill="#3d7fb3" stroke="#245a83" stroke-width="3"/>
+        <rect x="27" y="180" width="6" height="78" rx="3" fill="#fff" opacity=".25"/>
+        <rect x="6" y="268" width="66" height="9" rx="4" fill="#4b4b4b"/>
+        <g transform="translate(178 266)"><g id="mentalBal"></g></g>
+      </svg>
+      <div id="mentalInfo"></div>
+      <button id="mentalKeyBtn" class="tb-btn" title="Profe">🔑</button>
+    </div>
+  </div>
+  <div id="mentalKeyPop" class="panel">
+    <b>Clave de la profe</b>
+    <input id="mentalKeyIn" type="password" inputmode="numeric" autocomplete="off" aria-label="Clave de la profe">
+    <div class="row-btns"><button id="mentalKeyOk" class="tb-btn on">Ver las cuentas</button><button id="mentalKeyNo" class="tb-btn">Cancelar</button></div>
+    <p id="mentalKeyMsg" class="note small"></p>
   </div>
   <div id="bigMsg"></div>
 
@@ -1114,6 +1200,8 @@ function beadTipZone(rect,dir,bs){
 }
 
 function findPushableBead(finger,pos,col,bs){
+  // Mental Soroban con las cuentas invisibles: se buscan las sombras (no depende de donde esten las cuentas)
+  if(mentalHidden())return mentalFindGhost(finger,pos,col,bs);
   let best=null,bestDist=Infinity;
   for(let i=-1;i<4;i++){
     const type=i<0?'heaven':'earth',idx=Math.max(0,i);
@@ -1310,7 +1398,7 @@ function updateSlot(finger,pos,bs,now){
   const col=fingerCol(pos);
   const t=col>=0?findPushableBead(finger,pos,col,bs):null;
   if(!t){slots[finger]=null;return}
-  const still=s&&s.type===t.type&&s.idx===t.idx&&Math.hypot(pos.x-s.pos.x,pos.y-s.pos.y)<=TUNE.tolerance*bs.y;
+  const still=s&&s.type===t.type&&s.idx===t.idx&&s.dir===t.dir&&Math.hypot(pos.x-s.pos.x,pos.y-s.pos.y)<=TUNE.tolerance*bs.y;
   if(still)return;
   slots[finger]={finger,col:t.col,type:t.type,idx:t.idx,dir:t.dir,start:now,pos:{x:pos.x,y:pos.y},last:{x:pos.x,y:pos.y},path:0,moveStart:0};
 }
@@ -1358,7 +1446,12 @@ function decidePush(active,pos,bs,now){
 }
 
 function applyPush(fire,now){
-  const col=fire[0].col,st=state[col],parts=[];
+  if(mentalOn()){
+    // Mental Soroban: sin cambios mientras se muestra una correccion o el resultado; empujar una sombra sin cuenta es error
+    if(mentalLocked())return;
+    if(mentalHidden()&&fire.some(s=>!mentalReal(s))){colLastAction[fire[0].col]=now;mentalMiss(fire[0]);return}
+  }
+  const col=fire[0].col,st=state[col],parts=[],before={heaven:st.heaven,earth:st.earth};
   for(const s of fire){
     if(s.type==='heaven'){
       st.heaven=st.heaven?0:1;
@@ -1370,6 +1463,7 @@ function applyPush(fire,now){
     }
   }
   renderCol(col);
+  if(mentalOn())mentalGlow(col,before,st);
   colLastAction[col]=now;
   refreshValue();
   flashCol(col);
@@ -1382,6 +1476,7 @@ function applyPush(fire,now){
 }
 
 function setTouchedBeads(els){
+  if(!els.length&&mentalOn())mentalHover([]);
   if(els.length===touchedEls.length&&els.every((e,i)=>e===touchedEls[i]))return;
   touchedEls.forEach(e=>e.classList.remove('touched'));
   els.forEach(e=>e.classList.add('touched'));
@@ -1415,6 +1510,8 @@ function showIdle(text){
 }
 
 function actionText(s){
+  // Con las cuentas invisibles no se dice cuantas se moverian (delataria donde estan)
+  if(mentalHidden())return s.type==='heaven'?'Índice → cuenta superior':earthVerb(s).trim();
   if(s.type==='heaven')return'Índice → cuenta superior';
   return earthVerb(s)+plural(Math.abs(earthTarget(s)-state[s.col].earth));
 }
@@ -1439,7 +1536,8 @@ function showGesture(active,lead,bs,now,all){
   setActiveCol(lead);
   showHold(Math.min(1,(now-longest.start)/TUNE.hold));
   showColIndicator(lead,ready,bs);
-  setTouchedBeads((all||active).flatMap(beadsToMove));
+  if(mentalHidden()){setTouchedBeads([]);mentalHover(all||active)}
+  else setTouchedBeads((all||active).flatMap(beadsToMove));
   if(ready)setGestureLabel('hold',active.map(moveText).join(' · '));
   else setGestureLabel('hold',active.map(actionText).join(' · ')+' — mantén');
 }
@@ -1470,6 +1568,7 @@ function handleSweep(thumbPos,indexPos,bs,now){
 }
 
 function clearCols(from,to,now){
+  if(mentalLocked())return;
   let cleared=false;
   for(let c=Math.min(from,to);c<=Math.max(from,to);c++){
     colLastAction[c]=now;
@@ -1618,7 +1717,7 @@ function setColumns(n){
 // Colores, forma de las cuentas y adornos del marco segun la estetica activa.
 function paintSoroban(){
   const sk=currentSkin();
-  board.className='shape-'+sk.shape;
+  board.className='shape-'+sk.shape+mentalBoardCls();
   cols.forEach((k,c)=>{
     k.heaven.style.background=beadFill(sk,sk.heaven);
     const ec=sk.earth[(COLS-1-c)%sk.earth.length];
@@ -1840,7 +1939,7 @@ function startTicker(tick){
 
 // Modos: career (carrera con progreso guardado), practice (ejercicios a eleccion), free (abaco libre),
 // reto (reto de la profe) y comp (competencia). true equivale a reto y false a carrera.
-const GAME_MODES=['career','practice','free','reto','comp','tutorial'];
+const GAME_MODES=['career','practice','free','reto','comp','tutorial','mental'];
 let gameMode='career';
 async function enterGame(mode){
   if(mode===true)mode='reto';
@@ -1853,13 +1952,14 @@ async function enterGame(mode){
   g.classList.add('mode-'+mode);
   gameOn=true;
   sfx.ensure();music.setLevel(MUSIC_LOW);
-  setColumns(mode==='reto'?retoCols():mode==='comp'?compCols():SEL.digits+1);
+  setColumns(mode==='reto'?retoCols():mode==='comp'?compCols():mode==='mental'?mentalCfgOf().d+1:SEL.digits+1);
   resizeCanvas();
   refreshOptionButtons();updatePointsUI();
   document.getElementById('userChip').textContent=user.avatar+' '+user.name;
   if(mode==='reto')startReto();
   else if(mode==='comp')startCompAR();
   else if(mode==='free')startFree();
+  else if(mode==='mental')startMental();
   else if(mode==='practice')startPractice();
   else if(mode==='tutorial')startOnboarding('practice');
   // Sin avance previo, la carrera empieza con el tutorial de movimientos.
@@ -1877,6 +1977,7 @@ function leaveGame(){
   stopCamera();
   EX.on=false;clearTimeout(exTimer);
   stopReto();
+  mentalStop();
   compStop();compClosePeer();
   onbStop();
   closeTutorial();closeFormulaPop(false);toggleSkinPop(false);
@@ -1916,7 +2017,7 @@ function palmPoint(lm){
 
 // Mientras haya puno se pausan los gestos sobre cuentas; sostenerlo sobre la pista la voltea una vez.
 function handleFist(lm,now){
-  if(!EX.on||!isFist(lm)){
+  if(!(EX.on||mentalOn())||!isFist(lm)){
     if(fistSince||fistFired){fistSince=0;fistFired=false;hintCard.classList.remove('aim')}
     return false;
   }
@@ -2119,6 +2220,7 @@ function showBigMsg(text){
 }
 
 function renderCard(){
+  if(mentalOn()){renderMental();return}
   if(RETO.on){renderRetoCard();return}
   document.getElementById('howBtn').style.display='';
   document.getElementById('exOp').className='';
@@ -2169,6 +2271,7 @@ function loadExercise(){
 }
 
 function checkExercise(){
+  if(mentalOn()){mentalCheck();return}
   if(!EX.on||!EX.cur||EX.done)return;
   if(getValue()===EX.cur.result){exerciseDone();return}
   const bad=!isAllowed();
@@ -2209,6 +2312,7 @@ function nextExercise(){
 }
 
 function restartExercise(){
+  if(mentalOn()){mentalRestart();return}
   if(RETO.on){restartReto();return}
   if(!EX.on||!EX.cur||EX.idx>=EX.list.length)return;
   clearTimeout(exTimer);
@@ -2216,6 +2320,7 @@ function restartExercise(){
 }
 
 function skipExercise(){
+  if(mentalOn()){mentalSkip();return}
   if(RETO.on){skipReto();return}
   if(!EX.on||!EX.cur||EX.mode==='comp')return;
   clearTimeout(exTimer);
@@ -2466,6 +2571,8 @@ function setHint(flipped){
 }
 
 function flipHint(){
+  // En Mental Soroban la tarjeta es la pista de 3 segundos
+  if(mentalOn()){mentalPeek();return}
   if(!EX.on||!EX.cur)return;
   setHint(!hintCard.classList.contains('flipped'));
   sfx.flip();
@@ -2569,7 +2676,7 @@ function applySelection(){
   SEL.keys=ALL_KEYS.filter(k=>SEL.keys.includes(k));
   if(user){user.sel={keys:SEL.keys.slice(),digits:SEL.digits};saveStore()}
   refreshOptionButtons();
-  if(!gameOn||RETO.on||ONB.on||gameMode==='comp')return;
+  if(!gameOn||RETO.on||ONB.on||gameMode==='comp'||gameMode==='mental')return;
   clearTimeout(exTimer);
   setColumns(SEL.digits+1);
   if(gameMode==='free')startFree();
@@ -3129,6 +3236,18 @@ const sfx=(()=>{
       const t=ctx.currentTime;
       tone(660,t,.06,'square',.06,.004);tone(990,t+.035,.07,'square',.05,.004);
     },
+    // Error en Mental Soroban: un zumbido grave corto
+    miss(){
+      if(!ready())return;
+      const t=ctx.currentTime;
+      tone(196,t,.22,'sawtooth',.16);tone(147,t+.12,.3,'sawtooth',.14);
+    },
+    // Bomba de aire de Mental Soroban: un soplo
+    pump(){
+      if(!ready())return;
+      const t=ctx.currentTime;
+      noise(t,.18,.35);tone(520,t+.05,.12,'triangle',.12);
+    },
     // Voltear la pista: un soplo corto y una campanita
     flip(){
       played.flip++;
@@ -3205,6 +3324,11 @@ function sanitizeUser(u){
   u.career=u.career&&typeof u.career==='object'&&!Array.isArray(u.career)?u.career:{};
   for(const s in u.career){const p=u.career[s];if(!p||typeof p!=='object'||!Array.isArray(p.list))delete u.career[s]}
   u.hist=u.hist&&typeof u.hist==='object'&&!Array.isArray(u.hist)?u.hist:{};
+  // Mental Soroban: ajustes elegidos, mejor tiempo por ajustes y balones completos
+  const mn=u.mental&&typeof u.mental==='object'?u.mental:{},mc=mn.cfg||{},pick=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
+  const forms=['D','SF','BF','BFSF'].filter(k=>Array.isArray(mc.f)&&mc.f.includes(k));
+  u.mental={cfg:{d:pick(mc.d,1,4,1),f:forms.length?forms:['D','SF'],n:pick(mc.n,1,5,2),s:pick(mc.s,0,1,0),c:pick(mc.c,0,1,0)},best:{},balls:pick(mn.balls,0,1e6,0)};
+  if(mn.best&&typeof mn.best==='object')for(const k in mn.best){const v=mn.best[k];if(/^[1-4]\|(D|SF|BF|BFSF)+\|[1-5]\|[01]$/.test(k)&&Number.isFinite(v)&&v>0&&v<1e5)u.mental.best[k]=Math.round(v*10)/10}
   for(const k in u.hist){if(!(k==='D'||ALL_KEYS.includes(k))||!Array.isArray(u.hist[k]))delete u.hist[k];else u.hist[k]=u.hist[k].filter(s=>typeof s==='string'&&/^\d{1,5}[+-]\d{1,5}$/.test(s)).slice(-HIST_MAX)}
   return u;
 }
@@ -3390,7 +3514,7 @@ function renderCollection(){
   }
 }
 // ---------- Pantallas ----------
-const SCREENS=['intro','userScreen','menu','gacha','collection','reto','practiceScreen','compete','settings','rival'];
+const SCREENS=['intro','userScreen','menu','gacha','collection','reto','practiceScreen','mentalScreen','compete','settings','rival'];
 let currentScreen='intro';
 
 function showScreen(name){
@@ -3561,7 +3685,11 @@ function toggleSound(){
 function onKey(e){
   if(e.repeat)return;
   const tag=e.target&&e.target.tagName;
-  if(tag==='INPUT'||tag==='TEXTAREA'){if(e.key==='Enter'&&currentScreen==='userScreen')onCreateUser();return}
+  if(tag==='INPUT'||tag==='TEXTAREA'){
+    if(e.key==='Enter'&&currentScreen==='userScreen')onCreateUser();
+    else if(e.target.id==='mentalKeyIn'){if(e.key==='Enter')onMentalKeyOk();else if(e.key==='Escape')closeMentalKey()}
+    return;
+  }
   const key=String(e.key||'').toLowerCase();
   if(key==='s'){toggleSound();return}
   if(currentScreen==='intro'&&(key==='enter'||key===' ')){onStart();return}
@@ -4630,6 +4758,551 @@ function onbFinish(){
   setColumns(SEL.digits+1);scaleSoroban();
   startCareer();
 }
+// ---------- Mental Soroban ----------
+// Pedido de la profesora (2026-12-17): la misma dinamica que Mental Soroban de la app principal, con los gestos del AR.
+// Las cuentas son invisibles: se imagina el soroban y se empuja donde se cree que esta cada cuenta. Las posiciones
+// donde PUEDE haber una cuenta estan sombreadas por igual, y lo que se ve con un dedo detenido (barra de espera,
+// marco de la columna, sombra iluminada, texto) no depende de si ahi hay cuenta: asi no se puede deducir donde estan.
+// Empujar donde no hay cuenta es un error. La primera vez que se falla en un numero de la cadena se muestra despacio
+// que paso y como se hace; si se vuelve a fallar en ese numero, el movimiento solo se deshace.
+// Pista: las cuentas se ven 3 s (2 por ejercicio). La profe, con su clave, puede dejarlas a la vista.
+// Cada ejercicio bien hecho infla un balon con la bomba; a los 5 explota. Cada error le hace un corte; con 5 se desinfla.
+// var y no const: paintSoroban() lo consulta y puede correr antes de que se ejecute este modulo.
+var MENTAL={on:false};
+const MENTAL_KEY='321',MENTAL_PEEK=3000,MENTAL_PEEKS=2,MENTAL_PER_BALL=5,MENTAL_MAX_CUTS=5,MENTAL_NEXT_MS=2600;
+const MENTAL_LOSE_SONG='assets/music/ivan_luzan-game-over-160612.mp3';
+const MENTAL_FORMS=[['D','Simple'],['SF','SF'],['BF','BF'],['BFSF','Mixed']];
+const MENTAL_STEP={D:'directo',SF:'amigo pequeño',BF:'amigo grande',BFSF:'amigo grande con amigo pequeño'};
+const MENTAL_DEFAULT={d:1,f:['D','SF'],n:2,s:0,c:0};
+const MENTAL_OPTS=[
+  ['d','mnD',[[1,'1'],[2,'2'],[3,'3'],[4,'4']]],
+  ['f','mnF',MENTAL_FORMS],
+  ['n','mnN',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']]],
+  ['s','mnS',[[0,'Soroban en 0'],[1,'Primer número puesto']]],
+  ['c','mnC',[[0,'No'],[1,'Sí ⏱️']]]];
+const mentalOptEls=[];
+let mentalHov=[];
+
+function mentalOn(){return!!(MENTAL&&MENTAL.on)}
+function mentalShown(){const M=MENTAL;return!!(M.teacher||M.peek||M.done||M.reveal)}
+function mentalHidden(){return mentalOn()&&!mentalShown()}
+function mentalLocked(){return mentalOn()&&!!(MENTAL.busy||MENTAL.done)}
+function mentalBoardCls(){return mentalOn()?(mentalShown()?'':' invis')+(MENTAL.slow?' slow':''):''}
+function mentalCfgOf(){return user&&user.mental?user.mental.cfg:MENTAL_DEFAULT}
+function mentalSig(c){return c.d+'|'+c.f.join('')+'|'+c.n+'|'+c.s}
+function mentalFmt(t){const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
+function mentalClock(t){const m=Math.floor(t/60),s=Math.floor(t-m*60);return m+':'+(s<10?'0':'')+s}
+function mentalTermText(t){return t.first?String(t.b):(t.op==='+'?'+ ':MINUS+' ')+t.b}
+function mentalTermLabel(t){return t.first?'poner el '+t.b:t.from+' '+(t.op==='+'?'+':MINUS)+' '+t.b}
+const mentalWait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ----- Pantalla de ajustes -----
+function buildMentalOptions(){
+  for(const[k,id,list]of MENTAL_OPTS){
+    const box=document.getElementById(id);
+    for(const[v,label]of list){
+      const b=document.createElement('button');
+      b.className='seg-btn';b.textContent=label;
+      b.addEventListener('click',()=>mentalSetOpt(k,v));
+      box.appendChild(b);mentalOptEls.push({k,v,b});
+    }
+  }
+}
+
+function mentalSetOpt(k,v){
+  const c=mentalCfgOf();
+  if(k==='f'){
+    // Se puede marcar una o varias; siempre queda al menos una
+    const on=c.f.includes(v);
+    if(on&&c.f.length===1)return;
+    c.f=MENTAL_FORMS.map(x=>x[0]).filter(x=>x===v?!on:c.f.includes(x));
+  }else c[k]=v;
+  if(user)saveStore();
+  renderMentalScreen();
+}
+
+function renderMentalScreen(){
+  const c=mentalCfgOf(),m=user&&user.mental,best=m&&m.best[mentalSig(c)];
+  for(const o of mentalOptEls)o.b.className='seg-btn'+((o.k==='f'?c.f.includes(o.v):c[o.k]===o.v)?' on':'');
+  document.getElementById('mnRec').textContent=(best?'🏆 Mejor balón con estos ajustes: '+mentalFmt(best):c.c?'⏱️ Aún no hay récord con estos ajustes':'')+
+    (m&&m.balls?(best||c.c?' · ':'')+'⚽ Balones completos: '+m.balls:'');
+}
+
+function openMentalScreen(){renderMentalScreen();showScreen('mentalScreen')}
+
+// ----- Ejercicios: una cadena de numeros con las cifras y formulas elegidas -----
+// Cada operacion usa solo formulas marcadas (directo siempre vale dentro de una operacion; si "Simple" no esta
+// marcado, cada operacion usa alguna formula). Se prefieren cadenas que usen alguna formula marcada.
+function mentalChain(c){
+  const allowed=new Set(c.f),forms=c.f.filter(x=>x!=='D'),lo=c.d===1?1:10**(c.d-1),hi=10**c.d-1,cap=10**(c.d+1)-1;
+  const fits=st=>st.every(s=>s.type==='D'||allowed.has(s.type))&&(allowed.has('D')||st.some(s=>s.type!=='D'));
+  let best=null;
+  for(let t=0;t<300;t++){
+    const first=rand(lo,hi),ops=[],used=new Set();
+    let total=first,ok=true;
+    for(let i=0;i<c.n&&ok;i++){
+      let o=null;
+      for(let k=0;k<60&&!o;k++){
+        const op=Math.random()<.5?'+':'-',b=randNum(c.d),r=op==='+'?total+b:total-b;
+        if(r<0||r>cap)continue;
+        const st=solve(total,b,op);
+        if(fits(st))o={op,b,r,types:st.map(s=>s.type)};
+      }
+      if(!o){ok=false;break}
+      o.types.forEach(x=>used.add(x));ops.push({op:o.op,b:o.b});total=o.r;
+    }
+    if(!ok)continue;
+    best={first,ops};
+    if(!forms.length||forms.some(x=>used.has(x)))break;
+  }
+  return best||{first:lo,ops:Array.from({length:c.n},(_,i)=>({op:i%2?'-':'+',b:1}))};
+}
+
+function startMental(){
+  const c=mentalCfgOf();
+  MENTAL={on:true,cfg:{d:c.d,f:c.f.slice(),n:c.n,s:c.s,c:c.c},teacher:false,bal:0,k:0,cuts:0,s:.01,ballName:'',ballHTML:'',
+    acc:0,runSince:0,tok:{},terms:[],ti:0,result:0,busy:false,done:false,reveal:false,peek:false,slow:false,
+    peekLeft:MENTAL_PEEKS,shown:new Set(),good:null,allowed:null,hadError:false,peekT:0,nextT:0,clock:0};
+  document.getElementById('side').classList.add('on');
+  document.getElementById('retoEnd').className='';
+  setHint(false);
+  mentalGhosts();
+  mentalBallDraw(true);
+  mentalTeachUI();
+  MENTAL.clock=setInterval(mentalTick,500);
+  mentalNewEx();
+}
+
+function mentalStop(){
+  if(!mentalOn())return;
+  const M=MENTAL;
+  M.on=false;M.tok={};
+  clearTimeout(M.peekT);clearTimeout(M.nextT);clearInterval(M.clock);
+  closeMentalKey();
+  board.className='shape-'+currentSkin().shape;
+  cols.forEach(k=>k.el.classList.remove('mbad','mgood'));
+  mentalHover([]);
+  document.getElementById('hintFront').innerHTML='Pista<small>puño · clic · P</small>';
+  hintCard.classList.remove('off');
+}
+
+function mentalNewEx(){
+  const M=MENTAL,ch=mentalChain(M.cfg);
+  let from=0;
+  M.terms=[{op:'+',b:ch.first,first:true}].concat(ch.ops).map(o=>{
+    const to=o.op==='+'?from+o.b:from-o.b,t={from,to,op:o.op,b:o.b,first:!!o.first};
+    from=to;return t;
+  });
+  M.result=from;M.ti=M.cfg.s?1:0;
+  M.done=false;M.busy=false;M.reveal=false;M.peek=false;M.slow=false;M.hadError=false;M.tok={};
+  M.peekLeft=MENTAL_PEEKS;M.shown=new Set();
+  clearTimeout(M.peekT);clearTimeout(M.nextT);
+  cols.forEach(k=>k.el.classList.remove('mbad','mgood'));
+  if(!M.runSince)M.runSince=Date.now();
+  mentalLoadTerm(true);
+  mentalSay(M.ti===0?'Pon el '+M.terms[0].b+' en el soroban (las cuentas no se ven).':'El '+M.terms[0].b+' ya está puesto: sigue con '+mentalTermText(M.terms[1])+'.');
+}
+
+// Numero de la cadena que toca: estados validos (como en los ejercicios) y ultimo estado bueno para deshacer
+function mentalLoadTerm(reset){
+  const M=MENTAL,T=M.terms[M.ti];
+  if(reset)setValue(T.from);
+  M.allowed=allowedStates({a:T.from,b:T.b,op:T.op});
+  M.good=mentalSnap();
+  mentalVis();renderMental();
+}
+
+function mentalRestart(){
+  const M=MENTAL;
+  if(M.busy||M.done)return;
+  M.tok={};M.ti=M.cfg.s?1:0;
+  mentalLoadTerm(true);
+  mentalSay('Empiezas otra vez el mismo ejercicio.');
+}
+
+function mentalSkip(){
+  if(MENTAL.busy)return;
+  mentalNewEx();
+}
+
+function mentalSnap(){return state.map(s=>({heaven:s.heaven,earth:s.earth}))}
+function mentalRestore(sn){sn.forEach((s,c)=>{state[c].heaven=s.heaven;state[c].earth=s.earth;renderCol(c)});refreshValue()}
+
+// ----- Lo que se ve -----
+function mentalVis(){
+  if(!mentalOn())return;
+  const M=MENTAL;
+  board.className='shape-'+currentSkin().shape+mentalBoardCls();
+  document.getElementById('hintFront').innerHTML=M.peekLeft>0?'👁 Ver 3 s · '+M.peekLeft+'<small>puño · clic · P</small>':'👁 Sin pistas<small>máximo '+MENTAL_PEEKS+' por ejercicio</small>';
+  if(M.peekLeft<=0||M.teacher||M.busy||M.done)hintCard.classList.add('off');else hintCard.classList.remove('off');
+  if(!mentalHidden())mentalHover([]);
+}
+
+function renderMental(){
+  const M=MENTAL,op=document.getElementById('exOp');
+  op.className=M.terms.length>3||M.cfg.d>2?'long':'';
+  op.innerHTML=M.terms.map((t,i)=>'<span class="'+(M.done||i<M.ti?'rt-done':i===M.ti?'rt-cur':'')+'">'+mentalTermText(t)+'</span>').join(' ')+' = '+(M.done?M.result:'?');
+  document.getElementById('exercise').className=M.done?'done':M.busy?'error':'';
+  mentalTick();
+}
+
+function mentalElapsed(){const M=MENTAL;return(M.acc+(M.runSince?Date.now()-M.runSince:0))/1000}
+function mentalTick(){
+  if(!mentalOn())return;
+  document.getElementById('exProgress').textContent='Mental Soroban'+(MENTAL.cfg.c?' · ⏱️ '+mentalClock(mentalElapsed()):'');
+}
+
+function mentalSay(text,bad){const m=document.getElementById('mentalMsg');m.textContent=text;m.className=bad?'bad':''}
+
+// Sombras: cada posicion donde puede estar una cuenta. Orden: cuenta superior arriba y abajo, y cada cuenta
+// inferior arriba (junto a la viga) y abajo. dir es el sentido en que se empujaria una cuenta en esa posicion.
+const mentalGhostIdx=(type,idx,dir)=>type==='heaven'?(dir>0?0:1):2+idx*2+(dir>0?0:1);
+function mentalGhostTop(type,idx,dir){return(type==='heaven'?0:HEAVEN_H+BEAM_H+idx*SLOT)+(dir>0?0:TRAVEL)+BEAD_PAD}
+function mentalGhosts(){
+  cols.forEach(k=>{
+    if(k.ghosts)return;
+    k.ghosts=[];
+    const add=(type,idx,dir)=>{
+      const g=document.createElement('div');
+      g.className='mghost';
+      // Bajas (16 de alto) para que las 8 posiciones de las cuentas inferiores no se encimen
+      Object.assign(g.style,{left:(BEAD_LEFT+4)+'px',width:(BEAD_W-8)+'px',height:'16px',top:(mentalGhostTop(type,idx,dir)+BEAD_H/2-8)+'px'});
+      k.el.appendChild(g);
+      k.ghosts[mentalGhostIdx(type,idx,dir)]=g;
+    };
+    add('heaven',0,1);add('heaven',0,-1);
+    for(let i=0;i<4;i++){add('earth',i,1);add('earth',i,-1)}
+  });
+}
+
+// Se ilumina la sombra en la que esta detenido cada dedo (igual haya o no cuenta)
+function mentalHover(list){
+  const els=list.map(s=>cols[s.col]&&cols[s.col].ghosts?cols[s.col].ghosts[mentalGhostIdx(s.type,s.idx,s.dir)]:null).filter(Boolean);
+  mentalHov.forEach(g=>{if(!els.includes(g))g.classList.remove('hov')});
+  els.forEach(g=>g.classList.add('hov'));
+  mentalHov=els;
+}
+
+// Con las cuentas invisibles el dedo no busca cuentas sino sombras: el indice las de arriba (y las dos de la cuenta
+// superior), el pulgar las de abajo (y las de arriba solo con el indice en la cuenta superior de su columna, como
+// en pushDir). La zona para empujar es la misma que tendria una cuenta en esa posicion.
+function mentalFindGhost(finger,pos,col,bs){
+  const list=[];
+  if(finger==='index'){
+    list.push(['heaven',0,1],['heaven',0,-1]);
+    for(let i=0;i<4;i++)list.push(['earth',i,1]);
+  }else{
+    for(let i=0;i<4;i++)list.push(['earth',i,-1]);
+    const ix=slots.index;
+    if(ix&&ix.col===col&&ix.type==='heaven')for(let i=0;i<4;i++)list.push(['earth',i,1]);
+  }
+  const br=bs.rect,x=br.left+(col*COL_W+BEAD_LEFT)*bs.x,w=BEAD_W*bs.x,h=BEAD_H*bs.y;
+  let best=null,bestDist=Infinity;
+  for(const[type,idx,dir]of list){
+    const y=br.top+mentalGhostTop(type,idx,dir)*bs.y,rect={x,y,w,h,cy:y+h/2},z=beadTipZone(rect,dir,bs);
+    if(pos.x<z.x0||pos.x>z.x1||pos.y<z.y0||pos.y>z.y1)continue;
+    const d=Math.abs(pos.y-(dir<0?rect.y+rect.h:rect.y));
+    if(d<bestDist){bestDist=d;best={col,type,idx,dir}}
+  }
+  return best;
+}
+
+// ¿Hay de verdad una cuenta en la sombra empujada?
+function mentalReal(s){
+  const st=state[s.col];
+  return s.type==='heaven'?st.heaven===(s.dir>0?0:1):(s.idx<st.earth)===(s.dir>0);
+}
+
+// Brillo: aparece donde estaba cada cuenta movida y viaja hasta donde queda
+function mentalGlow(c,prev,now){
+  const top=(type,i,v)=>(type==='heaven'?(v?TRAVEL:0):HEAVEN_H+BEAM_H+(i<v?0:TRAVEL)+i*SLOT)+BEAD_PAD-10;
+  const make=(type,i,a,b)=>{
+    const g=document.createElement('div');
+    g.className='mglow';
+    Object.assign(g.style,{left:(BEAD_LEFT-10)+'px',width:(BEAD_W+20)+'px',height:(BEAD_H+20)+'px',top:top(type,i,a)+'px'});
+    cols[c].el.appendChild(g);
+    setTimeout(()=>{g.style.top=top(type,i,b)+'px'},200);
+    setTimeout(()=>g.classList.add('out'),850);
+    setTimeout(()=>{if(g.remove)g.remove()},1300);
+  };
+  if(prev.heaven!==now.heaven)make('heaven',0,prev.heaven,now.heaven);
+  for(let i=Math.min(prev.earth,now.earth);i<Math.max(prev.earth,now.earth);i++)make('earth',i,prev.earth,now.earth);
+}
+
+// ----- Revision de cada movimiento (la llama checkExercise) -----
+function mentalCheck(){
+  const M=MENTAL;
+  if(M.busy||M.done)return;
+  const T=M.terms[M.ti];
+  if(getValue()===T.to){mentalTermDone();return}
+  if(M.allowed.every((r,c)=>r.h.has(state[c].heaven)&&state[c].earth>=r.eMin&&state[c].earth<=r.eMax)){M.good=mentalSnap();return}
+  mentalWrong(null);
+}
+
+function mentalTermDone(){
+  const M=MENTAL;
+  M.ti++;
+  if(M.ti>=M.terms.length){mentalSolved();return}
+  sfx.blip();
+  mentalLoadTerm(false);
+  mentalSay('✔ Bien. Ahora '+mentalTermText(M.terms[M.ti])+'.');
+}
+
+// Empujo una sombra sin cuenta: error sin mover nada
+function mentalMiss(s){mentalWrong({col:s.col,miss:true})}
+
+// Error. La primera vez en este numero de la cadena: lo que hizo (en rojo, despacio), los pasos correctos (en verde)
+// y vuelve, invisible, al numero de antes. Si ya se mostro en este numero: solo se deshace.
+async function mentalWrong(miss){
+  const M=MENTAL,T=M.terms[M.ti],tok=M.tok={},alive=()=>mentalOn()&&MENTAL===M&&M.tok===tok;
+  M.hadError=true;
+  M.cuts=Math.min(MENTAL_MAX_CUTS,M.cuts+1);
+  mentalBallDraw();mentalHurt();sfx.miss();
+  const lost=M.cuts>=MENTAL_MAX_CUTS;
+  if(M.shown.has(M.ti)){
+    if(!miss)mentalRestore(M.good);
+    mentalSay(miss?'✖ Ahí no hay ninguna cuenta. Inténtalo otra vez.':'✖ Ese movimiento no va: se deshizo. Inténtalo otra vez.',true);
+    if(lost)mentalDeflate();
+    return;
+  }
+  M.shown.add(M.ti);
+  M.busy=true;clearTimeout(M.peekT);M.peek=false;
+  renderMental();
+  if(miss){
+    mentalSay('✖ Ahí no había ninguna cuenta. Mira dónde están…',true);
+    M.reveal=true;M.slow=true;mentalVis();
+    cols[miss.col].el.classList.add('mbad');
+    await mentalWait(2600);if(!alive())return;
+    cols[miss.col].el.classList.remove('mbad');
+  }else{
+    const bad=mentalSnap(),v=getValue(),moved=bad.map((s,c)=>s.heaven!==M.good[c].heaven||s.earth!==M.good[c].earth?c:-1).filter(c=>c>=0);
+    mentalSay('✖ Ese movimiento no va. Mira despacio qué pasó…',true);
+    mentalRestore(M.good);
+    await mentalWait(700);if(!alive())return;
+    M.reveal=true;mentalVis();
+    await mentalWait(900);if(!alive())return;
+    M.slow=true;mentalVis();
+    moved.forEach(c=>cols[c].el.classList.add('mbad'));
+    mentalRestore(bad);
+    mentalSay('Moviste las '+moved.map(c=>(COL_NAMES[COLS-1-c]||'').toLowerCase()).join(' y ')+' y quedó '+v+': '+(T.first?'para poner el '+T.b:'con '+mentalTermText(T))+' no va así.',true);
+    await mentalWait(3000);if(!alive())return;
+    moved.forEach(c=>cols[c].el.classList.remove('mbad'));
+  }
+  // Como se hace: vuelve al numero de antes y se muestran los pasos uno a uno
+  M.slow=true;mentalVis();
+  mentalSay('Así se hace '+mentalTermLabel(T)+':');
+  setValue(T.from);
+  await mentalWait(1400);if(!alive())return;
+  const steps=solve(T.from,T.b,T.op);
+  for(let i=0;i<steps.length;i++){
+    const sp=steps[i],c=COLS-1-sp.p,st=state[c],dd=st.heaven*5+st.earth+sp.delta/10**sp.p,h=dd>=5?1:0;
+    cols.forEach(k=>k.el.classList.remove('mgood'));cols[c].el.classList.add('mgood');
+    mentalSay('Paso '+(i+1)+' de '+steps.length+': '+(sp.delta>0?'+':MINUS)+Math.abs(sp.delta)+' en las '+(COL_NAMES[sp.p]||'').toLowerCase()+' ('+MENTAL_STEP[sp.type]+')');
+    if(h!==st.heaven){st.heaven=h;renderCol(c);refreshValue();await mentalWait(1300);if(!alive())return}
+    if(dd%5!==st.earth){st.earth=dd%5;renderCol(c);refreshValue();await mentalWait(1300);if(!alive())return}
+  }
+  cols.forEach(k=>k.el.classList.remove('mgood'));
+  if(!lost){mentalSay('Ahora tú: otra vez '+mentalTermLabel(T)+'.');await mentalWait(1600);if(!alive())return}
+  // Se esconden y el soroban vuelve (invisible) al numero de antes
+  M.reveal=false;mentalVis();
+  await mentalWait(400);if(!alive())return;
+  M.slow=false;M.busy=false;
+  mentalLoadTerm(true);
+  if(lost)mentalDeflate();
+}
+
+function mentalSolved(){
+  const M=MENTAL;
+  M.done=true;M.peek=false;clearTimeout(M.peekT);
+  mentalVis();renderMental();
+  sfx.win();cheerMascot();
+  addPoints(Math.ceil((PTS_OK+(M.hadError?0:PTS_CLEAN))/2),M.hadError?'ok':'clean');
+  mentalSay('🎉 ¡Correcto! Resultado: '+M.result+'. Así se ve en el soroban.');
+  mentalPump();
+  const boom=M.k>=MENTAL_PER_BALL;
+  M.nextT=setTimeout(()=>{if(mentalOn()&&MENTAL===M)mentalNewEx()},MENTAL_NEXT_MS+(boom?1800:0));
+}
+
+// ----- Pista y clave de la profe -----
+function mentalPeek(){
+  const M=MENTAL;
+  if(!mentalOn()||M.busy||M.done||M.teacher||M.peek||M.peekLeft<=0)return;
+  M.peek=true;M.peekLeft--;
+  sfx.flip();mentalVis();
+  clearTimeout(M.peekT);
+  M.peekT=setTimeout(()=>{if(!mentalOn()||MENTAL!==M)return;M.peek=false;mentalVis()},MENTAL_PEEK);
+}
+
+function mentalTeachUI(){
+  const b=document.getElementById('mentalKeyBtn');
+  b.textContent=MENTAL.teacher?'🙈':'🔑';
+  b.title=MENTAL.teacher?'Volver a esconder las cuentas':'Profe: ver las cuentas (con clave)';
+}
+function onMentalKeyBtn(){
+  if(!mentalOn())return;
+  if(MENTAL.teacher){MENTAL.teacher=false;mentalTeachUI();mentalVis();return}
+  document.getElementById('mentalKeyPop').classList.add('on');
+  const i=document.getElementById('mentalKeyIn');
+  i.value='';document.getElementById('mentalKeyMsg').textContent='';
+  if(i.focus)i.focus();
+}
+function onMentalKeyOk(){
+  const i=document.getElementById('mentalKeyIn');
+  if(String(i.value).trim()!==MENTAL_KEY){document.getElementById('mentalKeyMsg').textContent='Clave incorrecta';i.value='';return}
+  closeMentalKey();
+  if(!mentalOn())return;
+  MENTAL.teacher=true;mentalTeachUI();mentalVis();
+}
+function closeMentalKey(){document.getElementById('mentalKeyPop').classList.remove('on')}
+
+// ----- Balones de deporte (la valvula queda en 0,0, donde entra la manguera; el balon crece hacia arriba) -----
+const MN_R=84,MN_CY=-88;
+const mnPoly=(cx,cy,r,rot=-90)=>Array.from({length:5},(_,i)=>{
+  const a=(rot+i*72)*Math.PI/180;
+  return(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);
+}).join(' ')+' Z';
+const mnRound=(fill,inner)=>'<clipPath id="mnBallClip"><circle cx="0" cy="'+MN_CY+'" r="'+MN_R+'"/></clipPath>'+
+  '<circle cx="0" cy="'+MN_CY+'" r="'+MN_R+'" fill="'+fill+'"/><g clip-path="url(#mnBallClip)">'+inner+'</g>'+
+  '<circle cx="0" cy="'+MN_CY+'" r="'+MN_R+'" fill="none" stroke="#1d1d1d" stroke-width="3"/>';
+const MENTAL_BALLS=[
+  {n:'Balón de fútbol',e:'⚽',body:()=>{
+    let h='<path d="'+mnPoly(0,MN_CY,25)+'" fill="#1d1d1d"/>';
+    for(let i=0;i<5;i++){
+      const a=(-90+i*72)*Math.PI/180,x=68*Math.cos(a),y=MN_CY+68*Math.sin(a);
+      h+='<path d="M'+(25*Math.cos(a)).toFixed(1)+' '+(MN_CY+25*Math.sin(a)).toFixed(1)+' L'+(46*Math.cos(a)).toFixed(1)+' '+(MN_CY+46*Math.sin(a)).toFixed(1)+'" stroke="#1d1d1d" stroke-width="3"/>'+
+        '<path d="'+mnPoly(x,y,23,-90+i*72+180)+'" fill="#1d1d1d"/>';
+    }
+    return mnRound('#fbfbfb',h);
+  }},
+  {n:'Balón de baloncesto',e:'🏀',body:()=>mnRound('#e8762c',
+    '<g fill="none" stroke="#3a1a05" stroke-width="4"><path d="M0 -172 V-4"/><path d="M-84 '+MN_CY+' H84"/>'+
+    '<path d="M-58 -150 Q -18 '+MN_CY+' -58 -26"/><path d="M58 -150 Q 18 '+MN_CY+' 58 -26"/></g>')},
+  {n:'Balón de voleibol',e:'🏐',body:()=>mnRound('#fbfbfb',
+    '<path d="M-90 -58 C -40 -34, 40 -40, 90 -70 L90 -40 C 40 -10, -40 -6, -90 -28 Z" fill="#1d6fd6"/>'+
+    '<path d="M-46 -180 C -14 -140, -10 -96, -34 -10 L-62 -14 C -36 -96, -42 -140, -76 -176 Z" fill="#ffd23f"/>'+
+    '<path d="M30 -176 C 60 -150, 80 -124, 96 -112 L92 -84 C 70 -100, 46 -126, 10 -160 Z" fill="#1d6fd6"/>'+
+    '<g fill="none" stroke="#9aa4ae" stroke-width="2"><path d="M-90 -58 C -40 -34, 40 -40, 90 -70"/><path d="M-46 -180 C -14 -140, -10 -96, -34 -10"/></g>')},
+  {n:'Balón de rugby',e:'🏉',body:()=>'<g transform="rotate(-24 0 -74)"><ellipse cx="0" cy="-74" rx="96" ry="62" fill="#a0522d" stroke="#4a2008" stroke-width="3"/>'+
+    '<path d="M-70 -110 Q 0 -128 70 -110" fill="none" stroke="#fff" stroke-width="5"/><path d="M-70 -38 Q 0 -20 70 -38" fill="none" stroke="#fff" stroke-width="5"/>'+
+    '<path d="M-34 -74 H34" stroke="#fff" stroke-width="4"/>'+[-24,-12,0,12,24].map(x=>'<path d="M'+x+' -82 V-66" stroke="#fff" stroke-width="4"/>').join('')+'</g>'},
+  {n:'Balón de playa',e:'🏖️',body:()=>{
+    const col=['#e63946','#fbfbfb','#1d6fd6','#ffd23f','#fbfbfb','#2a9d4a'],R=MN_R+4;
+    let h='';
+    col.forEach((c,i)=>{
+      const a1=(-90+i*60)*Math.PI/180,a2=(-30+i*60)*Math.PI/180;
+      h+='<path d="M0 '+MN_CY+' L'+(R*Math.cos(a1)).toFixed(1)+' '+(MN_CY+R*Math.sin(a1)).toFixed(1)+' A'+R+' '+R+' 0 0 1 '+(R*Math.cos(a2)).toFixed(1)+' '+(MN_CY+R*Math.sin(a2)).toFixed(1)+' Z" fill="'+c+'"/>';
+    });
+    return mnRound('#fbfbfb',h+'<circle cx="0" cy="'+MN_CY+'" r="13" fill="#fbfbfb" stroke="#ccc" stroke-width="2"/>');
+  }}];
+const MENTAL_CUT_POS=[[-30,-122],[30,-100],[-12,-52],[40,-142],[-46,-80]];
+
+function mentalBallDraw(fresh){
+  const M=MENTAL,T=MENTAL_BALLS[M.bal%MENTAL_BALLS.length],g=document.getElementById('mentalBal');
+  if(fresh||M.ballName!==T.n){
+    // Valvula abajo (donde entra la manguera), el balon y un brillo
+    M.ballName=T.n;
+    M.ballHTML='<rect x="-7" y="-9" width="14" height="11" rx="3" fill="#333"/>'+T.body()+
+      '<ellipse cx="-34" cy="-136" rx="13" ry="22" fill="#fff" opacity=".35" transform="rotate(-35 -34 -136)"/>';
+    g.setAttribute('opacity','1');
+    if(fresh){M.s=.01;mentalScale(.01,0)}
+  }
+  g.innerHTML=M.ballHTML+MENTAL_CUT_POS.slice(0,M.cuts).map(([x,y])=>
+    '<path transform="translate('+x+' '+y+')" d="M-10 -5 L-4 3 L2 -4 L9 4" fill="none" stroke="#2b0b0b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+  mentalScale(.34+.132*M.k,500);
+  document.getElementById('mentalInfo').textContent=T.e+' '+T.n+' · '+M.k+'/'+MENTAL_PER_BALL+' · ✂️ '+M.cuts+'/'+MENTAL_MAX_CUTS;
+}
+
+// Animacion con requestAnimationFrame (las transformaciones CSS en <g> de SVG no son fiables)
+function mentalTween(ms,step,done){
+  const t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/ms);step(k);if(k<1)requestAnimationFrame(f);else if(done)done()};
+  requestAnimationFrame(f);
+}
+function mentalScale(to,dur){
+  const g=document.getElementById('mentalBal'),from=MENTAL.s;
+  MENTAL.s=to;
+  // Desinflado se ve un poco aplastado; al inflarse se va poniendo redondo
+  const tf=v=>'scale('+v.toFixed(3)+' '+(v*(.7+.3*Math.max(0,Math.min(1,(v-.3)/.7)))).toFixed(3)+')';
+  if(!dur){g.setAttribute('transform',tf(to));return}
+  const back=k=>1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);  // un poco de rebote al inflar
+  mentalTween(dur,k=>g.setAttribute('transform',tf(from+(to-from)*back(k))));
+}
+function mentalHurt(){
+  const sv=document.getElementById('mentalSvg');
+  sv.classList.remove('hurt');void sv.getBoundingClientRect();sv.classList.add('hurt');
+}
+function mentalPump(){
+  const M=MENTAL,h=document.getElementById('mentalPumpH');
+  mentalTween(240,k=>h.setAttribute('transform','translate(0 '+28*k+')'),()=>mentalTween(240,k=>h.setAttribute('transform','translate(0 '+28*(1-k)+')')));
+  sfx.pump();
+  M.k++;
+  mentalBallDraw();
+  if(M.k>=MENTAL_PER_BALL)setTimeout(mentalBoom,520);
+}
+
+function mentalConfetti(){
+  const box=document.getElementById('mentalBall'),colors=['#ffd23f','#e63946','#1d6fd6','#2a9d4a','#ff8fd1','#fff'];
+  for(let i=0;i<34;i++){
+    const p=document.createElement('span');
+    p.className='mconf';
+    const a=Math.random()*Math.PI*2,r=60+Math.random()*120;
+    Object.assign(p.style,{left:'62%',top:'38%',background:colors[i%colors.length]});
+    if(p.style.setProperty){p.style.setProperty('--dx',(Math.cos(a)*r).toFixed(0)+'px');p.style.setProperty('--dy',(Math.sin(a)*r-40).toFixed(0)+'px')}
+    box.appendChild(p);
+    setTimeout(()=>{if(p.remove)p.remove()},1500);
+  }
+  const b=document.createElement('span');
+  b.className='mboom';b.textContent='💥';
+  box.appendChild(b);
+  setTimeout(()=>{if(b.remove)b.remove()},1100);
+}
+
+function mentalBoom(){
+  const M=MENTAL;
+  if(!mentalOn()||MENTAL!==M)return;
+  const c=M.cfg,t=Math.round(mentalElapsed()*10)/10,m=user&&user.mental,sig=mentalSig(c),prev=m?m.best[sig]:0,g=document.getElementById('mentalBal'),s0=M.s;
+  mentalTween(200,k=>{g.setAttribute('transform','scale('+s0*(1+.45*k)+')');g.setAttribute('opacity',String(1-k))});
+  mentalConfetti();sfx.fanfare();
+  let txt='💥 ¡Balón completo!';
+  if(m){
+    m.balls++;
+    if(c.c){
+      const rec=!prev||t<prev;
+      if(rec)m.best[sig]=t;
+      txt+=' Tiempo: '+mentalFmt(t)+(rec?' · 🏆 ¡Nuevo récord!':' · Récord: '+mentalFmt(prev));
+    }
+  }
+  addPoints(PTS_CYCLE/2,'cycle');
+  showBigMsg(txt);mentalSay(txt);
+  setTimeout(()=>{if(!mentalOn()||MENTAL!==M)return;M.bal++;M.k=0;M.cuts=0;M.acc=0;M.runSince=0;mentalBallDraw(true)},1000);
+}
+
+function mentalLoseSong(){
+  if(!SETTINGS.fx)return;
+  try{
+    const a=new Audio(MENTAL_LOSE_SONG);
+    a.volume=.8;
+    const p=a.play();
+    if(p&&p.catch)p.catch(()=>sfx.miss());
+  }catch(e){sfx.miss()}
+}
+
+function mentalDeflate(){
+  const M=MENTAL,g=document.getElementById('mentalBal'),s0=M.s;
+  M.busy=true;renderMental();mentalVis();
+  mentalLoseSong();
+  mentalSay('😢 El balón se desinfló con 5 cortes. Empiezas con uno nuevo.',true);
+  M.acc=0;M.runSince=0;
+  mentalTween(2400,k=>g.setAttribute('transform','translate('+10*Math.sin(k*22)*(1-k)+' '+6*k+') rotate('+16*Math.sin(k*18)*(1-k)+') scale('+s0*(1-.8*k)+', '+s0*(1-.86*k)+')'));
+  clearTimeout(M.nextT);
+  M.nextT=setTimeout(()=>{
+    if(!mentalOn()||MENTAL!==M)return;
+    M.k=0;M.cuts=0;
+    mentalBallDraw(true);
+    M.busy=false;
+    mentalNewEx();
+  },3300);
+}
 // ---------- Inicio ----------
 function on(id,ev,fn){document.getElementById(id).addEventListener(ev,fn)}
 
@@ -4663,6 +5336,14 @@ on('freeBtn','click',()=>enterGame('free'));
 on('tutorialBtn','click',()=>enterGame('tutorial'));
 on('drillBtn','click',()=>enterGame('practice'));
 on('retoBtn','click',()=>openRetoScreen());
+// Mental Soroban: ajustes, empezar, y la clave de la profe en el juego
+on('mentalBtn','click',openMentalScreen);
+on('mentalBack','click',()=>showScreen('practiceScreen'));
+on('mentalGo','click',()=>enterGame('mental'));
+on('mentalKeyBtn','click',onMentalKeyBtn);
+on('mentalKeyOk','click',onMentalKeyOk);
+on('mentalKeyNo','click',closeMentalKey);
+buildMentalOptions();
 on('retoBack','click',()=>showScreen('practiceScreen'));
 on('retoGo','click',onRetoGo);
 on('retoCopy','click',onRetoCopy);
