@@ -655,6 +655,8 @@
   .gdab.sober { background: #e9e4da; border-color: #3a2f25; } .gdab.sober .gdbd, .gdab.sober .gdbd.e { background: #4a4a4a; }
   .gdab.sober .gdrod { background: #6d655c; } .gdab.sober .gdbeam { background: #3a2f25; }
   .gdab.invis .gdbd { opacity: 0; }
+  .gdab .gdsh { display: none; position: absolute; width: 20px; height: 10px; border-radius: 50%; background: rgba(70,52,36,.2); z-index: 1; }
+  .gdab.invis .gdsh { display: block; }
   .gdglow { width: 34px; height: 22px; z-index: 5; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,200,60,.95), rgba(255,200,60,0)); }
   .gdcell { width: 34px; height: 34px; box-sizing: border-box; display: grid; place-items: center; font-size: 20px; border: 2px solid rgba(160,200,255,.5); border-radius: 6px; background: rgba(255,255,255,.06); }
   .gdcell.ok { border-color: #4dff88; background: rgba(77,255,136,.2); }
@@ -983,7 +985,7 @@
   .bead:active { transform: scale(.96); }
 
   /* ---------- Mental Soroban: cuentas invisibles ---------- */
-  .msor { width: min(100%, 780px); display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 2; }
+  #msor { width: min(100%, 780px); display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 2; }
   .msmenu { width: min(100%, 600px); padding: 12px 18px 14px; }
   .msmenu h2 { margin: 2px 0 6px; color: #2c74b3; font-size: 1.6rem; }
   .msintro { margin: 0 auto 8px; padding-left: 20px; max-width: 520px; text-align: left; font-size: .86rem; color: #333; line-height: 1.35; }
@@ -2365,7 +2367,7 @@
       <ul class="msintro">
         <li>Las cuentas son <b>invisibles</b>: imagina el soroban y toca donde estaría cada cuenta.</li>
         <li>Al tocar una cuenta <b>brilla</b> su lugar y el brillo va hasta donde queda. Tocar donde <b>no hay cuenta</b> también es un error.</li>
-        <li>Las posiciones donde <b>puede</b> estar una cuenta están sombreadas: toca la que creas que tiene cuenta.</li>
+        <li>Los lugares donde <b>puede</b> estar una cuenta están sombreados: 2 arriba y 5 abajo. Abajo solo hay 4 cuentas, así que <b>siempre queda un lugar vacío</b>.</li>
         <li>Si un movimiento no va, la primera vez en ese número verás <b>despacio</b> qué pasó y cómo se hace; si vuelves a fallar ahí, solo se deshace.</li>
         <li><b>👁 Pista:</b> las cuentas se ven 3 segundos (máximo <b>2 pistas</b> por ejercicio).</li>
         <li>Cada ejercicio bien hecho <b>infla el balón</b> con la bomba; a los 5 explota. Cada error le hace <b>un corte</b>; con 5 se desinfla.</li>
@@ -2515,13 +2517,21 @@
     }
   }
 
+  // Lugares del soroban real, para Mental Soroban (msPlaces): el hueco mide lo mismo que una cuenta, así que cada columna
+  // tiene 7 lugares fijos que no se enciman (2 arriba de la barra y 5 abajo, para 4 cuentas).
+  const PLACE_H = EARTH_H / 5, PLACE_PAD = (PLACE_H - BEAD_H) / 2;
+  const placeTop = (part, j) => part === 'heaven' ? (j ? HEAVEN_H - PLACE_H : 0) + PLACE_PAD : HEAVEN_H + BEAM_H + j * PLACE_H + PLACE_PAD;
+  let msPlaces = false;
+  // Altura de una cuenta: low = 1 si está abajo (la de arriba, junto a la barra; las de abajo, sin contar)
+  function beadTop(part, i, low) {
+    if (msPlaces) return placeTop(part, part === 'heaven' ? low : i + low);
+    return (part === 'heaven' ? 0 : HEAVEN_H + BEAM_H + i * SLOT) + (low ? TRAVEL : 0) + BEAD_PAD;
+  }
+
   function render(c) {
     const s = state[c], k = cols[c];
-    k.heaven.style.top = ((s.heaven ? TRAVEL : 0) + BEAD_PAD) + 'px';
-    k.earth.forEach((b, i) => {
-      const offset = i < s.earth ? 0 : TRAVEL;
-      b.style.top = (HEAVEN_H + BEAM_H + offset + i * SLOT + BEAD_PAD) + 'px';
-    });
+    k.heaven.style.top = beadTop('heaven', 0, s.heaven) + 'px';
+    k.earth.forEach((b, i) => { b.style.top = beadTop('earth', i, i < s.earth ? 0 : 1) + 'px'; });
   }
 
   function getValue() {
@@ -2568,6 +2578,13 @@
     frame.style.transform = 'scale(' + scale + ')';
     wrap.style.height = (frame.offsetHeight * scale) + 'px';
     wrap.style.width = lay ? (frame.offsetWidth * scale) + 'px' : '';
+    // Mental Soroban en pantalla ancha: si el soroban llega hasta el balón (fijo a la derecha), se corre a la izquierda
+    let dx = 0;
+    if (mode === 'msoroban' && window.innerWidth >= 1000) {
+      const side = el('msSide').getBoundingClientRect(), W = document.documentElement.clientWidth, fw = frame.offsetWidth * scale;
+      if (side.width) dx = Math.max(0, Math.min((W + fw) / 2 + 12 - side.left, (W - fw) / 2 - 8));
+    }
+    wrap.style.left = dx ? -dx + 'px' : '';
     if (lay) document.body.style.setProperty('--bw', Math.ceil(frame.offsetWidth * scale) + 'px');
   }
 
@@ -3174,6 +3191,7 @@
   function msStop() {
     if (ms) { ms.tok = null; clearInterval(ms.clockT); clearTimeout(ms.peekT); ms = null; }
     if (beadHook === msBead) beadHook = null;
+    msSetPlaces(false);
     board.classList.remove('invis', 'slow', 'msbusy', 'msdone');
     cols.forEach(k => k.el.classList.remove('msbad', 'msgood'));
     board.querySelectorAll('.msglow').forEach(g => g.remove());
@@ -3189,7 +3207,7 @@
     setVisibleCols(ms.cfg.d + 1);
     el('msClock').classList.toggle('hidden', !ms.cfg.c);
     msTeachUI();
-    msGhosts();
+    msGhosts(); msSetPlaces(true);
     msBalloonDraw(true);
     beadHook = msBead;
     msNewEx();
@@ -3274,7 +3292,7 @@
   function msClockTick() { if (ms && ms.cfg.c) el('msClock').textContent = '⏱️ ' + fmtClock(Math.floor(msElapsed())); }
 
   // Brillo: aparece donde está la cuenta tocada y viaja hasta donde queda (todas las que se mueven con ella)
-  const msBeadTop = (part, i, v) => part === 'heaven' ? (v ? TRAVEL : 0) + BEAD_PAD : HEAVEN_H + BEAM_H + (i < v ? 0 : TRAVEL) + i * SLOT + BEAD_PAD;
+  const msBeadTop = (part, i, v) => beadTop(part, i, part === 'heaven' ? v : i < v ? 0 : 1);
   function msGlow(c, part, prev, now) {
     const list = part === 'heaven' ? [0] : Array.from({ length: Math.abs(now - prev) }, (_, j) => Math.min(prev, now) + j);
     list.forEach(i => {
@@ -3325,25 +3343,27 @@
     onChange();
     rmBoardSync(false);
   }
-  // Posiciones posibles de cada cuenta (centro en y, dentro de la columna). Cielo: arriba (at 0) o junto a la barra (at 1).
-  // Tierra: cada cuenta i puede estar arriba (junto a la barra) o abajo.
-  const MS_GH = [{ p: 'heaven', i: 0, at: 0, y: BEAD_PAD + BEAD_H / 2 }, { p: 'heaven', i: 0, at: 1, y: TRAVEL + BEAD_PAD + BEAD_H / 2 }];
-  for (let i = 0; i < 4; i++) {
-    MS_GH.push({ p: 'earth', i, up: true, y: HEAVEN_H + BEAM_H + i * SLOT + SLOT / 2 });
-    MS_GH.push({ p: 'earth', i, up: false, y: HEAVEN_H + BEAM_H + TRAVEL + i * SLOT + SLOT / 2 });
-  }
-  const MS_GW = 66, MS_GHH = 20;  // las 8 posiciones de la tierra quedan separadas (la más cercana está a 22)
+  // Los 7 lugares de cada columna: 2 de la cuenta de arriba y 5 para las 4 de abajo (siempre hay uno vacío: el lugar
+  // j = cuentas subidas). Cada sombra mide y está exactamente donde quedaría una cuenta de verdad.
+  const MS_GH = [['heaven', 0], ['heaven', 1], ['earth', 0], ['earth', 1], ['earth', 2], ['earth', 3], ['earth', 4]]
+    .map(([p, at]) => ({ p, at, top: placeTop(p, at), y: placeTop(p, at) + BEAD_H / 2 }));
   function msGhosts() {
     cols.forEach(k => {
       if (k.ghosts) return;
       k.ghosts = MS_GH.map(g => {
         const d = document.createElement('div');
         d.className = 'msghost';
-        Object.assign(d.style, { left: (COL_W - MS_GW) / 2 + 'px', width: MS_GW + 'px', height: MS_GHH + 'px', top: (g.y - MS_GHH / 2) + 'px' });
+        Object.assign(d.style, { left: BEAD_LEFT + 'px', width: BEAD_W + 'px', height: BEAD_H + 'px', top: g.top + 'px' });
         k.el.appendChild(d);
         return d;
       });
     });
+  }
+  // Pone o quita la separación de Mental Soroban en el soroban grande (los demás modos usan la de siempre)
+  function msSetPlaces(on) {
+    if (msPlaces === on) return;
+    msPlaces = on;
+    cols.forEach((k, c) => render(c));
   }
   // Columna y posición sombreada más cercana al punto tocado (null en la barra o fuera de las columnas)
   function msGhostAt(e) {
@@ -3370,8 +3390,8 @@
     e.preventDefault();
     const { c, g } = h, st = state[c];
     // ¿Hay de verdad una cuenta en la posición tocada? Si la hay se mueve; si no, es un error.
-    const there = g.p === 'heaven' ? st.heaven === g.at : (g.i < st.earth) === g.up;
-    if (there) msPress(c, g.p, g.i); else msWrong({ c, part: g.p, miss: true });
+    const there = g.p === 'heaven' ? st.heaven === g.at : g.at !== st.earth;
+    if (there) msPress(c, g.p, g.p === 'heaven' ? 0 : g.at < st.earth ? g.at : g.at - 1); else msWrong({ c, part: g.p, miss: true });
     msHover(e);
   });
 
@@ -7239,15 +7259,16 @@
       abacus(x, y, cols, v = 0, cls = '') {
         const W = cols * 24 + 10, H = 114;
         const w = D.add('<div class="gdab ' + cls + '" style="width:' + W + 'px"><i class="gdbeam"></i></div>', x, y, 'gdabw');
-        const box = w.firstChild, cs = [];
+        const box = w.firstChild, cs = [], five = cls.includes('sober');  // sober: los 7 lugares fijos de Mental Soroban
         for (let c = 0; c < cols; c++) {
           const cx = 14 + 24 * c;
-          box.insertAdjacentHTML('beforeend', '<i class="gdrod" style="left:' + (cx - 1.5) + 'px"></i>');
+          box.insertAdjacentHTML('beforeend', '<i class="gdrod" style="left:' + (cx - 1.5) + 'px"></i>' +
+            (five ? [2, 16, 33, 48, 63, 78, 93].map(t => '<i class="gdsh" style="left:' + (cx - 10) + 'px;top:' + t + 'px"></i>').join('') : ''));
           const mk = k => { const b = document.createElement('b'); b.className = 'gdbd ' + k; b.style.left = (cx - 10) + 'px'; box.appendChild(b); return b; };
           cs.push([mk('h'), mk('e'), mk('e'), mk('e'), mk('e')]);
         }
         const dig = (val, c) => +String(val).padStart(cols, '0').slice(-cols)[c];
-        const top = (val, c, part, k) => { const d = dig(val, c); return part === 'h' ? (d >= 5 ? 16 : 2) : (k < d % 5 ? 33 + 10 * k : 97 - 10 * (3 - k)); };
+        const top = (val, c, part, k) => { const d = dig(val, c); return part === 'h' ? (d >= 5 ? 16 : 2) : five ? 33 + 15 * (k < d % 5 ? k : k + 1) : (k < d % 5 ? 33 + 10 * k : 97 - 10 * (3 - k)); };
         const A = {
           el: w, v,
           set(nv, ms = 380) {
@@ -7470,7 +7491,7 @@
       chain(0);
       D.say('Las cuentas no se ven: imagina el soroban');
       await D.wait(1700);
-      D.say('Toca donde estaría cada cuenta: su lugar brilla');
+      D.say('Toca la sombra donde estaría cada cuenta: su lugar brilla');
       await glowTap(1, 'e', 2, 3);
       chain(1);
       D.say('+4 con el amigo del 5: baja el 5 y quita 1');

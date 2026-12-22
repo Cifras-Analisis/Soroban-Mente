@@ -606,8 +606,9 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 #mentalKeyPop input{font:inherit;font-size:1.1rem;padding:8px;width:10ch;text-align:center}
 #hintCard.off{opacity:.45}
 #board.invis .bead{opacity:0!important}
-.mghost{position:absolute;display:none;z-index:3;pointer-events:none;border-radius:50%;background:rgba(40,25,10,.2);box-shadow:inset 0 0 0 1px rgba(40,25,10,.2)}
+.mghost{position:absolute;display:none;z-index:3;pointer-events:none;border-radius:50%;background:rgba(40,25,10,.22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}
 #board.invis .mghost{display:block}
+#board.shape-square .mghost{border-radius:9px;transform:scale(.92,.94)}
 #board.invis .mghost.hov{background:rgba(255,205,50,.9);box-shadow:0 0 12px 3px rgba(255,205,50,.75)}
 #board.slow .bead{transition:top 1s ease-in-out}
 .col.mbad{background:rgba(230,57,70,.32)!important}
@@ -769,7 +770,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
   <div class="panel set-panel">
     <ul class="mental-rules">
       <li>Las cuentas son <b>invisibles</b>: imagina el soroban y muévelas con los gestos de siempre.</li>
-      <li>Las posiciones donde <b>puede</b> haber una cuenta están sombreadas: detén el dedo en la que creas que tiene cuenta y empuja.</li>
+      <li>Los lugares donde <b>puede</b> haber una cuenta están sombreados: 2 arriba y 5 abajo. Abajo solo hay 4 cuentas, así que <b>siempre queda un lugar vacío</b>. Detén el dedo donde creas que hay cuenta y empuja.</li>
       <li>Al moverla, su lugar <b>brilla</b> y el brillo va hasta donde queda. Empujar donde <b>no hay cuenta</b> también es un error.</li>
       <li>Si un movimiento no va, la primera vez en ese número verás <b>despacio</b> qué pasó y cómo se hace; si vuelves a fallar ahí, solo se deshace.</li>
       <li><b>👁 Pista</b> (puño sobre la tarjeta, clic o P): las cuentas se ven 3 segundos, máximo <b>2 por ejercicio</b>.</li>
@@ -1021,6 +1022,15 @@ const FRAME_PAD=14;
 const HUD_SPACE=150;
 const MAX_SCALE=2.4;
 const BEAD_LEFT=(COL_W-BEAD_W)/2,BEAD_PAD=(SLOT-BEAD_H)/2;
+// Mental Soroban: 7 lugares fijos por columna que no se enciman, 2 arriba de la viga y 5 abajo para 4 cuentas (el
+// hueco mide lo mismo que una cuenta, como en un soroban real). El alto del tablero no cambia.
+const PLACE_H=EARTH_H/5,PLACE_PAD=(PLACE_H-BEAD_H)/2;
+function placeTop(type,j){return(type==='heaven'?(j?HEAVEN_H-PLACE_H:0):HEAVEN_H+BEAM_H+j*PLACE_H)+PLACE_PAD}
+// Altura de una cuenta en el tablero. low=1: abajo (la superior, junto a la viga; las inferiores, sin contar).
+function beadTop(type,idx,low){
+  if(mentalOn())return placeTop(type,type==='heaven'?low:idx+low);
+  return(type==='heaven'?0:HEAVEN_H+BEAM_H+idx*SLOT)+(low?TRAVEL:0)+BEAD_PAD;
+}
 // ---------- Gestos ----------
 const ACTION_COOLDOWN=500;
 const PINCH_WINDOW=200;
@@ -1130,8 +1140,8 @@ function makeBead(c){const b=document.createElement('div');b.className='bead';b.
 
 function renderCol(c){
   const s=state[c],k=cols[c];
-  k.heaven.style.top=((s.heaven?TRAVEL:0)+BEAD_PAD)+'px';
-  k.earth.forEach((b,i)=>{const off=i<s.earth?0:TRAVEL;b.style.top=(HEAVEN_H+BEAM_H+off+i*SLOT+BEAD_PAD)+'px'});
+  k.heaven.style.top=beadTop('heaven',0,s.heaven)+'px';
+  k.earth.forEach((b,i)=>{b.style.top=beadTop('earth',i,i<s.earth?0:1)+'px'});
 }
 
 function getValue(){let v=0;for(let c=0;c<COLS;c++)v=v*10+state[c].heaven*5+state[c].earth;return v}
@@ -1169,17 +1179,9 @@ function getBeadScreenRect(colIdx,type,idx){
   const br=bs.rect;
   const sx=bs.x,sy=bs.y;
   const cx=br.left+(colIdx*COL_W+BEAD_LEFT)*sx;
-  const w=BEAD_W*sx,h=BEAD_H*sy;
-  if(type==='heaven'){
-    const s=state[colIdx];
-    const y=br.top+((s.heaven?TRAVEL:0)+BEAD_PAD)*sy;
-    return{x:cx,y,w,h,cy:y+h/2};
-  }else{
-    const s=state[colIdx];
-    const off=idx<s.earth?0:TRAVEL;
-    const y=br.top+(HEAVEN_H+BEAM_H+off+idx*SLOT+BEAD_PAD)*sy;
-    return{x:cx,y,w,h,cy:y+h/2};
-  }
+  const w=BEAD_W*sx,h=BEAD_H*sy,s=state[colIdx];
+  const y=br.top+beadTop(type,idx,type==='heaven'?s.heaven:idx<s.earth?0:1)*sy;
+  return{x:cx,y,w,h,cy:y+h/2};
 }
 
 // Sentido en que este dedo puede empujar esta cuenta: -1 sube, +1 baja, 0 no puede.
@@ -4880,7 +4882,7 @@ function mentalStop(){
   clearTimeout(M.peekT);clearTimeout(M.nextT);clearInterval(M.clock);
   closeMentalKey();
   board.className='shape-'+currentSkin().shape;
-  cols.forEach(k=>k.el.classList.remove('mbad','mgood'));
+  cols.forEach((k,c)=>{k.el.classList.remove('mbad','mgood');renderCol(c)});
   mentalHover([]);
   document.getElementById('hintFront').innerHTML='Pista<small>puño · clic · P</small>';
   hintCard.classList.remove('off');
@@ -4954,24 +4956,20 @@ function mentalTick(){
 
 function mentalSay(text,bad){const m=document.getElementById('mentalMsg');m.textContent=text;m.className=bad?'bad':''}
 
-// Sombras: cada posicion donde puede estar una cuenta. Orden: cuenta superior arriba y abajo, y cada cuenta
-// inferior arriba (junto a la viga) y abajo. dir es el sentido en que se empujaria una cuenta en esa posicion.
-const mentalGhostIdx=(type,idx,dir)=>type==='heaven'?(dir>0?0:1):2+idx*2+(dir>0?0:1);
-function mentalGhostTop(type,idx,dir){return(type==='heaven'?0:HEAVEN_H+BEAM_H+idx*SLOT)+(dir>0?0:TRAVEL)+BEAD_PAD}
+// Sombras: los 7 lugares de la columna (placeTop), del tamano exacto de una cuenta. 0 y 1: cuenta superior arriba y
+// junto a la viga; 2 a 6: los 5 lugares de las 4 cuentas inferiores (siempre queda uno vacio). dir es el sentido en que
+// se empujaria la cuenta: la inferior idx esta en el lugar idx si baja (dir 1) y en el idx+1 si sube (dir -1).
+const mentalGhostIdx=(type,idx,dir)=>type==='heaven'?(dir>0?0:1):2+idx+(dir>0?0:1);
 function mentalGhosts(){
   cols.forEach(k=>{
     if(k.ghosts)return;
-    k.ghosts=[];
-    const add=(type,idx,dir)=>{
+    k.ghosts=[['heaven',0],['heaven',1],['earth',0],['earth',1],['earth',2],['earth',3],['earth',4]].map(([type,j])=>{
       const g=document.createElement('div');
       g.className='mghost';
-      // Bajas (16 de alto) para que las 8 posiciones de las cuentas inferiores no se encimen
-      Object.assign(g.style,{left:(BEAD_LEFT+4)+'px',width:(BEAD_W-8)+'px',height:'16px',top:(mentalGhostTop(type,idx,dir)+BEAD_H/2-8)+'px'});
+      Object.assign(g.style,{left:BEAD_LEFT+'px',width:BEAD_W+'px',height:BEAD_H+'px',top:placeTop(type,j)+'px'});
       k.el.appendChild(g);
-      k.ghosts[mentalGhostIdx(type,idx,dir)]=g;
-    };
-    add('heaven',0,1);add('heaven',0,-1);
-    for(let i=0;i<4;i++){add('earth',i,1);add('earth',i,-1)}
+      return g;
+    });
   });
 }
 
@@ -4999,7 +4997,7 @@ function mentalFindGhost(finger,pos,col,bs){
   const br=bs.rect,x=br.left+(col*COL_W+BEAD_LEFT)*bs.x,w=BEAD_W*bs.x,h=BEAD_H*bs.y;
   let best=null,bestDist=Infinity;
   for(const[type,idx,dir]of list){
-    const y=br.top+mentalGhostTop(type,idx,dir)*bs.y,rect={x,y,w,h,cy:y+h/2},z=beadTipZone(rect,dir,bs);
+    const y=br.top+beadTop(type,idx,dir>0?0:1)*bs.y,rect={x,y,w,h,cy:y+h/2},z=beadTipZone(rect,dir,bs);
     if(pos.x<z.x0||pos.x>z.x1||pos.y<z.y0||pos.y>z.y1)continue;
     const d=Math.abs(pos.y-(dir<0?rect.y+rect.h:rect.y));
     if(d<bestDist){bestDist=d;best={col,type,idx,dir}}
@@ -5015,7 +5013,7 @@ function mentalReal(s){
 
 // Brillo: aparece donde estaba cada cuenta movida y viaja hasta donde queda
 function mentalGlow(c,prev,now){
-  const top=(type,i,v)=>(type==='heaven'?(v?TRAVEL:0):HEAVEN_H+BEAM_H+(i<v?0:TRAVEL)+i*SLOT)+BEAD_PAD-10;
+  const top=(type,i,v)=>beadTop(type,i,type==='heaven'?v:i<v?0:1)-10;
   const make=(type,i,a,b)=>{
     const g=document.createElement('div');
     g.className='mglow';
