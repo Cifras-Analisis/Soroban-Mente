@@ -494,6 +494,63 @@
   .dcdemow { display: inline-block; background: #1f2a44; color: #fff; font-size: 1.6rem; font-weight: bold; letter-spacing: 3px; padding: 0 14px; border-radius: 10px; }
   .dcdemow span { animation: dcfade 1.2s infinite; }
   @keyframes dcfade { 50% { opacity: 0; } }
+  .sgsel { font: inherit; font-weight: bold; color: #2c74b3; background: #fff; border: 2px solid #2c74b3; border-radius: 999px; padding: 3px 10px; max-width: min(100%, 330px); min-width: 0; cursor: pointer; }
+  /* Disociación rítmica: partitura de dos manos con línea que avanza y un tambor por mano */
+  #disoc { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #dsMenu { width: min(100%, 980px) !important; }
+  #dsMenu { padding-top: 6px; padding-bottom: 10px; }
+  #dsMenu h2 { margin: 0; font-size: 1.7rem; }
+  /* Arriba: demo y partitura en dos columnas; abajo, las opciones a todo el ancho */
+  #dsMenu > .gdemo { grid-row: 1 / span 5; }
+  #dsMenu > .dsrow, #dsMenu > .rec, #dsMenu > .sbtns { grid-column: 1 / -1; }
+  #dsMenu > .rec { margin: 2px 0; } #dsMenu > .sbtns { margin-top: 2px; }
+  .dsintro { margin: 0 0 4px; color: #cfe4ff; font-size: .95rem; }
+  .dstabs, .dsexs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 4px 0; }
+  .dstabs button, .dsexs button { border: 0; cursor: pointer; font: inherit; font-weight: bold; border-radius: 10px; }
+  .dstabs button { padding: 4px 8px; font-size: .82rem; background: rgba(255,255,255,.14); color: #fff; }
+  .dstabs button.on { background: #FFC300; color: #3b2a1a; }
+  .dsexs button { padding: 5px 10px; font-size: .84rem; background: rgba(255,255,255,.75); color: #2c74b3; }
+  .dsexs button.on { background: #2c74b3; color: #fff; box-shadow: 0 0 0 2px #fff inset; }
+  .dsexs button.ok::after { content: ' ⭐'; }
+  .dsfree { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0; }
+  .dsfree label { display: flex; align-items: center; gap: 6px; font-weight: bold; color: #fff; }
+  .dsscore { display: block; width: 100%; background: #fffdf6; border-radius: 16px; }
+  .dspre { max-height: 150px; margin: 4px 0; }
+  .dsrow { display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: center; }
+  .dsrow .seg { margin: 2px 0; padding: 3px 8px; font-size: .88rem; flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+  .dsrow input[type=range] { width: 130px; accent-color: #2c74b3; }
+  #dsBpmTxt { min-width: 3.2em; text-align: right; color: #2c74b3; }
+  .dsplay { width: min(100%, 980px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .dsphase { min-height: 1.5em; font-size: 1.3rem; font-weight: bold; color: #fff; text-align: center; }
+  .dsplay .dsscore { max-height: calc(100vh - 380px); min-height: 150px; }
+  .dsn.off { opacity: .22; }
+  .dsn { transform-box: fill-box; transform-origin: center; }
+  .dsn.hit { filter: drop-shadow(0 0 5px #1fbf5b); }
+  .dsn.hit * { stroke: #1d9b50 !important; }
+  .dsn.hit .f { fill: #1d9b50 !important; }
+  .dsn.miss { opacity: .3; }
+  .dscnt.on { fill: #E63946; font-size: 30px; }
+  .dspads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+  .dspad { --c: #e63946; position: relative; height: clamp(120px, 24vh, 210px); border: 0; border-radius: 26px; cursor: pointer; font: inherit; color: #fff; background: var(--c);
+    box-shadow: 0 0 0 5px rgba(255,255,255,.85) inset, 0 7px 0 rgba(0,0,0,.35); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .dspad.r { --c: #2a78d6; }
+  .dspad b { font-size: 1.25rem; }
+  .dspad .dshand { font-size: 2.4rem; line-height: 1; }
+  .dspad kbd { font: inherit; font-size: .85rem; font-weight: bold; background: #fff; color: #3b2a1a; border-radius: 7px; padding: 1px 9px; }
+  .dspad.down { transform: translateY(5px); box-shadow: 0 0 0 5px #FFC300 inset, 0 2px 0 rgba(0,0,0,.35); filter: brightness(1.15); }
+  .dspad.off { opacity: .35; }
+  .dsfb { position: absolute; top: 8px; left: 0; right: 0; font-weight: bold; font-size: 1.05rem; pointer-events: none; opacity: 0; }
+  .dsfb.go { animation: dsfb .7s ease-out; }
+  @media (pointer: coarse) { .dspad kbd { display: none; } }
+  @media (max-width: 600px) { .dsfb { font-size: .78rem; } .dspad b { font-size: 1rem; } .dsplay .dsscore { min-height: 0; } .dsphase { font-size: 1.1rem; } }
+  @keyframes dsfb { 0% { opacity: 1; transform: translateY(8px) scale(1.15); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-4px); } }
+  .dsres { display: grid; grid-template-columns: auto minmax(120px, 260px) auto; gap: 8px 12px; align-items: center; justify-content: center; margin: 8px 0; color: #fff; font-weight: bold; }
+  .dsres > i { height: 16px; border-radius: 8px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .dsres > i > i { display: block; height: 100%; border-radius: 8px; }
+  .dsstars { font-size: 2.6rem; line-height: 1.1; }
+  .dsstars span { filter: grayscale(1); opacity: .3; }
+  .dsstars span.on { filter: none; opacity: 1; }
   .rcgest { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 8px; }
   .rcgest span { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px 10px 3px 3px; font-size: .82rem; font-weight: bold; }
   .rcgest span.off { opacity: .35; }
@@ -670,6 +727,8 @@
   .gdrline { width: 4px; height: 130px; background: #e63946; box-shadow: 0 0 10px #e63946; }
   .gdnote { width: 34px; height: 34px; box-sizing: border-box; display: grid; place-items: center; font-size: 20px; background: rgba(255,255,255,.12); border: 3px solid #fff; border-radius: 10px; }
   .gdnote.hit { background: rgba(255,255,255,.5); }
+  .gddot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; opacity: .6; }
+  .gddot.hit { box-shadow: 0 0 0 3px #FFC300; opacity: 1; }
   .gdline { width: 280px; height: 3px; background: #e63946; box-shadow: 0 0 8px #e63946; }
   .gdinp { min-width: 76px; height: 24px; box-sizing: border-box; padding: 0 8px; display: grid; place-items: center; font-size: 15px; font-weight: bold; letter-spacing: 2px;
     background: #0b0620; color: #ffe600; border: 2px solid #19f0ff; }
@@ -1792,6 +1851,7 @@
         <button data-mode="color" data-sec="cog" class="sub">🎨 Dale al color</button>
         <div class="menu-sub" data-sec="cog">🎵 Coordinación</div>
         <button data-mode="ritmo" data-sec="cog" class="sub">🥁 Ritmo corporal</button>
+        <button data-mode="disoc" data-sec="cog" class="sub">🥢 Disociación rítmica</button>
       </div>
     </div>
     <button class="ibtn" id="resetBtn">🔄 Reiniciar</button>
@@ -2178,16 +2238,15 @@
     <div class="spanel" id="rcMenu">
       <h2>🥁 Ritmo corporal</h2>
       <ol>
-        <li>Suena una canción clásica muy conocida y la <b>partitura</b> avanza hacia la línea roja.</li>
+        <li>Suena una canción y la <b>partitura</b> avanza hacia la línea roja.</li>
         <li>Cada línea es un <b>sonido con el cuerpo</b>. Cuando la nota llega a la línea roja, ¡haz ese gesto!</li>
         <li>Las notas largas se <b>sostienen</b> (Sssss o silbido) hasta que termina la barra.</li>
-        <li>Cada canción dura <b>30 segundos</b>. Al terminar puedes subir la dificultad: aparecen más gestos.</li>
+        <li>Cada canción dura <b>40 segundos</b>. Al terminar puedes subir la dificultad: aparecen más gestos.</li>
       </ol>
       <div class="rcgest" id="rcGest"></div>
       <div class="seg fseg"><span>Nivel</span><div class="rclv" id="rcLevels"></div></div>
       <div class="seg fseg" id="rcGuide"><span>Sonido guía de los gestos</span><button data-v="1">🔊 Sí</button><button data-v="0">🔇 No</button></div>
-      <div class="seg fseg hidden" id="rcPickSeg"><span>Música</span></div>
-      <p class="fhint" id="rcSongs"></p>
+      <div class="seg fseg"><span>🎵 Canción</span><select class="sgsel" id="rcPick" aria-label="Canción"></select></div>
       <div class="rec" id="rcRecord"></div>
       <button class="next" id="rcPlay">▶ Empezar canción</button>
     </div>
@@ -2213,6 +2272,57 @@
       <p id="rcEndInfo"></p>
       <div class="sbtns" id="rcRate"><span>¿Cómo te salió?</span><button data-r="bien">😀 Bien</button><button data-r="medio">🙂 Más o menos</button><button data-r="dificil">😅 Me costó</button></div>
       <div class="sbtns"><button class="next" id="rcUp">⬆️ Subir dificultad</button><button class="next sbtn2" id="rcAgain">🔁 Otra canción del nivel</button><button class="next sbtn2" id="rcEndMenu">🏠 Menú</button></div>
+    </div>
+  </div>
+  <div id="disoc" class="hidden">
+    <div class="spanel" id="dsMenu">
+      <h2>🥢 Disociación rítmica</h2>
+      <p class="dsintro">Cada mano toca <b>un ritmo distinto</b> al mismo tiempo. Sigue la línea: toca el tambor de cada mano cuando pase por su nota.</p>
+      <div class="dstabs" id="dsTabs"></div>
+      <div class="dsexs" id="dsExs"></div>
+      <div class="dsfree hidden" id="dsFree">
+        <label>🔵 Derecha <select class="sgsel" id="dsFR"></select></label>
+        <label>🔴 Izquierda <select class="sgsel" id="dsFL"></select></label>
+      </div>
+      <svg class="dsscore dspre" id="dsPre"></svg>
+      <div class="dsrow">
+        <div class="seg fseg"><span>🎵 Con</span><select class="sgsel" id="dsAcc" aria-label="Metrónomo o canción"></select></div>
+        <div class="seg fseg" id="dsBpmSeg"><span>Velocidad</span><input type="range" id="dsBpm" min="40" max="160" step="5" aria-label="Velocidad en pulsos por minuto"><b id="dsBpmTxt"></b></div>
+        <div class="seg fseg" id="dsSpeed"></div>
+      </div>
+      <div class="dsrow">
+        <div class="seg fseg" id="dsClick"><span>Metrónomo</span><button data-v="1">Sí</button><button data-v="0">No</button></div>
+        <div class="seg fseg" id="dsGuide"><span>Sonido guía</span><button data-v="1">Sí</button><button data-v="0">No</button></div>
+        <div class="seg fseg" id="dsSteps"><span>Empezar</span><button data-v="1">Una mano a la vez</button><button data-v="0">Las dos</button></div>
+        <div class="seg fseg" id="dsSwap"><button>🔄 Cambiar de mano</button></div>
+      </div>
+      <div class="rec" id="dsRecord"></div>
+      <div class="sbtns"><button class="next sbtn2" id="dsListen">👂 Escuchar primero</button><button class="next" id="dsPlay">▶ Empezar</button></div>
+    </div>
+    <div class="spanel pause hidden" id="dsPause">
+      <h2>⏸ Pausa</h2>
+      <div class="sbtns">
+        <button class="next" id="dsResume">▶ Continuar</button>
+        <button class="next sbtn2" id="dsRestart">🔄 Reiniciar</button>
+        <button class="next sbtn2" id="dsToMenu">🏠 Menú</button>
+      </div>
+    </div>
+    <div class="pzone dsplay hidden" id="dsPlayArea">
+      <div class="rctop"><button class="pausebtn" id="dsPauseBtn" title="Pausar">⏸</button><div class="rcsong" id="dsName"></div><button class="pausebtn" id="dsStopBtn" title="Salir">✖</button></div>
+      <div class="rcprog"><i id="dsProg"></i></div>
+      <div class="dsphase" id="dsPhase"></div>
+      <svg class="dsscore" id="dsScore"></svg>
+      <div class="dspads">
+        <button class="dspad" id="dsPadL" data-h="0"><span class="dsfb"></span><span class="dshand">🫲</span><b>IZQUIERDA</b><kbd>F</kbd></button>
+        <button class="dspad r" id="dsPadR" data-h="1"><span class="dsfb"></span><span class="dshand">🫱</span><b>DERECHA</b><kbd>J</kbd></button>
+      </div>
+    </div>
+    <div class="sover hidden" id="dsEnd">
+      <h2 id="dsEndT"></h2>
+      <div class="dsstars" id="dsStars"></div>
+      <div class="dsres" id="dsRes"></div>
+      <p id="dsEndInfo"></p>
+      <div class="sbtns"><button class="next" id="dsAgain">🔁 Otra vez</button><button class="next" id="dsNext">Siguiente ejercicio ▶</button><button class="next sbtn2" id="dsEndMenu">🏠 Menú</button></div>
     </div>
   </div>
   <div id="nudos" class="hidden"></div>
@@ -2881,7 +2991,7 @@
     menu.querySelectorAll('button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     menuBtn.innerHTML = '☰ ' + MODE_LABEL[m];
     const arcade = ARCADE_MODES.includes(m);
-    const cog = ['grid', 'fit', 'hole', 'key', 'puzzle', 'lazos', 'nudos', 'mapache', 'bombas', 'flecha', 'cuchillos', 'color', 'ritmo'].includes(m) || arcade;
+    const cog = ['grid', 'fit', 'hole', 'key', 'puzzle', 'lazos', 'nudos', 'mapache', 'bombas', 'flecha', 'cuchillos', 'color', 'ritmo', 'disoc'].includes(m) || arcade;
     document.body.classList.toggle('space', cog && !arcade);
     document.body.classList.toggle('arcade', arcade);
     el('arc').classList.toggle('hidden', !ARC[m]);
@@ -2900,14 +3010,16 @@
     document.body.classList.toggle('snowy', m === 'flecha');
     document.body.classList.toggle('circus', m === 'cuchillos');
     document.body.classList.toggle('fruity', m === 'color');
-    document.body.classList.toggle('concert', m === 'ritmo');
+    document.body.classList.toggle('concert', m === 'ritmo' || m === 'disoc');
     el('ritmo').classList.toggle('hidden', m !== 'ritmo');
     if (m !== 'ritmo') { rcStop(); rcIntroStop(); }
+    el('disoc').classList.toggle('hidden', m !== 'disoc');
+    if (m !== 'disoc') dsStop();
     el('fall').classList.toggle('hidden', m !== 'fall');
     if (m !== 'fall') scStop();
     el('memo').classList.toggle('hidden', m !== 'memory');
     if (m !== 'memory') mmStop();
-    audio.setMuted(m === 'ritmo' || arcade);
+    audio.setMuted(m === 'ritmo' || m === 'disoc' || arcade);
     el('space').classList.toggle('hidden', m !== 'grid');
     el('fit').classList.toggle('hidden', m !== 'fit');
     el('hole').classList.toggle('hidden', m !== 'hole');
@@ -2938,7 +3050,7 @@
       wrap.classList.add('hidden');
       el('mbtns').classList.add('hidden');
       setActiveCol(null);
-      if (m === 'grid') gridMenu(); else if (m === 'fit') fitMenu(); else if (m === 'hole') holeMenu(); else if (m === 'key') keyMenu(); else if (m === 'lazos') lzG.menu(); else if (m === 'nudos') ndG.menu(); else if (WAIT[m]) WAIT[m].menu(); else if (m === 'ritmo') rcMenu(); else if (m === 'fall') { scMenu(); arcMusic.menu(); } else if (m === 'memory') { mmMenu(); arcMusic.menu(); } else if (ARC[m]) arcMenu(m); else if (DUEL[m]) duelMenu(m); else pzMenu();
+      if (m === 'grid') gridMenu(); else if (m === 'fit') fitMenu(); else if (m === 'hole') holeMenu(); else if (m === 'key') keyMenu(); else if (m === 'lazos') lzG.menu(); else if (m === 'nudos') ndG.menu(); else if (WAIT[m]) WAIT[m].menu(); else if (m === 'ritmo') rcMenu(); else if (m === 'disoc') dsMenu(); else if (m === 'fall') { scMenu(); arcMusic.menu(); } else if (m === 'memory') { mmMenu(); arcMusic.menu(); } else if (ARC[m]) arcMenu(m); else if (DUEL[m]) duelMenu(m); else pzMenu();
       setTimeout(() => demoShow(m), 0);
       animIn(el(ARC[m] ? 'arc' : DUEL[m] ? 'duel' : m === 'grid' ? 'space' : m));
       return;
@@ -3055,7 +3167,7 @@
   const menu = el('menu'), menuBtn = el('menuBtn');
   const ICON_FIT = '<svg class="micon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h8v12h8v8H4z" fill="#b4cad4" stroke="#45606d" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.6 3.6h4.8v1.6H5.6z" fill="#e4eef2"/></svg>', ICON_GRID = '<svg class="micon" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="23" rx="4" fill="#101a3a"/><g fill="rgba(77,255,136,.1)" stroke="#4dff88" stroke-width="1.5"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></g><path d="M17 4.6l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#FFC300"/><circle cx="7" cy="17" r="2.2" fill="#6AF5E6"/></svg>';
   const MODE_LABEL = { free: '🧮 Libre', practice: '🎲 Práctica', test: '✅ Prueba',
-    quiz: '🧠 Memoria de fórmulas', mental: '🎧 Ábaco mental', msoroban: '💭 Mental Soroban', fall: '🌧️ Sorobanes cayendo', memory: '🧠 Memory Soroban', marathon: '🏃 Marathon', thunder: '⚡ Thunder', faster: '⏩ Faster-faster', balance: '🔮 Balance', tbattle: '⚡ Thunder Battle', sbattle: '🛡️ Survival Battle', bbattle: '⚖️ Balance Battle', grid: ICON_GRID + ' Memoria espacial', fit: ICON_FIT + ' Fichas y agujeros', hole: '🕳️ Agujero negro', key: '🔑 Llaves', puzzle: '🖼️ Rompecabezas', lazos: '🐦 Lazos', nudos: '🪢 Nudos', mapache: '🦝 Espera al mapache', bombas: '💣 Espera a la bomba', flecha: '🏹 Única flecha', cuchillos: '🔪 Cuchillos a la diana', color: '🎨 Dale al color', ritmo: '🥁 Ritmo corporal' };
+    quiz: '🧠 Memoria de fórmulas', mental: '🎧 Ábaco mental', msoroban: '💭 Mental Soroban', fall: '🌧️ Sorobanes cayendo', memory: '🧠 Memory Soroban', marathon: '🏃 Marathon', thunder: '⚡ Thunder', faster: '⏩ Faster-faster', balance: '🔮 Balance', tbattle: '⚡ Thunder Battle', sbattle: '🛡️ Survival Battle', bbattle: '⚖️ Balance Battle', grid: ICON_GRID + ' Memoria espacial', fit: ICON_FIT + ' Fichas y agujeros', hole: '🕳️ Agujero negro', key: '🔑 Llaves', puzzle: '🖼️ Rompecabezas', lazos: '🐦 Lazos', nudos: '🪢 Nudos', mapache: '🦝 Espera al mapache', bombas: '💣 Espera a la bomba', flecha: '🏹 Única flecha', cuchillos: '🔪 Cuchillos a la diana', color: '🎨 Dale al color', ritmo: '🥁 Ritmo corporal', disoc: '🥢 Disociación rítmica' };
   menuBtn.addEventListener('click', e => { e.stopPropagation(); menu.classList.toggle('hidden'); });
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && e.target !== menuBtn) menu.classList.add('hidden'); });
   menu.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => {
@@ -6300,131 +6412,110 @@
     tongue: { e: '👅', n: 'Lengua (taco)', v: '¡Chasquido con la lengua!', c: '#e87ba4', a: 'bounce', how: 'Pega la lengua arriba y suéltala: ¡clac! (como un caballito).' },
     whistle: { e: '😙', n: 'Silbido', v: '¡Silba!', c: '#1baf7a', hold: true, a: 'wave', how: 'Silba y sostén el sonido mientras dure la barra.' }
   };
-  // Primero más gestos seguidos y más rápido; después, gestos nuevos
+  // Primero más gestos seguidos; después, gestos nuevos (la velocidad la pone la canción)
   const RC_B = ['clap', 'sss'], RC_S = [...RC_B, 'snapL', 'snapR'], RC_H = [...RC_S, 'pan', 'shL', 'shR'];
   const RC_LV = [
-    { g: RC_B, dens: 1, bpm: 84 }, { g: RC_B, dens: 2, bpm: 92 }, { g: RC_B, dens: 3, bpm: 100 },
-    { g: RC_S, dens: 2, bpm: 92 }, { g: RC_S, dens: 3, bpm: 104 },
-    { g: RC_H, dens: 2, bpm: 96 }, { g: RC_H, dens: 3, bpm: 108 },
-    { g: [...RC_H, 'tongue'], dens: 3, bpm: 104 }, { g: [...RC_H, 'tongue', 'whistle'], dens: 3, bpm: 112 },
-    { g: [...RC_H, 'tongue', 'whistle'], dens: 4, bpm: 116 }].map((l, i) => ({ ...l, name: 'Nivel ' + (i + 1) }));
-  // Melodías de dominio público (arreglos sencillos): nota*duración en tiempos · k = tónica
-  const RC_SONGS = [
-    { n: 'Himno de la alegría', a: 'Beethoven · 9.ª sinfonía', m: 4, k: 'C', lv: [0, 1, 2, 3],
-      s: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4*1.5 D4*.5 D4*2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4*1.5 C4*.5 C4*2 D4 D4 E4 C4 D4 E4*.5 F4*.5 E4 C4 D4 E4*.5 F4*.5 E4 D4 C4 D4 G3*2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4*1.5 C4*.5 C4*2' },
-    { n: 'Estrellita (Ah, vous dirai-je, maman)', a: 'Mozart · Variaciones', m: 4, k: 'C', lv: [0, 1, 2, 3, 4],
-      s: 'C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2 G4 G4 F4 F4 E4 E4 D4*2 G4 G4 F4 F4 E4 E4 D4*2 C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2' },
-    { n: 'Canción de cuna', a: 'Brahms', m: 3, k: 'C', lv: [1, 2, 3, 4], pick: 1,
-      s: 'E4*.5 E4*.5 G4*2 E4*.5 E4*.5 G4*2 E4*.5 G4*.5 C5 B4*1.5 A4*.5 A4 G4 D4*.5 E4*.5 F4 D4 D4*.5 E4*.5 F4*2 D4*.5 F4*.5 B4*.5 A4*.5 G4 B4 C5*2 C4*.5 C4*.5 C5*2 A4*.5 F4*.5 G4*2 E4*.5 C4*.5 F4 G4 A4 G4*2 C4*.5 C4*.5 C5*2 A4*.5 F4*.5 G4*2 E4*.5 C4*.5 F4 E4 D4 C4*3' },
-    { n: 'Minueto en sol', a: 'Petzold (Cuaderno de Anna Magdalena Bach)', m: 3, k: 'G', lv: [2, 3, 4, 5],
-      s: 'D5 G4*.5 A4*.5 B4*.5 C5*.5 D5 G4 G4 E5 C5*.5 D5*.5 E5*.5 F#5*.5 G5 G4 G4 C5 D5*.5 C5*.5 B4*.5 A4*.5 B4 C5*.5 B4*.5 A4*.5 G4*.5 F#4 G4*.5 A4*.5 B4*.5 G4*.5 A4*3 D5 G4*.5 A4*.5 B4*.5 C5*.5 D5 G4 G4 E5 C5*.5 D5*.5 E5*.5 F#5*.5 G5 G4 G4 C5 D5*.5 C5*.5 B4*.5 A4*.5 B4 C5*.5 B4*.5 A4*.5 G4*.5 A4 B4*.5 A4*.5 G4*.5 F#4*.5 G4*3' },
-    { n: 'Para Elisa', a: 'Beethoven', m: 3, k: 'A', lv: [4, 5, 6], pick: 1,
-      s: 'E5*.5 D#5*.5 E5*.5 D#5*.5 E5*.5 B4*.5 D5*.5 C5*.5 A4 R*.5 C4*.5 E4*.5 A4*.5 B4 R*.5 E4*.5 G#4*.5 B4*.5 C5 R*.5 E4*.5 E5*.5 D#5*.5 E5*.5 D#5*.5 E5*.5 B4*.5 D5*.5 C5*.5 A4 R*.5 C4*.5 E4*.5 A4*.5 B4 R*.5 E4*.5 C5*.5 B4*.5 A4*2' },
-    { n: 'Pequeña serenata nocturna', a: 'Mozart', m: 4, k: 'G', lv: [3, 5, 6, 7],
-      s: 'G4 R*.5 D4*.5 G4 R*.5 D4*.5 G4*.5 D4*.5 G4*.5 B4*.5 D5*2 C5 R*.5 A4*.5 C5 R*.5 A4*.5 C5*.5 A4*.5 F#4*.5 A4*.5 D4*2' },
-    { n: 'El Danubio azul', a: 'Johann Strauss II', m: 3, k: 'D', lv: [6, 7, 8, 9], pick: 2,
-      s: 'D4 D4 F#4 A4*3 A5 R A5 F#5 R F#5 D4 D4 F#4 A4*3 A5 R A5 G5 R G5 C#4 C#4 E4 B4*3 B5 R B5 G5 R G5 C#4 C#4 E4 B4*3 B5 R B5 F#5 R F#5 D4 D4 F#4 A4*3 D6 R D6 A5 R A5 D4 D4 F#4 A4*3 D6 R D6 B5 R B5' },
-    { n: 'En la gruta del rey de la montaña', a: 'Grieg · Peer Gynt', m: 4, k: 'A', lv: [5, 7, 8, 9],
-      s: 'A3*.5 B3*.5 C4*.5 D4*.5 E4*.5 C4*.5 E4 D#4*.5 B3*.5 D#4 D4*.5 A#3*.5 D4 A3*.5 B3*.5 C4*.5 D4*.5 E4*.5 C4*.5 E4*.5 A4*.5 G4*.5 E4*.5 C4*.5 E4*.5 G4*2' },
-    { n: 'Habanera', a: 'Bizet · ópera Carmen', m: 4, k: 'D', lv: [6, 8, 9],
-      s: 'D5*1.5 C#5*.5 C5 C5 B4*1.5 A#4*.5 A4 A4 G#4*1.5 G4*.5 F#4 F4 E4*2 R*2 F4 E4 D4 E4 F4*.5 G4*.5 A4*.5 A#4*.5 A4*2 R*2' }
+    { g: RC_B, dens: 1 }, { g: RC_B, dens: 2 }, { g: RC_B, dens: 3 },
+    { g: RC_S, dens: 2 }, { g: RC_S, dens: 3 },
+    { g: RC_H, dens: 2 }, { g: RC_H, dens: 3 },
+    { g: [...RC_H, 'tongue'], dens: 3 }, { g: [...RC_H, 'tongue', 'whistle'], dens: 3 },
+    { g: [...RC_H, 'tongue', 'whistle'], dens: 4 }].map((l, i) => ({ ...l, name: 'Nivel ' + (i + 1) }));
+  // Canciones de 40 s (carpetas del proyecto y del Diesel simulator), para Ritmo corporal y Disociación rítmica.
+  // Las corta y mide Canciones/preparar_ritmo.py, que también escribe estos datos: no se editan a mano.
+  // bpm y offset = pulso y primer tiempo · beats = segundo de cada pulso (si la banda cambia de velocidad)
+  // acc = fuerza de cada medio pulso (0..1) · sp = velocidades que ofrece Disociación rítmica
+  const SONGS = [
+    /*CANCIONES*/
+    {"id":"juego","title":"Música de videojuego","style":"Videojuego","file":"Canciones/ritmo_juego.m4a","bpm":126.037,"offset":0.251,"dur":40.0,"sp":[0.5,1],"acc":[1.0,0.11,0.53,0.12,0.21,0.16,0.39,0.21,0.12,0.26,0.98,0.14,0.76,0.13,0.69,0.1,0.27,0.1,0.45,0.02,0.22,0.13,0.46,0.27,0.17,0.35,0.87,0.11,0.75,0.38,0.72,0.26,1.0,0.09,0.54,0.14,0.17,0.16,0.5,0.28,0.14,0.27,0.99,0.13,1.0,0.17,0.75,0.14,0.48,0.0,0.05,0.51,0.13,0.48,0.1,0.04,0.79,0.21,0.04,0.43,0.0,0.52,0.19,0.42,0.24,0.0,0.14,0.61,0.01,0.62,0.1,0.55,0.44,0.22,0.0,0.7,0.0,0.0,0.67,0.3,0.55,0.0,0.11,0.49,0.11,0.51,0.13,0.05,0.77,0.18,0.06,0.48,0.0,0.44,0.13,0.44,0.24,0.0,0.11,0.51,0.0,0.49,0.06,0.42,0.42,0.22,0.0,0.66,0.0,0.0,0.68,0.33,0.76,0.0,0.62,0.53,0.66,0.52,0.62,0.0,1.0,0.16,0.58,0.46,0.75,0.54,0.83,0.58,0.54,0.0,0.48,0.52,0.7,0.67,0.75,0.6,0.68,0.12,0.61,0.58,0.71,0.0,1.0,0.28,0.77,0.0,0.64,0.51,0.68,0.51,0.62,0.05,1.0,0.18,0.6,0.48,0.69,0.61,0.86,0.65,0.6,0.0,0.59,0.55,0.7,0.62,0.75]},
+    {"id":"retro","title":"Retro arcade","style":"Videojuego","file":"Canciones/ritmo_retro.m4a","bpm":107.0,"offset":0.25,"dur":40.0,"sp":[0.5,1],"acc":[1.0,0.0,0.37,0.58,0.0,0.57,0.26,0.0,1.0,0.15,0.37,0.59,0.08,0.62,0.38,0.0,0.78,0.0,0.37,0.54,0.0,0.69,0.29,0.54,0.63,0.29,0.33,0.5,0.13,0.59,0.33,0.05,0.75,0.0,0.38,0.63,0.0,0.54,0.27,0.0,1.0,0.1,0.38,0.58,0.02,0.61,0.4,0.02,0.72,0.0,0.38,0.55,0.0,0.65,0.29,0.54,0.65,0.33,0.41,0.51,0.09,0.62,0.39,0.06,0.72,0.01,0.35,0.62,0.05,0.53,0.28,0.03,1.0,0.23,0.37,0.57,0.07,0.62,0.4,0.04,0.77,0.0,0.36,0.57,0.05,0.7,0.27,0.59,0.64,0.33,0.32,0.5,0.14,0.61,0.31,0.07,0.74,0.01,0.37,0.67,0.05,0.53,0.28,0.04,1.0,0.15,0.35,0.57,0.03,0.6,0.42,0.09,0.73,0.0,0.35,0.58,0.08,0.64,0.31,0.6,0.62,0.34,0.39,0.51,0.15,0.61,0.4,0.07,0.65,0.0,0.36,0.47,0.0,0.0,0.28,0.0,0.94,0.2,0.38,0.53,0.06]},
+    {"id":"esperanza","title":"Time of Hopes","style":"Electrónica","file":"Canciones/ritmo_esperanza.m4a","bpm":122.71,"offset":0.252,"dur":40.0,"sp":[0.5,1],"acc":[0.39,0.01,0.23,0.6,0.56,0.16,0.2,0.0,1.0,1.0,0.3,0.0,0.44,0.24,0.33,0.66,0.51,0.15,0.14,0.04,0.32,0.43,0.18,0.36,0.33,0.03,0.41,0.42,0.42,0.02,0.39,0.27,0.42,0.0,0.22,0.01,0.4,0.17,0.15,0.0,0.93,0.93,0.15,0.04,0.3,0.02,0.24,0.02,0.45,0.0,0.29,0.44,0.47,0.13,0.24,0.0,0.98,1.0,0.21,0.69,0.38,0.02,0.25,0.23,0.41,0.0,0.08,0.55,0.49,0.11,0.2,0.0,1.0,1.0,0.24,0.0,0.48,0.1,0.36,0.66,0.44,0.31,0.15,0.04,0.34,0.71,0.0,0.3,0.28,0.04,0.35,0.42,0.36,0.18,0.12,0.29,0.48,0.83,0.18,0.34,0.52,0.49,0.31,0.44,0.53,0.0,0.37,0.04,0.54,0.07,0.19,0.0,0.7,0.0,0.23,0.46,0.52,0.0,0.15,0.48,0.39,0.43,0.19,0.0,0.38,0.14,0.19,0.01,0.81,0.05,0.22,0.32,0.44,0.17,0.29,0.0,0.95,1.0,0.28,0.0,0.52,0.19,0.37,0.52,0.43,0.44,0.04,0.0,0.27,0.47,0.23,0.36,0.42,0.0,0.33,0.41,0.3,0.14,0.15,0.22,0.46,0.8,0.15]},
+    {"id":"fantasia","title":"Fantasía","style":"Ambiente","file":"Canciones/ritmo_fantasia.m4a","bpm":57.0,"offset":0.25,"dur":40.0,"sp":[1],"acc":[0.36,0.09,0.38,0.24,0.57,0.24,0.44,0.28,0.42,0.0,0.0,0.23,0.5,0.03,0.61,0.56,0.45,0.23,0.19,0.72,0.48,0.67,0.51,0.46,0.71,0.89,1.0,0.79,0.45,0.0,0.62,0.38,0.26,0.15,0.11,1.0,0.42,0.6,0.86,0.61,0.86,0.22,0.67,0.21,0.41,0.38,0.29,0.17,0.36,0.0,0.05,0.18,1.0,0.13,0.98,0.15,0.33,0.08,0.0,0.05,0.36,0.08,0.75,0.04,0.38,0.0,0.14,0.17,0.82,0.0,0.38,0.33,0.26,0.13,0.0]},
+    {"id":"salsa_caliente","title":"Salsa caliente","style":"Salsa","file":"Canciones/ritmo_salsa_caliente.m4a","bpm":92.208,"offset":0.246,"dur":40.0,"sp":[1,2],"acc":[0.08,0.21,0.11,0.36,0.11,0.16,0.43,0.11,0.13,0.25,0.18,1.0,0.15,0.22,0.42,0.22,0.08,0.24,0.12,1.0,0.2,0.2,0.18,0.27,0.0,0.52,0.0,0.55,0.0,0.25,0.89,0.18,0.02,0.14,0.08,0.86,0.2,0.06,0.13,0.93,0.17,0.22,0.15,0.9,0.18,0.16,0.08,0.99,0.17,0.27,0.09,0.96,0.21,0.26,0.27,0.23,0.0,0.19,0.0,0.17,0.0,0.0,0.0,0.0,1.0,0.08,0.08,0.79,0.04,0.11,0.02,1.0,0.06,0.15,0.05,1.0,0.0,0.17,0.04,1.0,0.11,0.19,0.13,0.71,0.06,0.08,0.07,0.96,0.05,0.13,0.16,0.99,0.14,0.18,0.01,0.99,0.2,0.13,0.16,0.81,0.08,0.19,0.08,0.75,0.13,0.27,0.08,0.83,0.06,0.12,0.11,0.92,0.13,0.26,0.1,0.84,0.12,0.08,0.12,0.3,0.0,0.0,0.0]},
+    {"id":"salsa_vieja","title":"Salsa de la vieja escuela","style":"Salsa","file":"Canciones/ritmo_salsa_vieja.m4a","bpm":96.032,"offset":0.249,"dur":40.0,"sp":[1,2],"acc":[0.0,0.0,0.01,0.01,0.12,0.07,0.0,0.0,0.0,0.0,0.16,0.13,0.12,0.06,0.0,0.0,0.0,0.01,0.16,0.53,0.83,0.34,0.15,1.0,0.22,0.59,0.21,0.52,0.23,0.39,0.23,0.82,0.24,0.5,0.22,0.8,0.25,0.33,0.24,0.98,0.26,0.38,0.2,0.55,0.26,0.41,0.2,0.81,0.24,0.58,0.21,0.84,0.27,0.38,0.22,0.96,0.26,0.39,0.28,0.64,0.01,0.51,0.0,0.83,0.0,0.0,0.65,0.04,0.87,0.3,0.19,0.99,0.19,0.27,0.24,0.74,0.27,0.44,0.22,0.99,0.21,0.33,0.18,0.91,0.2,0.38,0.19,1.0,0.24,0.38,0.23,0.51,0.28,0.35,0.15,1.0,0.26,0.45,0.23,0.92,0.21,0.34,0.19,1.0,0.18,0.39,0.22,0.54,0.24,0.42,0.19,0.79,0.22,0.58,0.19,0.89,0.3,0.38,0.26,0.96,0.31,0.43,0.27,0.34,0.02,0.58,0.0]},
+    {"id":"jazz","title":"Jazz","style":"Jazz","file":"Canciones/ritmo_jazz.m4a","bpm":99.978,"offset":0.249,"dur":40.0,"sp":[0.5,1],"acc":[0.69,0.24,0.0,0.0,0.99,0.39,0.11,0.53,0.48,0.43,0.02,0.17,0.72,0.18,0.0,0.0,0.43,0.24,0.0,0.11,0.78,0.19,0.0,0.41,0.9,0.12,0.0,0.28,0.89,0.31,0.0,0.18,0.67,0.25,0.0,0.09,1.0,0.17,0.02,0.53,0.49,0.19,0.0,0.18,0.75,0.14,0.04,0.01,0.45,0.17,0.0,0.02,0.68,0.13,0.0,0.51,0.91,0.57,0.11,0.27,0.91,0.62,0.03,0.28,0.67,0.43,0.0,0.11,1.0,0.25,0.12,0.49,0.45,0.43,0.02,0.1,0.72,0.15,0.08,0.05,0.45,0.28,0.0,0.15,0.71,0.25,0.02,0.36,0.78,0.16,0.08,0.29,0.88,0.33,0.0,0.32,0.66,0.38,0.06,0.17,1.0,0.43,0.11,0.58,0.53,0.38,0.06,0.17,0.62,0.24,0.14,0.16,0.46,0.19,0.0,0.21,0.63,0.07,0.0,0.17,1.0,0.51,0.0,0.41,0.89,0.59,0.09,0.2,0.69,0.44,0.1,0.09,1.0]},
+    {"id":"jazz_alegre","title":"Jazz alegre","style":"Jazz","file":"Canciones/ritmo_jazz_alegre.m4a","bpm":84.989,"offset":0.26,"dur":40.0,"sp":[1,2],"acc":[1.0,0.06,0.77,0.0,0.56,0.11,0.76,0.38,0.83,0.17,0.73,0.39,0.75,0.02,0.85,0.19,0.59,0.03,0.67,0.38,0.08,0.0,0.77,0.4,0.8,0.06,0.67,0.37,0.93,0.0,0.75,0.13,0.59,0.01,0.68,0.39,0.07,0.0,0.84,0.39,1.0,0.0,0.67,0.31,0.88,0.0,0.76,0.2,0.7,0.0,0.7,0.4,0.06,0.0,0.81,0.37,1.0,0.09,0.72,0.34,1.0,0.0,0.64,0.18,0.56,0.0,0.67,0.42,0.05,0.0,0.68,0.35,0.84,0.17,0.65,0.34,0.7,0.03,0.81,0.2,0.56,0.04,0.67,0.34,0.09,0.0,0.77,0.41,0.81,0.1,0.66,0.31,0.82,0.01,0.73,0.17,0.58,0.02,0.65,0.37,0.13,0.0,0.82,0.39,0.98,0.09,0.64,0.3,0.88,0.0,0.69,0.17,0.69]},
+    {"id":"bebop","title":"Bebop","style":"Jazz","file":"Canciones/ritmo_bebop.m4a","bpm":72.809,"offset":0.25,"dur":40.0,"sp":[1,2],"acc":[0.61,0.53,0.31,0.09,0.71,0.7,0.4,0.05,0.64,0.89,0.26,0.15,1.0,1.0,0.11,0.12,0.2,0.42,0.33,0.67,0.5,0.68,0.14,0.21,0.31,0.57,0.42,0.99,0.68,0.59,0.66,0.5,0.43,0.47,0.27,0.45,0.0,0.2,0.25,1.0,0.44,0.71,0.29,0.08,0.23,0.89,0.32,0.03,0.47,0.48,0.58,0.22,0.51,0.8,0.18,0.45,0.15,0.05,0.31,0.11,0.39,0.47,0.28,0.0,0.0,0.12,0.06,0.0,0.08,0.16,0.72,0.0,0.24,0.07,0.0,0.11,0.29,0.19,0.0,0.04,0.38,0.1,0.05,0.06,0.2,0.3,0.0,0.0,0.36,0.26,0.08,0.0,0.37,0.0,0.17,0.13,0.3],"beats":[0.25,1.07,1.889,2.708,3.525,4.339,5.152,5.967,6.785,7.606,8.429,9.254,10.081,10.909,11.737,12.566,13.396,14.227,15.059,15.891,16.72,17.548,18.374,19.201,20.026,20.85,21.672,22.496,23.319,24.144,24.969,25.796,26.622,27.449,28.275,29.1,29.924,30.749,31.573,32.397,33.219,34.042,34.864,35.686,36.509,37.331,38.154,38.979,39.805]},
+    {"id":"bebop_estudio","title":"Bebop de estudio","style":"Jazz","file":"Canciones/ritmo_bebop_estudio.m4a","bpm":124.003,"offset":0.25,"dur":40.0,"sp":[0.5,1],"acc":[0.01,0.97,0.38,0.22,0.25,0.73,0.01,1.0,0.74,0.85,0.29,0.42,0.56,0.0,0.0,0.0,1.0,0.0,0.0,0.13,0.47,0.15,0.17,0.57,0.06,0.48,0.13,0.48,0.0,0.02,0.8,0.72,0.05,0.49,0.57,1.0,0.0,0.37,0.38,0.67,0.03,0.39,0.26,0.3,0.01,0.04,0.04,0.98,0.32,0.75,0.09,0.44,0.0,0.56,0.11,0.68,0.12,0.21,0.78,0.28,0.06,0.6,0.0,0.91,0.0,0.76,0.57,1.0,0.3,0.52,0.0,0.79,0.56,0.25,0.0,0.32,0.28,0.5,0.09,0.76,0.66,0.61,0.02,1.0,0.74,0.19,0.17,0.51,0.2,0.64,0.33,0.56,0.0,0.32,0.33,0.47,0.7,0.61,0.04,0.44,0.46,0.35,0.74,0.62,0.16,0.5,0.6,0.3,0.09,0.57,0.45,0.28,0.96,0.54,0.2,0.35,0.23,0.3,0.0,0.85,0.31,0.57,0.43,0.55,0.0,0.48,0.46,0.73,0.0,0.71,0.38,0.66,0.53,0.3,0.08,0.88,0.57,0.63,0.24,0.57,0.0,0.72,0.19,0.12,0.09,0.35,0.43,0.75,0.17,0.34,0.48,0.57,0.23,1.0,0.07,0.34,0.36,0.29,0.12,0.81,0.28,0.44,0.52,0.32,0.06],"beats":[0.25,0.729,1.209,1.688,2.168,2.648,3.128,3.608,4.088,4.568,5.049,5.53,6.011,6.493,6.976,7.459,7.942,8.425,8.909,9.392,9.876,10.359,10.843,11.327,11.811,12.295,12.78,13.265,13.75,14.236,14.721,15.206,15.691,16.176,16.661,17.145,17.63,18.115,18.599,19.084,19.568,20.053,20.538,21.022,21.507,21.991,22.476,22.961,23.445,23.93,24.414,24.899,25.384,25.868,26.353,26.837,27.322,27.807,28.291,28.776,29.261,29.746,30.231,30.717,31.202,31.687,32.172,32.657,33.141,33.625,34.109,34.592,35.076,35.561,36.045,36.529,37.014,37.499,37.985,38.47,38.955,39.441,39.927]},
+    {"id":"corazon","title":"Corazón mecánico","style":"Electrónica","file":"Canciones/ritmo_corazon.m4a","bpm":70.0,"offset":0.25,"dur":40.0,"sp":[1,2],"acc":[1.0,0.0,0.42,0.65,0.0,0.0,0.15,0.82,0.65,0.0,0.27,0.99,0.09,0.0,0.89,0.74,0.55,0.01,0.38,0.92,0.01,0.03,0.81,0.61,0.69,0.21,0.39,0.89,0.26,0.68,0.77,0.81,0.87,0.0,0.41,0.7,0.06,0.0,0.16,0.82,0.61,0.03,0.25,1.0,0.14,0.01,0.91,0.74,0.52,0.0,0.41,0.87,0.08,0.0,0.83,0.62,0.69,0.2,0.32,0.82,0.26,0.65,0.71,0.0,1.0,0.08,0.38,0.19,0.17,0.19,0.48,0.42,0.73,0.16,0.39,0.17,0.17,0.18,0.74,0.36,0.56,0.13,0.37,0.23,0.12,0.15,0.71,0.38,0.6,0.26,0.45,0.26,0.26]},
+    {"id":"industrial","title":"Industrial","style":"Electrónica","file":"Canciones/ritmo_industrial.m4a","bpm":93.0,"offset":0.25,"dur":40.0,"sp":[0.5,1],"acc":[0.77,0.0,1.0,0.04,0.49,0.06,0.49,0.0,0.23,0.61,0.07,0.0,0.75,0.07,0.04,0.0,0.55,0.0,0.0,0.15,0.52,0.26,0.26,1.0,0.27,0.13,0.0,0.0,0.86,0.1,0.19,0.0,0.78,0.0,1.0,0.27,0.42,0.24,0.2,0.05,0.26,0.17,0.31,0.09,0.57,0.19,0.21,0.05,0.6,0.1,0.21,0.14,0.35,0.28,0.21,0.98,0.29,0.18,0.17,0.13,0.43,0.17,0.15,0.0,0.8,0.15,1.0,0.16,0.21,0.15,0.2,0.04,0.31,0.28,0.26,0.08,0.51,0.22,0.19,0.08,0.44,0.13,0.15,0.07,0.39,0.25,0.26,0.9,0.34,0.17,0.14,0.15,0.43,0.18,0.18,0.0,0.72,0.0,0.9,0.18,0.39,0.19,0.2,0.06,0.28,0.17,0.24,0.07,0.45,0.13,0.23,0.07,0.7,0.17,0.18,0.06,0.35,0.19,0.14,0.0,0.21,0.34,0.19]},
+    {"id":"mi_cancion","title":"Mi canción (coro)","style":"Tu canción","file":"Canciones/ritmo_mi_cancion.m4a","bpm":127.981,"offset":0.245,"dur":40.0,"sp":[0.5,1],"acc":[0.0,0.0,0.0,1.0,0.0,0.72,0.59,0.46,0.55,0.34,0.59,0.46,1.0,0.16,0.24,0.32,0.5,0.24,0.69,0.4,0.93,0.29,0.61,0.32,0.86,0.36,0.82,0.37,0.85,0.14,0.3,0.53,0.47,0.23,0.45,0.28,0.28,0.62,0.32,0.39,0.6,0.19,0.71,0.34,0.48,0.37,0.58,0.42,0.51,0.37,0.55,0.31,0.93,0.39,0.38,0.37,0.61,0.26,0.62,0.47,0.75,0.3,0.35,0.31,0.61,0.17,0.51,0.37,0.56,0.55,0.22,0.0,0.0,0.0,0.0,1.0,0.91,0.49,0.1,0.35,0.42,0.73,0.15,0.35,0.0,1.0,0.18,0.27,0.53,0.35,0.19,0.41,0.39,0.18,0.46,0.43,0.82,0.79,0.51,0.63,0.15,0.65,0.0,0.1,0.8,0.17,0.22,0.33,0.83,0.21,0.1,0.26,0.44,1.0,0.3,0.0,0.0,1.0,0.0,0.32,0.75,0.43,0.17,0.89,0.22,0.27,0.69,0.69,0.25,0.27,0.15,0.84,0.0,0.52,0.0,0.06,0.42,0.33,0.29,0.63,0.55,0.25,0.13,0.17,0.29,0.3,0.0,0.07,0.05,0.63,0.1,0.25,0.44,0.31,0.11,0.33,0.39,0.3,0.02,0.0,0.45,0.91,0.0,0.83,0.27,0.92,0.13,0.06,0.75]}
+    /*FIN CANCIONES*/
   ];
-  const RC_NOTE = n => { const m = /^([A-G])(#?)(\d)$/.exec(n); return 440 * Math.pow(2, ({ C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[m[1]] + (m[2] ? 1 : 0) + (m[3] - 4) * 12) / 12); };
-  let rc = null, rcLevel = 0, rcSongIdx = {}, rcIntroState = null, rcMine = -1;
-  // Canciones propias procesadas (el audio está en la carpeta Canciones, no dentro de la app)
-  const RC_MINE = [
-    { title: 'Mi canción (coro)', file: 'Canciones/mi_cancion.m4a', bpm: 128.0, offset: 0.395, dur: 30.0,
-      notes: [[1.5,0.5],[2.5,2],[4.5,0.5],[5,1.5],[6.5,1],[8,0.5],[8.5,0.5],[9,1],[11.5,0.5],[12,0.5],[12.5,0.5],[13,1.5],[14.5,2],[16.5,1],[17.5,0.5],[18,0.5],[18.5,0.5],[19,0.5],[19.5,0.5],[20,0.5],[21,0.5],[21.5,0.5],[22,1],[23,0.5],[24,0.5],[24.5,0.5],[25,2],[27,0.5],[27.5,0.5],[28.5,0.5],[29,0.5],[29.5,1],[32.5,0.5],[33,0.5],[33.5,0.5],[34,0.5],[35,0.5],[35.5,0.5],[36.5,0.5],[37,0.5],[38,0.5],[38.5,0.5],[39,0.5],[39.5,0.5],[40,0.5],[40.5,0.5],[41.5,0.5],[42,0.5],[43.5,0.5],[45,0.5],[46,0.5],[47,0.5],[48,0.5],[49,0.5],[50,0.5],[51,1],[52,0.5],[52.5,0.5],[53,0.5],[53.5,0.5],[54,0.5],[55,0.5],[56,0.5],[56.5,0.5],[57,0.5],[58,0.5],[58.5,0.5],[59,0.5],[59.5,0.5],[60,1],[61,1]],
-      acc: [0,0.97,0,0.9,0.4,0.4,0.21,0.26,0.42,0.41,0.69,0.43,0.27,0.41,0.11,0.27,0.19,0.4,0.37,0.09,0.89,0.26,0.37,0.4,0.55,0.47,0.52,0.04,0.03,0.88,0.26,0.29,0.08,0.47,0.22,0.25,0.17,0.3,0.27,0.24,0.49,0.33,0.32,0.35,0.34,0.35,0.27,0.21,0.27,0.26,0.49,0.24,0.17,0.43,0.19,0.25,0.3,0.59,0.32,0.53,0.01,0.25,0.28,0.27,0.14,0.42,0.32,0.27,0.25,0,0,0,0,0.94,0.65,0.44,0.13,0.41,0.26,1,0,0.28,0,1,0.11,0.11,0.75,0.15,0.06,0.53,0.17,0.21,0.27,0.58,0.76,0.41,0.89,0.83,0.23,0.67,0,0.05,0.78,0.07,0.27,0.35,0.77,0.04,0,0.22,0.36,0.72,0.56,0,0.16,1,0,0.28,0.93,0.15,0.07,1,0.01,0,0.15,0.55,0] }
-  ];
-
-  function rcParse(str) {
-    let t = 0;
-    return str.split(/\s+/).filter(Boolean).map(tok => {
-      const [p, d] = tok.split('*'), dur = d ? parseFloat(d) : 1, n = { p, t, d: dur };
-      t += dur;
-      return n;
-    });
+  // Pulso -> segundo del archivo, y al revés
+  function sgSec(s, b) {
+    const B = s.beats;
+    if (!B) return s.offset + b * 60 / s.bpm;
+    const i = Math.max(0, Math.min(B.length - 2, Math.floor(b)));
+    return B[i] + (B[i + 1] - B[i]) * (b - i);
   }
-  // Canción de ~30 s que termina en la tónica; los gestos caen en las notas fuertes
+  function sgBeat(s, t) {
+    const B = s.beats;
+    if (!B) return (t - s.offset) * s.bpm / 60;
+    let i = 0;
+    while (i < B.length - 2 && t >= B[i + 1]) i++;
+    return i + (t - B[i]) / (B[i + 1] - B[i]);
+  }
+  // Preferencias de los juegos de música: las del perfil, o en memoria si juega el invitado
+  const sgMem = {}, sgGet = k => cur ? uGet(k) : (sgMem[k] || 0), sgSet = (k, v) => { sgMem[k] = v; uSet(k, v); };
+  // Lista desplegable de canciones, por estilo
+  function sgOptions(first) {
+    return first + [...new Set(SONGS.map(s => s.style))].map(st => '<optgroup label="' + st + '">' +
+      SONGS.filter(s => s.style === st).map(s => '<option value="' + s.id + '">' + s.title + ' · ' + Math.round(s.bpm) + ' pulsos/min</option>').join('') + '</optgroup>').join('');
+  }
+  let rc = null, rcLevel = 0, rcIntroState = null, rcBag = [], rcLast = '';
+  // La canción elegida, o una sorpresa sin repetir hasta que hayan sonado todas
+  function rcSong() {
+    const id = sgGet('ritmoSong'), fixed = SONGS.find(s => s.id === id);
+    if (fixed) return fixed;
+    if (!rcBag.length) rcBag = SONGS.map(s => s.id).sort(() => Math.random() - 0.5);
+    if (rcBag.length > 1 && rcBag[0] === rcLast) rcBag.push(rcBag.shift());
+    rcLast = rcBag.shift();
+    return SONGS.find(s => s.id === rcLast);
+  }
+  // Gestos al pulso de la canción: en cada tramo se elige el golpe más fuerte
   function rcBuild(L) {
-    const lv = RC_LV[L], mine = rcMine >= 0 ? RC_MINE[rcMine] : null;
-    let song, notes, spb, bar, pick, end;
-    if (mine) {
-      // Canción propia: pulso y notas calculados por Canciones/procesar_cancion.py
-      song = { n: mine.title, a: 'Tu canción · coro (30 s)', m: 4, mine };
-      spb = 60 / mine.bpm; bar = 4; pick = 0;
-      notes = mine.notes.map(([t, d]) => ({ p: 'X', t, d }));
-      end = (mine.dur - mine.offset - 1) / spb;
-    } else {
-    const pool = RC_SONGS.filter(s => s.lv.includes(L));
-    const i = rcSongIdx[L] = ((rcSongIdx[L] ?? -1) + 1) % pool.length;
-    song = pool[i];
-    const mel = rcParse(song.s), len = mel[mel.length - 1].t + mel[mel.length - 1].d;
-    spb = 60 / lv.bpm; bar = song.m; pick = song.pick || 0;
-    const target = 30 / spb;
-    notes = [];
-    for (let rep = 0; rep * len < target + 20 / spb; rep++) mel.forEach(n => notes.push({ p: n.p, t: n.t + rep * len, d: n.d }));
-    const onBar = t => ((((t - pick) % bar) + bar) % bar) < 1e-6;
-    const ends = notes.filter(n => n.p !== 'R' && n.p.replace(/\d$/, '') === song.k && n.d >= 1 && onBar(n.t + n.d)).map(n => n.t + n.d);
-    end = ends.find(e => e >= target && e <= target + 8 / spb);
-    if (end == null) end = [...ends].reverse().find(e => e < target && e >= target - 5 / spb);
-    if (end == null) {
-      // Sin final natural cerca: se corta en un compás y se añade la tónica como cierre
-      const b = pick + Math.ceil((target - pick) / bar) * bar, last = notes.filter(n => n.t < b && n.p !== 'R').pop();
-      const lf = last ? RC_NOTE(last.p) : 262;
-      const tonic = [3, 4, 5].map(o => song.k + o).sort((x, y) => Math.abs(Math.log(RC_NOTE(x) / lf)) - Math.abs(Math.log(RC_NOTE(y) / lf)))[0];
-      notes = notes.filter(n => n.t < b).map(n => ({ ...n, d: Math.min(n.d, b - n.t) }));
-      notes.push({ p: tonic, t: b, d: bar });
-      end = b + bar;
-    } else notes = notes.filter(n => n.t < end).map(n => ({ ...n, d: Math.min(n.d, end - n.t) }));
-    }
-    const phraseLen = bar * 4, events = [];
-    let lastEnd = -1, src = notes;
-    if (song.mine) {
-      // Canción propia: gestos al pulso de la música; en cada tramo se elige el golpe más fuerte
-      const acc = mine.acc || [], at = t => acc[Math.round(t * 2)] || 0;
-      const aim = [0, 1.9, 0.95, 0.6, 0.45][lv.dens];
-      const step = [4, 2, 1].reduce((a, b) => Math.abs(b * spb - aim) < Math.abs(a * spb - aim) ? b : a);
-      const longs = lv.g.some(g => RC_G[g].hold) ? notes.filter(n => n.d >= 1.5) : [];
-      const blocked = t => longs.some(h => t > h.t - 0.75 && t < h.t + Math.max(2, h.d) + 0.25);
-      src = longs.map(n => ({ p: 'X', t: n.t, d: Math.max(2, n.d), acc: at(n.t) }));
-      for (let s0 = 0; s0 < end - 0.5; s0 += step) {
-        let best = -1, bv = -1;
-        for (let t = s0; t < s0 + step && t < end - 0.5; t++) {
-          const v = at(t) * (t === s0 ? 1.25 : 1); // el primer tiempo del tramo gana si está parejo
-          if (!blocked(t) && v > bv) { bv = v; best = t; }
-        }
-        if (best >= 0) src.push({ p: 'X', t: best, d: 1, grid: true, acc: at(best) });
+    const lv = RC_LV[L], song = rcSong(), spb = 60 / song.bpm, bar = 4;
+    const end = Math.floor(sgBeat(song, song.dur - 1));
+    const at = t => song.acc[Math.round(t * 2)] || 0;
+    const aim = [0, 1.9, 0.95, 0.6, 0.45][lv.dens];
+    const step = [4, 2, 1, 0.5].reduce((a, b) => Math.abs(b * spb - aim) < Math.abs(a * spb - aim) ? b : a);
+    // Sonidos largos al final de cada frase (en canciones lentas, frases de 8 pulsos; en las demás, de 16)
+    const longs = [], cyc = spb > 0.75 ? 8 : 16;
+    if (lv.g.some(g => RC_G[g].hold)) for (let b = 0; b + cyc <= end; b += cyc) longs.push(cyc === 8 ? { t: b + 6, d: 2 } : { t: b + 12, d: 3 });
+    const blocked = t => longs.some(h => t > h.t - 0.75 && t < h.t + h.d + 0.25);
+    const src = longs.map(n => ({ ...n, acc: at(n.t) }));
+    for (let s0 = 0; s0 < end - 0.5; s0 += step) {
+      let best = -1, bv = -1;
+      for (let t = s0; t < s0 + step && t < end - 0.5; t++) {
+        const v = at(t) * (t === s0 ? 1.25 : 1); // el primer tiempo del tramo gana si está parejo
+        if (!blocked(t) && v > bv) { bv = v; best = t; }
       }
-      // Nivel más alto: también los golpes muy fuertes entre tiempos
-      if (lv.dens === 4) for (let t = 0.5; t < end - 0.5; t += 1)
-        if (at(t) > 0.7 && !blocked(t) && !src.some(o => Math.abs(o.t - t) < 0.5)) src.push({ p: 'X', t, d: 0.5, grid: true, acc: at(t) });
-      src.sort((a, b) => a.t - b.t);
-      // Los momentos más fuertes de la canción (el 25 % superior) se marcan como golpes fuertes
-      const lim = [...src.map(n => n.acc)].sort((a, b) => b - a)[Math.floor(src.length * 0.25)] ?? 1;
-      src.forEach(n => { n.strong = n.acc >= lim && n.acc > 0.5; });
+      if (best >= 0) src.push({ t: best, d: 0.5, acc: at(best) });
     }
+    // Nivel más alto: también los golpes muy fuertes entre tiempos
+    if (lv.dens === 4) for (let t = 0.5; t < end - 0.5; t += 1)
+      if (at(t) > 0.7 && !blocked(t) && !src.some(o => Math.abs(o.t - t) < 0.5)) src.push({ t, d: 0.5, acc: at(t) });
+    src.sort((a, b) => a.t - b.t);
+    // Los momentos más fuertes de la canción (el 25 % superior) se marcan como golpes fuertes
+    const lim = [...src.map(n => n.acc)].sort((a, b) => b - a)[Math.floor(src.length * 0.25)] ?? 1;
+    const holdG = lv.g.filter(g => RC_G[g].hold), hitG = lv.g.filter(g => !RC_G[g].hold), events = [];
+    let lastEnd = -1;
     src.forEach(n => {
-      if (n.p === 'R' || n.t < lastEnd) return;
-      const rel = n.t - pick, inBar = ((rel % bar) + bar) % bar, phrase = Math.max(0, Math.floor(rel / phraseLen));
-      const strong = inBar === 0, mid = bar === 4 && inBar === 2, onBeat = Number.isInteger(n.t);
-      const take = lv.dens === 1 ? strong : lv.dens === 2 ? strong || mid : lv.dens === 3 ? onBeat : onBeat || Math.random() < 0.5;
-      if (!take && !n.grid && !(n.d >= 2 && lv.g.some(g => RC_G[g].hold))) return;
-      // Cada frase usa uno o dos gestos que se alternan; las notas largas se sostienen
-      const holdG = lv.g.filter(g => RC_G[g].hold), hitG = lv.g.filter(g => !RC_G[g].hold);
+      if (n.t < lastEnd) return;
+      const phrase = Math.floor(n.t / 16), strong = n.acc >= lim && n.acc > 0.5;
       let g;
-      if (n.d >= 2 && holdG.length) g = holdG[phrase % holdG.length];
-      else if (n.strong && hitG.includes('clap')) g = 'clap';
+      // Cada frase usa uno o dos gestos que se alternan; las notas largas se sostienen
+      if (n.d >= 2) g = holdG[Math.floor(n.t / cyc) % holdG.length];
+      else if (strong && hitG.includes('clap')) g = 'clap';
       else {
         const base = (phrase * 2) % hitG.length, pair = [hitG[base], hitG[(base + 1) % hitG.length]];
-        g = lv.dens <= 1 ? pair[0] : pair[events.filter(e => Math.floor((e.t - pick) / phraseLen) === phrase).length % 2];
+        g = lv.dens <= 1 ? pair[0] : pair[events.filter(e => Math.floor(e.t / 16) === phrase).length % 2];
       }
-      const hold = RC_G[g].hold ? Math.max(1, n.d) : 0;
-      events.push({ g, t: n.t, hold, strong: !!n.strong });
+      const hold = n.d >= 2 ? n.d : 0;
+      events.push({ g, t: n.t, hold, strong });
       lastEnd = n.t + (hold || 0.5);
     });
-    return { song, notes, events, spb, bar, total: end, lv, used: [...new Set(events.map(e => e.g))] };
+    return { song, events, spb, bar, total: end, lv, used: [...new Set(events.map(e => e.g))] };
   }
 
   // Sonidos sintetizados
@@ -6473,21 +6564,9 @@
     else if (g === 'shL' || g === 'shR') { const o = rcTone(ctx, out, 140, t, 0.16, 'sine', 0.65, pan); o.frequency.exponentialRampToValueAtTime(70, t + 0.12); rcNoise(ctx, out, t, 0.05, 0.3, 'lowpass', 900, pan); }
     else if (g === 'whistle') { const o = rcTone(ctx, out, 1760, t, hd, 'sine', 0.13); o.frequency.setValueAtTime(1600, t); o.frequency.linearRampToValueAtTime(1900, t + Math.min(0.2, hd)); }
   }
-  function rcSynth(ctx, out, S, t0, guide) {
+  // Cuenta 1-2-3-4 antes de que entre la canción
+  function rcCount(ctx, out, S, t0) {
     for (let k = 0; k < S.bar; k++) rcTone(ctx, out, k ? 1200 : 1600, t0 - (S.bar - k) * S.spb, 0.08, 'square', 0.15);
-    if (!S.song.mine) S.notes.forEach(n => {
-      if (n.p === 'R') return;
-      const t = t0 + n.t * S.spb, f = RC_NOTE(n.p);
-      rcTone(ctx, out, f, t, n.d * S.spb * 0.95, 'triangle', 0.22);
-      rcTone(ctx, out, f * 2, t, n.d * S.spb * 0.5, 'sine', 0.05);
-      if (n.t % S.bar === 0 || n.t === S.total - S.bar) rcTone(ctx, out, f / 4 < 55 ? f / 2 : f / 4, t, Math.min(n.d, S.bar) * S.spb * 0.9, 'sine', 0.2);
-    });
-    S.events.forEach(e => {
-      const t = t0 + e.t * S.spb;
-      // Golpe fuerte en cada gesto: así coincide con los acentos de la canción
-      if (!S.song.mine) { const k = rcTone(ctx, out, 150, t, 0.18, 'sine', 0.5); k.frequency.exponentialRampToValueAtTime(50, t + 0.15); }
-      if (guide && !S.song.mine) rcGestSound(ctx, out, e.g, t, e.hold * S.spb);
-    });
   }
 
   // Íconos con la letra de lado (I roja / D azul)
@@ -6599,25 +6678,17 @@
   const RC_WIN = 4, RC_X = 110; // segundos visibles y posición de la línea de tiempo
   function rcMenu() {
     rcStop(); rcIntroStop();
-    rcMine = Math.min(RC_MINE.length - 1, uGet('ritmoMine') - 1);
     el('rcMenu').classList.remove('hidden');
     ['rcPlayArea', 'rcEnd', 'rcPause', 'rcIntro'].forEach(id => el(id).classList.add('hidden'));
     rcLevel = Math.min(rcLevel, RC_LV.length - 1);
     el('rcLevels').innerHTML = RC_LV.map((l, i) => '<button data-l="' + i + '" class="' + (i === rcLevel ? 'on' : '') + '">' + (i + 1) + '</button>').join('');
     el('rcLevels').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { rcLevel = +b.dataset.l; rcMenu(); }));
-    el('rcGuide').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !uGet('ritmoNoGuide')));
+    el('rcGuide').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !sgGet('ritmoNoGuide')));
     const lv = RC_LV[rcLevel];
     el('rcGest').innerHTML = Object.entries(RC_G).map(([k, g]) => '<span class="' + (lv.g.includes(k) ? '' : 'off') + '"><i style="background:' + g.c + '">' + rcIcon(k) + '</i>' + g.n +
       (g.hold ? ' <small>(se sostiene)</small>' : '') + '</span>').join('');
-    const pool = RC_SONGS.filter(s => s.lv.includes(rcLevel));
-    el('rcPickSeg').classList.toggle('hidden', !RC_MINE.length);
-    el('rcPickSeg').innerHTML = '<span>Música</span><button data-i="-1">🎻 Clásicas</button>' + RC_MINE.map((m, i) => '<button data-i="' + i + '">⭐ ' + m.title + '</button>').join('');
-    el('rcPickSeg').querySelectorAll('button').forEach(b => {
-      b.classList.toggle('on', +b.dataset.i === rcMine);
-      b.addEventListener('click', () => { rcMine = +b.dataset.i; uSet('ritmoMine', rcMine + 1); rcMenu(); });
-    });
-    el('rcSongs').textContent = rcMine >= 0 ? '⭐ ' + RC_MINE[rcMine].title + ' · ' + Math.round(RC_MINE[rcMine].bpm) + ' pulsos por minuto (el nivel cambia cuántos gestos hay)'
-      : '🎼 ' + lv.bpm + ' pulsos por minuto · Canciones: ' + pool.map(s => s.n + ' (' + s.a + ')').join(' · ');
+    el('rcPick').innerHTML = sgOptions('<option value="">🎲 Sorpresa (una distinta cada vez)</option>');
+    el('rcPick').value = SONGS.some(s => s.id === sgGet('ritmoSong')) ? sgGet('ritmoSong') : '';
     const best = uGet('ritmoBest');
     el('rcRecord').textContent = best ? '🏆 Nivel más alto completado: ' + best : '';
   }
@@ -6641,9 +6712,7 @@
     clearInterval(st.timer);
     let h = '<div class="rcilv">' + lv.name + '</div>';
     if (!st.cards) {
-      const prev = RC_LV[rcLevel - 1];
-      h += '<h2>🚀 ¡Más seguidos y más rápido!</h2><p class="rcihow">Los mismos gestos, pero ahora ' + (lv.dens > prev.dens ? 'vienen <b>más seguidos</b>' : 'vienen igual de seguidos') +
-        ' y la música va a <b>' + lv.bpm + '</b> pulsos por minuto' + (lv.bpm > prev.bpm ? ' (antes ' + prev.bpm + ')' : '') + '.</p>' +
+      h += '<h2>🚀 ¡Más seguidos!</h2><p class="rcihow">Los mismos gestos, pero ahora vienen <b>más seguidos</b>.</p>' +
         '<div class="rcirow">' + lv.g.map((k, j) => '<span class="rcimini" style="--c:' + RC_G[k].c + ';animation-delay:' + (j * 0.18) + 's">' + rcIcon(k) + '</span>').join('') + '</div>';
       el('rcIntroBody').innerHTML = h;
       el('rcIntroPrev').classList.add('hidden'); el('rcIntroNext').classList.add('hidden');
@@ -6679,7 +6748,7 @@
   function rcPlayerSync() {
     const p = rc && rc.player;
     if (!p || rc.paused) return;
-    const st = rc.ctx.currentTime - (rc.t0 - rc.S.song.mine.offset);
+    const st = rc.ctx.currentTime - (rc.t0 - rc.S.song.offset);
     clearTimeout(rc.pTimer);
     if (st < 0) { rc.pTimer = setTimeout(rcPlayerSync, -st * 1000); return; }
     if (p.paused) { p.currentTime = st; p.play().catch(() => { }); }
@@ -6700,19 +6769,17 @@
     const S = rcBuild(rcLevel), ctx = new (window.AudioContext || window.webkitAudioContext)(), out = ctx.createGain();
     out.gain.value = Math.max(0.15, el('volMusic').value / 100); out.connect(ctx.destination);
     const t0 = ctx.currentTime + 0.3 + S.bar * S.spb;
-    rcSynth(ctx, out, S, t0, !uGet('ritmoNoGuide'));
-    rc = { S, ctx, t0, out, dead: false, paused: false, guide: !uGet('ritmoNoGuide'), gi: 0 };
-    if (S.song.mine) {
-      // El primer pulso de la canción coincide con el final de la cuenta 1-2-3-4
-      rc.player = new Audio(S.song.mine.file);
-      rc.player.volume = 1;
-      rc.player.addEventListener('error', () => { el('rcSongName').innerHTML = '⚠️ No encuentro <b>' + S.song.mine.file + '</b>: abre la app desde su carpeta.'; });
-      rcPlayerSync();
-    }
+    rcCount(ctx, out, S, t0);
+    rc = { S, ctx, t0, out, dead: false, paused: false, guide: !sgGet('ritmoNoGuide'), gi: 0 };
+    // El primer pulso de la canción coincide con el final de la cuenta 1-2-3-4
+    rc.player = new Audio(S.song.file);
+    rc.player.volume = 1;
+    rc.player.addEventListener('error', () => { if (rc && rc.S === S) el('rcSongName').innerHTML = '⚠️ No encuentro <b>' + S.song.file + '</b>: abre la app desde su carpeta.'; });
+    rcPlayerSync();
     track('ritmoPlays');
     ['rcMenu', 'rcEnd', 'rcIntro'].forEach(id => el(id).classList.add('hidden'));
     el('rcPlayArea').classList.remove('hidden');
-    el('rcSongName').innerHTML = '🎼 <b>' + S.song.n + '</b> · ' + S.song.a + ' · ' + RC_LV[rcLevel].name;
+    el('rcSongName').innerHTML = '🎵 <b>' + S.song.title + '</b> · ' + S.song.style + ' · ' + RC_LV[rcLevel].name;
     el('rcNow').innerHTML = '<svg class="rcfig small" id="rcFigGame"></svg><div class="rcnowtxt" id="rcNowTxt"></div>';
     rc.fig = rcFigMake(el('rcFigGame'));
     rcStaff(S);
@@ -6742,7 +6809,7 @@
     });
     el('rcNotes').innerHTML = n;
     let b = '';
-    for (let k = S.song.pick || 0; k <= S.total; k += S.bar) b += '<line data-t="' + k + '" x1="0" x2="0" y1="20" y2="' + (H - 16) + '" stroke="#e6dfcc" stroke-width="2"/>';
+    for (let k = 0; k <= S.total; k += S.bar) b += '<line data-t="' + k + '" x1="0" x2="0" y1="20" y2="' + (H - 16) + '" stroke="#e6dfcc" stroke-width="2"/>';
     el('rcBars').innerHTML = b;
     S.els = S.events.map((_, i) => el('rcE' + i));
     S.bars = [...el('rcBars').children];
@@ -6750,9 +6817,9 @@
   function rcFrame() {
     const S = rc.S;
     let now = (rc.ctx.currentTime - rc.t0) / S.spb; // en tiempos
-    // Con canción propia manda el audio: la partitura sigue su tiempo real
-    if (rc.player && !rc.player.paused && rc.player.currentTime > 0) now = (rc.player.currentTime - S.song.mine.offset) / S.spb;
-    if (S.song.mine && rc.guide && !rc.paused) while (rc.gi < S.events.length && S.events[rc.gi].t <= now) {
+    // Manda el audio: la partitura sigue el tiempo real de la canción
+    if (!rc.player.paused && rc.player.currentTime > 0) now = sgBeat(S.song, rc.player.currentTime);
+    if (rc.guide && !rc.paused) while (rc.gi < S.events.length && S.events[rc.gi].t <= now) {
       const e = S.events[rc.gi++];
       if (now - e.t < 0.3) rcGestSound(rc.ctx, rc.out, e.g, rc.ctx.currentTime, e.hold * S.spb);
     }
@@ -6800,6 +6867,7 @@
     el('rcEndInfo').innerHTML = '🎉 ¡Terminaste el <b>' + RC_LV[rcLevel].name + '</b>!';
     el('rcRate').classList.remove('hidden');
     el('rcUp').classList.toggle('hidden', rcLevel >= RC_LV.length - 1);
+    el('rcAgain').textContent = sgGet('ritmoSong') ? '🔁 Repetir la canción' : '🎲 Otra canción del nivel';
     audio.fanfare(); fx.confetti(90, true);
   }
   function rcPause() {
@@ -6825,7 +6893,8 @@
   el('rcResume').addEventListener('click', rcResume);
   el('rcRestart').addEventListener('click', rcStart);
   el('rcStopBtn').addEventListener('click', rcMenu);
-  el('rcGuide').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { uSet('ritmoNoGuide', b.dataset.v === '1' ? 0 : 1); rcMenu(); }));
+  el('rcPick').addEventListener('change', () => { sgSet('ritmoSong', el('rcPick').value); rcMenu(); });
+  el('rcGuide').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { sgSet('ritmoNoGuide', b.dataset.v === '1' ? 0 : 1); rcMenu(); }));
   el('rcRate').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     track('ritmo_' + b.dataset.r);
     el('rcRate').classList.add('hidden');
@@ -6837,6 +6906,383 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'ritmo') rcPause(); });
 
+
+  // ---------- Coordinación: Disociación rítmica ----------
+  // Pedido de la profesora (2026-12-22): cada mano con un ritmo distinto, con metrónomo o con canciones.
+  // Figuras: w redonda, h blanca, q negra, e corchea, s semicorchea, t corchea de tresillo, T negra de tresillo; punto = puntillo; - = silencio
+  const DS_DUR = { w: 4, 'h.': 3, h: 2, 'q.': 1.5, q: 1, 'e.': 0.75, e: 0.5, s: 0.25, t: 1 / 3, T: 2 / 3 };
+  // p: un compás de 4 tiempos (o dos) · s: con qué suena
+  const DS_F = {
+    conteo: { n: 'Conteo 1-2-3-4 (negras)', c: 'Conteo', p: 'q q q q' },
+    redonda: { n: 'Redonda', p: 'w' },
+    blancas: { n: 'Blancas', p: 'h h' },
+    dos4: { n: 'Negras en 2 y 4', p: '-q q -q q' },
+    corcheas: { n: 'Corcheas', p: 'e e e e e e e e' },
+    contra: { n: 'Contratiempo', p: '-e e -e e -e e -e e' },
+    tresillos: { n: 'Tresillos', p: 't t t t t t t t t t t t' },
+    tresNegras: { n: 'Tresillos de negra', p: 'T T T T T T' },
+    semis: { n: 'Semicorcheas', p: 's s s s s s s s s s s s s s s s' },
+    galopa: { n: 'Corchea y dos semicorcheas', p: 'e s s e s s e s s e s s' },
+    galopa2: { n: 'Dos semicorcheas y corchea', p: 's s e s s e s s e s s e' },
+    saltillo: { n: 'Corchea con puntillo y semicorchea', p: 'e. s e. s e. s e. s' },
+    puntillo: { n: 'Negra con puntillo y corchea', p: 'q. e q. e' },
+    sincopa: { n: 'Síncopa', p: 'e q e e q e' },
+    tres3: { n: 'Tresillo cubano (3+3+2)', p: 'q. q. q', s: 'clave' },
+    clave: { n: 'Clave de son 3-2', c: 'Clave', p: 'q. q. q -q q q -q', s: 'clave' },
+    cascara: { n: 'Timbal: cáscara 3-2', c: 'Timbal (cáscara)', p: 'q e e -e e -e e q q e e -e e', s: 'cascara' },
+    campana: { n: 'Campana', c: 'Campana', p: 'q e e q e e', s: 'campana' },
+    tumbao: { n: 'Conga: tumbao', c: 'Conga (tumbao)', p: '-q q -q e e', s: 'conga' },
+    bajo: { n: 'Bajo de salsa', c: 'Bajo', p: '-q. q. q', s: 'bajo' },
+    llamador: { n: 'Cumbia: llamador', c: 'Llamador', p: '-e e -e e -e e -e e', s: 'llamador' },
+    guacharaca: { n: 'Cumbia: guacharaca', c: 'Guacharaca', p: 'e s s e s s e s s e s s', s: 'guacharaca' }
+  };
+  // Ejercicios: [id, nombre, izquierda, derecha, pulsos por minuto]
+  const DS_CATS = [
+    { n: '🌱 Primeros pasos', ex: [['a1', 'Blancas y negras', 'blancas', 'conteo', 80], ['a2', 'Negras y corcheas', 'conteo', 'corcheas', 75], ['a3', 'Negras y el 2 y 4', 'conteo', 'dos4', 80], ['a4', 'Negras y contratiempo', 'conteo', 'contra', 70]] },
+    { n: '🎼 Más figuras', ex: [['b1', 'Negras y tresillos', 'conteo', 'tresillos', 65], ['b2', 'Negras y semicorcheas', 'conteo', 'semis', 55], ['b3', 'Negras y corchea-dos semis', 'conteo', 'galopa', 65], ['b4', 'Negras y saltillo', 'conteo', 'saltillo', 65], ['b5', 'Negras y puntillo', 'conteo', 'puntillo', 80], ['b6', 'Negras y síncopa', 'conteo', 'sincopa', 70]] },
+    { n: '🔥 Polirritmos', ex: [['c1', '3 contra 2', 'corcheas', 'tresillos', 55], ['c2', '3 negras en 2 tiempos', 'conteo', 'tresNegras', 75], ['c3', 'Blancas y tresillos de negra', 'blancas', 'tresNegras', 80], ['c4', '4 contra 3', 'tresillos', 'semis', 45]] },
+    { n: '🪘 Salsa y cumbia', ex: [['d1', 'Conteo y clave', 'conteo', 'clave', 95], ['d2', 'Conteo y timbal', 'conteo', 'cascara', 90], ['d3', 'Conteo y campana', 'conteo', 'campana', 95], ['d4', 'Conteo y conga', 'conteo', 'tumbao', 95], ['d5', 'Conteo y bajo', 'conteo', 'bajo', 95], ['d6', 'Clave y timbal', 'clave', 'cascara', 80], ['d7', 'Cumbia: llamador y guacharaca', 'llamador', 'guacharaca', 70]] }];
+  const DS_ALL = DS_CATS.flatMap((c, ci) => c.ex.map(([id, n, L, R, bpm]) => ({ id, n, L, R, bpm, ci })));
+  const DS_COL = ['#e63946', '#2a78d6'], DS_OK = 80; // % para dominar un ejercicio
+  let ds = null, dsSel = { cat: 0, ex: 'a1', L: 'conteo', R: 'corcheas', swap: false, bpm: {}, sp: {} };
+
+  // Texto de figuras -> notas con su tiempo
+  function dsVoice(f, len) {
+    const cell = [];
+    let t = 0;
+    DS_F[f].p.split(' ').forEach(k => { const rest = k[0] === '-', fig = rest ? k.slice(1) : k, d = DS_DUR[fig]; cell.push({ t, d, fig, rest }); t += d; });
+    const L = Math.round(t), out = [];
+    for (let r = 0; r * L < (len || L); r++) cell.forEach(n => out.push({ ...n, t: n.t + r * L }));
+    return { notes: out, len: L };
+  }
+  // El ejercicio elegido, ya con las manos puestas: v[0] izquierda, v[1] derecha
+  function dsExercise() {
+    const free = dsSel.cat === DS_CATS.length, e = free ? { id: 'libre', n: 'Libre', L: dsSel.L, R: dsSel.R, bpm: 70 } : DS_ALL.find(x => x.id === dsSel.ex);
+    const f = !free && dsSel.swap ? [e.R, e.L] : [e.L, e.R];
+    const len = Math.max(dsVoice(f[0]).len, dsVoice(f[1]).len);
+    return { ...e, free, f, len, v: f.map(k => dsVoice(k, len).notes) };
+  }
+  const dsName = k => DS_F[k].c || DS_F[k].n;
+
+  // ---- Partitura: arriba la derecha, abajo la izquierda; cada nota va donde suena ----
+  const DS_W = 900, DS_X0 = 92, DS_Y = [168, 72];
+  function dsScore(E) {
+    const step = (DS_W - DS_X0 - 26) / E.len, X = t => DS_X0 + 12 + t * step, H = 240;
+    let h = '<rect width="' + DS_W + '" height="' + H + '" rx="16" fill="#fffdf6"/>';
+    [1, 0].forEach(k => {
+      const y = DS_Y[k], c = DS_COL[k];
+      h += '<line x1="' + (DS_X0 - 10) + '" x2="' + (DS_W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="#c9c2b0" stroke-width="2"/>' +
+        '<circle cx="42" cy="' + (y - 14) + '" r="24" fill="' + c + '"/><text x="42" y="' + (y - 13) + '" font-size="28" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">' + (k ? 'D' : 'I') + '</text>';
+    });
+    for (let b = 0; b <= E.len; b += 4) { const x = X(b) - 16; h += '<line x1="' + x + '" x2="' + x + '" y1="' + (DS_Y[1] - 26) + '" y2="' + (DS_Y[0] + 14) + '" stroke="#8d8570" stroke-width="' + (b && b < E.len ? 2 : 4) + '"/>'; }
+    for (let b = 0; b < E.len; b++) {
+      h += '<line x1="' + X(b) + '" x2="' + X(b) + '" y1="' + (DS_Y[1] + 14) + '" y2="' + (DS_Y[0] - 56) + '" stroke="#e6dfcc" stroke-width="2" stroke-dasharray="3 5"/>' +
+        '<text class="dscnt" data-b="' + b + '" x="' + X(b) + '" y="218" font-size="22" font-weight="900" fill="#8d8570" text-anchor="middle" dominant-baseline="central">' + (b % 4 + 1) + '</text>';
+    }
+    E.v.forEach((ns, k) => {
+      const y = DS_Y[k], c = DS_COL[k], top = y - 42, ln = (x1, y1, x2, y2, w, cap) => '<line x1="' + x1.toFixed(1) + '" y1="' + y1 + '" x2="' + x2.toFixed(1) + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + w + '"' + (cap ? ' stroke-linecap="round"' : '') + '/>';
+      const g = ns.map(() => ''), sx = n => X(n.t) + 7;
+      ns.forEach((n, i) => {
+        const x = X(n.t), f = n.fig[0], dot = n.fig.endsWith('.') ? '<circle class="f" cx="' + (x + 16) + '" cy="' + (y - 6) + '" r="3.2" fill="' + c + '"/>' : '';
+        if (n.rest) {
+          g[i] = f === 'q' ? '<path d="M' + (x - 5) + ' ' + (y - 18) + 'l10 11l-8 8l9 10q-12 -6 -8 7" fill="none" stroke="' + c + '" stroke-width="3.6" stroke-linejoin="round"/>' + dot
+            : '<circle class="f" cx="' + (x - 4) + '" cy="' + (y - 9) + '" r="3.8" fill="' + c + '"/><path d="M' + (x - 4) + ' ' + (y - 7) + 'q6 3 11 -5l-7 23" fill="none" stroke="' + c + '" stroke-width="3"/>';
+          return;
+        }
+        const open = f === 'h' || f === 'w';
+        g[i] = '<ellipse class="' + (open ? '' : 'f') + '" cx="' + x + '" cy="' + y + '" rx="8.5" ry="6.4" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + (open ? '#fffdf6' : c) + '" stroke="' + c + '" stroke-width="' + (open ? 3 : 1) + '"/>' + dot +
+          (f === 'w' ? '' : ln(sx(n), y - 3, sx(n), top, 2.6));
+      });
+      // Barras: figuras cortas seguidas dentro del mismo tiempo; si queda sola, corchete
+      let i = 0;
+      while (i < ns.length) {
+        const n = ns[i];
+        if (n.rest || n.d >= 1 || n.fig === 'T') { i++; continue; }
+        const beat = Math.floor(n.t + 1e-6);
+        let j = i;
+        while (j + 1 < ns.length && !ns[j + 1].rest && ns[j + 1].d < 1 && ns[j + 1].fig !== 'T' && Math.floor(ns[j + 1].t + 1e-6) === beat) j++;
+        if (j === i) g[i] += '<path d="M' + sx(n) + ' ' + top + 'q3 11 11 16q4 6 0 14" fill="none" stroke="' + c + '" stroke-width="3"/>';
+        else for (let q = i; q < j; q++) {
+          g[q] += ln(sx(ns[q]) - 1, top + 2, sx(ns[q + 1]) + 1, top + 2, 6);
+          if (ns[q].fig === 's' && ns[q + 1].fig === 's') g[q] += ln(sx(ns[q]) - 1, top + 11, sx(ns[q + 1]) + 1, top + 11, 5);
+        }
+        for (let q = i; j > i && q <= j; q++) if (ns[q].fig === 's' && (q === i || ns[q - 1].fig !== 's') && (q === j || ns[q + 1].fig !== 's'))
+          g[q] += ln(sx(ns[q]) + (q === i ? -1 : -11), top + 11, sx(ns[q]) + (q === i ? 11 : 1), top + 11, 5);
+        if (n.fig === 't') h += '<text x="' + sx(ns[Math.min(j, i + 1)]) + '" y="' + (top - 9) + '" font-size="17" font-weight="900" font-style="italic" fill="' + c + '" text-anchor="middle" dominant-baseline="central">3</text>';
+        i = j + 1;
+      }
+      // Tresillo de negras: corchete con 3
+      const T = ns.filter(n => n.fig === 'T');
+      for (let q = 0; q + 2 < T.length; q += 3) {
+        const a = X(T[q].t) - 4, b = sx(T[q + 2]) + 3, m = (a + b) / 2;
+        h += '<path d="M' + a + ' ' + (top - 3) + 'v-7H' + (m - 11) + 'M' + (m + 11) + ' ' + (top - 10) + 'H' + b + 'v7" fill="none" stroke="' + c + '" stroke-width="2"/><text x="' + m + '" y="' + (top - 9) + '" font-size="17" font-weight="900" font-style="italic" fill="' + c + '" text-anchor="middle" dominant-baseline="central">3</text>';
+      }
+      h += g.map((x, q) => '<g class="dsn" data-h="' + k + '" data-i="' + q + '">' + x + '</g>').join('');
+    });
+    h += '<line class="dshead" x1="0" x2="0" y1="14" y2="228" stroke="#1d9b50" stroke-width="5" stroke-linecap="round" opacity="0"/>';
+    return { html: h, H, X };
+  }
+  function dsPaint(svg, E) { const S = dsScore(E); svg.setAttribute('viewBox', '0 0 ' + DS_W + ' ' + S.H); svg.innerHTML = S.html; return S; }
+
+  // ---- Sonidos: cada ritmo con el color de su instrumento ----
+  function dsHit(ctx, out, f, hand, t, vol) {
+    const pan = hand ? 0.45 : -0.45, tone = (fr, d, type, g, to) => { const o = rcTone(ctx, out, fr, t, d, type, g * vol, pan); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d * 0.8); };
+    const noise = (d, g, type, fr, q) => rcNoise(ctx, out, t, d, g * vol, type, fr, pan, q);
+    const s = DS_F[f].s;
+    if (s === 'clave') { tone(2450, 0.07, 'sine', 0.5); tone(1250, 0.05, 'sine', 0.2); }
+    else if (s === 'cascara') { noise(0.035, 0.9, 'bandpass', 3800, 2); tone(1650, 0.045, 'square', 0.1); }
+    else if (s === 'campana') { tone(562, 0.16, 'square', 0.13); tone(845, 0.13, 'square', 0.11); }
+    else if (s === 'conga') { tone(250, 0.2, 'sine', 0.75, 185); noise(0.02, 0.4, 'lowpass', 1800); }
+    else if (s === 'llamador') { tone(330, 0.13, 'sine', 0.7, 270); noise(0.02, 0.4, 'lowpass', 2500); }
+    else if (s === 'guacharaca') noise(0.06, 0.7, 'highpass', 4200);
+    else if (s === 'bajo') { tone(98, 0.32, 'triangle', 0.9); tone(196, 0.2, 'sine', 0.25); }
+    else if (hand) { tone(980, 0.06, 'sine', 0.5); noise(0.02, 0.5, 'bandpass', 2200); }
+    else { tone(190, 0.17, 'sine', 0.85, 105); noise(0.02, 0.35, 'lowpass', 1200); }
+  }
+
+  // ---- Menú ----
+  const dsAcc = () => SONGS.find(s => s.id === sgGet('disocAcc')) || null;
+  const dsBest = id => uGet('disocB_' + id);
+  const dsMastered = () => DS_ALL.filter(e => dsBest(e.id) >= DS_OK).length;
+  // Velocidad de la canción más parecida a la del ejercicio, salvo que se haya escogido otra
+  function dsSpeed(song, E) {
+    const k = song.id + '|' + E.id;
+    return dsSel.sp[k] || song.sp.reduce((a, b) => Math.abs(Math.log(b * song.bpm / E.bpm)) < Math.abs(Math.log(a * song.bpm / E.bpm)) ? b : a);
+  }
+  function dsMenu() {
+    dsStop();
+    el('dsMenu').classList.remove('hidden');
+    ['dsPlayArea', 'dsEnd', 'dsPause'].forEach(id => el(id).classList.add('hidden'));
+    dsMenuPaint();
+  }
+  function dsMenuPaint() {
+    const E = dsExercise(), song = dsAcc();
+    el('dsTabs').innerHTML = [...DS_CATS.map(c => c.n), '🎛️ Libre'].map((n, i) => '<button data-c="' + i + '" class="' + (i === dsSel.cat ? 'on' : '') + '">' + n + '</button>').join('');
+    el('dsExs').classList.toggle('hidden', E.free);
+    el('dsFree').classList.toggle('hidden', !E.free);
+    if (!E.free) el('dsExs').innerHTML = DS_CATS[dsSel.cat].ex.map(([id, n]) => '<button data-e="' + id + '" class="' + (id === dsSel.ex ? 'on ' : '') + (dsBest(id) >= DS_OK ? 'ok' : '') + '">' + n + '</button>').join('');
+    else [['dsFL', 'L'], ['dsFR', 'R']].forEach(([id, k]) => { el(id).innerHTML = Object.entries(DS_F).map(([f, d]) => '<option value="' + f + '">' + d.n + '</option>').join(''); el(id).value = dsSel[k]; });
+    dsPaint(el('dsPre'), E);
+    el('dsAcc').innerHTML = sgOptions('<option value="">⏱️ Solo metrónomo</option>');
+    el('dsAcc').value = song ? song.id : '';
+    const bpm = dsSel.bpm[E.id] || E.bpm;
+    el('dsBpmSeg').classList.toggle('hidden', !!song);
+    el('dsBpm').value = bpm; el('dsBpmTxt').textContent = bpm;
+    el('dsSpeed').classList.toggle('hidden', !song || song.sp.length < 2);
+    if (song) {
+      const cur = dsSpeed(song, E);
+      el('dsSpeed').innerHTML = '<span>Velocidad</span>' + song.sp.map((m, i) => '<button data-m="' + m + '" class="' + (m === cur ? 'on' : '') + '">' + (i ? '🐇 ' : '🐢 ') + Math.round(song.bpm * m) + '</button>').join('');
+    }
+    el('dsClick').classList.toggle('hidden', !song);
+    [['dsClick', 'disocNoClick'], ['dsGuide', 'disocNoGuide'], ['dsSteps', 'disocNoSteps']].forEach(([id, k]) => el(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !sgGet(k))));
+    el('dsSwap').classList.toggle('hidden', E.free);
+    const b = dsBest(E.id);
+    el('dsRecord').textContent = (b ? '🏆 Tu mejor marca en este ejercicio: ' + b + ' % · ' : '') + '⭐ ' + dsMastered() + ' de ' + DS_ALL.length + ' ejercicios dominados (' + DS_OK + ' % o más)';
+  }
+
+  // ---- Reloj: g = tiempos del ejercicio desde el primer pulso, tal como se oyen ----
+  // Con canción manda el archivo de audio (d.off = diferencia suavizada con el reloj de sonido); con metrónomo, el reloj de sonido
+  const dsG = (d, ct) => d.song ? sgBeat(d.song, ct + d.off) * d.m : (ct - d.lag - d.t0) / d.spb;
+  const dsAt = (d, g) => d.song ? sgSec(d.song, g / d.m) - d.off - d.lag : d.t0 + g * d.spb; // cuándo programar un sonido
+  function dsClock() {
+    const d = ds, p = d.player;
+    // Retardo de la salida de sonido (parlante, audífonos): el navegador solo lo sabe cuando ya está sonando
+    const lt = Math.min(0.3, d.ctx.outputLatency || d.lag);
+    d.lag += (lt - d.lag) * 0.1;
+    if (p && !p.paused && !d.paused && p.currentTime > 0.05) {
+      const x = p.currentTime - d.ctx.currentTime;
+      d.off = Math.abs(x - d.off) > 0.12 ? x : d.off + (x - d.off) * 0.08;
+    }
+  }
+  function dsPlayerSync() {
+    const d = ds;
+    if (!d || !d.player || d.paused) return;
+    clearTimeout(d.pTimer);
+    const st = d.ctx.currentTime + d.off;
+    if (d.player.paused) {
+      if (st < 0) { d.pTimer = setTimeout(dsPlayerSync, -st * 1000); return; }
+      d.player.currentTime = st; d.player.play().catch(() => { });
+    }
+  }
+  function dsStop() {
+    if (!ds) return;
+    clearInterval(ds.iv);
+    if (ds.player) { clearTimeout(ds.pTimer); ds.player.pause(); ds.player.removeAttribute('src'); }
+    try { ds.ctx.close(); } catch (e) { }
+    ds = null;
+    el('dsPause').classList.add('hidden');
+  }
+  function dsStart(listen) {
+    dsStop();
+    audio.ensure(); audio.setMuted(true);
+    const E = dsExercise(), song = dsAcc(), m = song ? dsSpeed(song, E) : 1;
+    const spb = song ? 60 / song.bpm / m : 60 / (dsSel.bpm[E.id] || E.bpm);
+    const ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), out = ctx.createGain();
+    out.gain.value = Math.max(0.2, el('volFx').value / 100); out.connect(ctx.destination);
+    // Compases enteros dentro de los 40 segundos
+    const room = song ? sgBeat(song, song.dur - 1.2) * m : 40 / spb;
+    const total = listen ? Math.min(E.len * Math.max(2, Math.round(16 / E.len)), Math.floor(room / 4) * 4) : Math.floor(room / 4) * 4;
+    const steps = !listen && !sgGet('disocNoSteps');
+    // Primero la mano con menos notas, luego la otra, luego las dos
+    const hits = E.v.map(ns => ns.filter(n => !n.rest).length), first = hits[1] < hits[0] ? 1 : 0;
+    const ph = steps ? Math.min(Math.max(E.len, total >= 48 ? 8 : 4), Math.floor(total / 12) * 4 || 4) : 0;
+    const phases = steps ? [{ a: 0, b: ph, h: [first] }, { a: ph, b: ph * 2, h: [1 - first] }, { a: ph * 2, b: total, h: [0, 1] }] : [{ a: 0, b: total, h: [0, 1] }];
+    const ev = [];
+    for (let c = 0; c * E.len < total; c++) E.v.forEach((ns, h) => ns.forEach((n, i) => {
+      const g = c * E.len + n.t;
+      if (!n.rest && g < total - 0.01 && phases.some(p => p.h.includes(h) && g >= p.a - 1e-6 && g < p.b - 1e-6)) ev.push({ g, h, i, c, st: 0 });
+    }));
+    ev.sort((a, b) => a.g - b.g);
+    // Margen para acertar: menor cuando las notas van muy pegadas
+    const win = E.v.map(ns => { const t = ns.filter(n => !n.rest).map(n => n.t); const gap = Math.min(...t.map((x, i) => (i + 1 < t.length ? t[i + 1] : t[0] + E.len) - x)); return Math.min(0.14, gap * spb * 0.45); });
+    const lag = Math.min(0.3, ctx.outputLatency || ctx.baseLatency || 0);
+    ds = { E, song, m, spb, ctx, out, total, phases, ev, win, lag, listen: !!listen, guide: listen || !sgGet('disocNoGuide'), click: !song || !sgGet('disocNoClick'), paused: false,
+      cal: sgGet('disocCal') / 1000, raw: [], extra: [0, 0], cyc: -1, phase: null, q: 0, qc: -4, last: -1 };
+    ds.t0 = ctx.currentTime + 0.35 + 4 * spb;
+    if (song) {
+      ds.off = song.offset - ds.t0;
+      const P = ds.player = new Audio(song.file);
+      P.addEventListener('error', () => { if (ds && ds.player === P) el('dsName').innerHTML = '⚠️ No encuentro <b>' + song.file + '</b>: abre la app desde su carpeta.'; });
+      dsPlayerSync();
+    }
+    if (!listen) track('disocPlays');
+    ['dsMenu', 'dsEnd'].forEach(id => el(id).classList.add('hidden'));
+    el('dsPlayArea').classList.remove('hidden');
+    el('dsName').innerHTML = '<b>' + (listen ? '👂 ' : '') + (E.free ? dsName(E.f[0]) + ' + ' + dsName(E.f[1]) : E.n) + '</b> · ' + (song ? '🎵 ' + song.title : '⏱️ Metrónomo') + ' · ' + Math.round(60 / spb) + ' pulsos/min';
+    const S = dsPaint(el('dsScore'), E);
+    ds.X = S.X; ds.head = el('dsScore').querySelector('.dshead');
+    ds.els = [[], []]; el('dsScore').querySelectorAll('.dsn').forEach(g => { ds.els[g.dataset.h][g.dataset.i] = g; });
+    ds.cnt = [...el('dsScore').querySelectorAll('.dscnt')];
+    ['dsPadL', 'dsPadR'].forEach((id, h) => { el(id).querySelector('b').textContent = (h ? 'DERECHA' : 'IZQUIERDA') + ' · ' + dsName(E.f[h]); });
+    const me = ds, loop = () => { if (ds !== me) return; if (!me.paused) dsFrame(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    ds.iv = setInterval(dsSched, 50);
+  }
+  // Sonidos un poco por adelantado y con su propio reloj, para que salgan exactos aunque la pantalla se demore
+  function dsSched() {
+    const d = ds;
+    if (!d || d.paused) return;
+    dsClock();
+    const ct = d.ctx.currentTime, ahead = ct + 0.2;
+    for (; d.qc < d.total && dsAt(d, d.qc) < ahead; d.qc++) {
+      const t = dsAt(d, d.qc);
+      if (t > ct - 0.03 && (d.qc < 0 || d.click)) rcTone(d.ctx, d.out, d.qc % 4 ? 1150 : 1650, Math.max(ct, t), 0.06, 'square', 0.16);
+    }
+    for (; d.q < d.ev.length && dsAt(d, d.ev[d.q].g) < ahead; d.q++) {
+      const e = d.ev[d.q], t = dsAt(d, e.g);
+      if (d.guide && t > ct - 0.03) dsHit(d.ctx, d.out, d.E.f[e.h], e.h, Math.max(ct, t), d.listen ? 0.8 : 0.4);
+    }
+  }
+  function dsFrame() {
+    dsSched();
+    const d = ds, g = dsG(d, d.ctx.currentTime), len = d.E.len;
+    // Aviso de fase
+    const ph = d.phases.find(p => g < p.b - 0.25) || d.phases[d.phases.length - 1];
+    {
+      const cnt = g < 0 ? Math.max(1, Math.ceil(-g)) : 0, txt = d.listen ? '👂 Escucha y mira las dos manos' : ph.h.length === 2 ? '🙌 ¡Las dos manos!' : ph.h[0] ? '🫱 Solo la DERECHA' : '🫲 Solo la IZQUIERDA';
+      const full = cnt && cnt <= 4 ? txt + ' · ' + (5 - cnt) : txt;
+      if (el('dsPhase').textContent !== full) el('dsPhase').textContent = full;
+      if (ph !== d.phase) {
+        d.phase = ph;
+        [0, 1].forEach(h => { const on = ph.h.includes(h); el(h ? 'dsPadR' : 'dsPadL').classList.toggle('off', !on); d.els[h].forEach(x => x.classList.toggle('off', !on)); });
+      }
+    }
+    // Vuelta nueva: se limpian las marcas (menos la de quien ya se adelantó en la primera nota)
+    const cyc = Math.max(0, Math.min(Math.floor(g / len), Math.ceil(d.total / len) - 1));
+    if (cyc !== d.cyc) { d.cyc = cyc; d.els.flat().forEach(x => x.classList.remove('hit', 'miss')); d.ev.forEach(e => { if (e.c === cyc && e.st > 0) d.els[e.h][e.i].classList.add('hit'); }); }
+    d.ev.forEach(e => {
+      if (e.st || e.g > g) return;
+      if (d.listen) { e.st = 1; if (e.c === cyc) d.els[e.h][e.i].classList.add('hit'); dsPress(e.h); }
+      else if ((g - e.g) * d.spb > d.win[e.h] + Math.max(0, d.cal) + 0.03) { e.st = -1; if (e.c === cyc) d.els[e.h][e.i].classList.add('miss'); }
+    });
+    const x = d.X(g < 0 ? 0 : Math.min(g - cyc * len, len));
+    d.head.setAttribute('x1', x.toFixed(1)); d.head.setAttribute('x2', x.toFixed(1)); d.head.setAttribute('opacity', g < 0 ? '.35' : '.85');
+    const beat = g < 0 ? -1 : Math.floor(g) % len;
+    if (beat !== d.last) { d.last = beat; d.cnt.forEach((c, i) => c.classList.toggle('on', i === beat)); }
+    el('dsProg').style.width = Math.max(0, Math.min(100, g / d.total * 100)).toFixed(1) + '%';
+    if (g > d.total + 0.5 / d.spb * 0.6) d.listen ? dsMenu() : dsEnd();
+  }
+  function dsPress(h) {
+    const p = el(h ? 'dsPadR' : 'dsPadL');
+    p.classList.add('down'); clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove('down'), 90);
+  }
+  function dsSay(h, t) { const f = el(h ? 'dsPadR' : 'dsPadL').querySelector('.dsfb'); f.textContent = t; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+  function dsTap(h, stamp) {
+    const d = ds;
+    if (!d || d.paused || d.listen) return;
+    dsPress(h);
+    dsHit(d.ctx, d.out, d.E.f[h], h, d.ctx.currentTime, 0.9);
+    // El toque ocurrió un instante antes de que llegara aquí
+    const late = Math.max(0, Math.min(0.1, (performance.now() - stamp) / 1000)) || 0, g = dsG(d, d.ctx.currentTime - late);
+    if (g < -0.5) return;
+    let best = null, bd = 9;
+    d.ev.forEach(e => { if (e.h !== h || e.st > 0) return; const x = (g - e.g) * d.spb; if (Math.abs(x - d.cal) < Math.abs(bd - d.cal)) { bd = x; best = e; } });
+    const err = bd - d.cal;
+    if (!best || Math.abs(err) > d.win[h]) {
+      if (d.ev.some(e => e.h === h && Math.abs(g - e.g) < 1.01)) { d.extra[h]++; dsSay(h, 'Fuera de tiempo'); }
+      return;
+    }
+    best.st = Math.abs(err) <= Math.min(0.06, d.win[h] * 0.6) ? 2 : 1;
+    if (best.c === d.cyc) { d.els[h][best.i].classList.remove('miss'); d.els[h][best.i].classList.add('hit'); }
+    dsSay(h, best.st === 2 ? '✨ ¡Perfecto!' : err < 0 ? '👍 Un poco antes' : '👍 Un poco después');
+    // Cada equipo tarda distinto entre el toque y el sonido: se ajusta solo con los toques acertados
+    d.raw.push(bd); if (d.raw.length > 16) d.raw.shift();
+    if (d.raw.length >= 8) { const md = [...d.raw].sort((a, b) => a - b)[d.raw.length >> 1]; d.cal = Math.max(-0.03, Math.min(0.12, d.cal + (md - d.cal) * 0.1)); }
+  }
+  function dsEnd() {
+    const d = ds, E = d.E;
+    const pct = [0, 1].map(h => { const n = d.ev.filter(e => e.h === h); return Math.max(0, Math.round(100 * n.reduce((a, e) => a + (e.st === 2 ? 1 : e.st === 1 ? 0.75 : 0), 0) / (n.length + d.extra[h] * 0.5))); });
+    const all = Math.round((pct[0] + pct[1]) / 2), prev = dsBest(E.id), stars = all >= 85 ? 3 : all >= 65 ? 2 : all >= 40 ? 1 : 0;
+    if (d.raw.length >= 12) sgSet('disocCal', Math.round(d.cal * 1000));
+    dsStop();
+    track('disoc'); addPoints(5 + Math.round(all / 10));
+    if (all > prev) uSet('disocB_' + E.id, all);
+    el('dsPlayArea').classList.add('hidden');
+    el('dsEnd').classList.remove('hidden');
+    el('dsEndT').textContent = all >= DS_OK ? '🎉 ¡Lo dominas!' : all >= 50 ? '💪 ¡Vas muy bien!' : '🥁 ¡A seguir practicando!';
+    el('dsStars').innerHTML = [1, 2, 3].map(i => '<span class="' + (i <= stars ? 'on' : '') + '">⭐</span>').join('');
+    el('dsRes').innerHTML = [0, 1].map(h => '<span>' + (h ? '🫱 Derecha' : '🫲 Izquierda') + '</span><i><i style="width:' + pct[h] + '%;background:' + DS_COL[h] + '"></i></i><span>' + pct[h] + ' %</span>').join('');
+    const weak = Math.abs(pct[0] - pct[1]) >= 15 ? (pct[0] < pct[1] ? 'izquierda' : 'derecha') : '';
+    el('dsEndInfo').textContent = (all > prev && prev ? '🏆 ¡Nueva marca! Antes: ' + prev + ' %. ' : '') + (weak ? 'La mano ' + weak + ' necesita más práctica.' : all < 50 ? 'Prueba más lento o usa «👂 Escuchar primero».' : '');
+    el('dsNext').classList.toggle('hidden', E.free || DS_ALL[DS_ALL.length - 1].id === E.id);
+    if (all >= DS_OK) { audio.fanfare(); fx.confetti(90, true); }
+  }
+  function dsPause() {
+    if (!ds || ds.paused) return;
+    ds.paused = true; ds.ctx.suspend(); if (ds.player) { clearTimeout(ds.pTimer); ds.player.pause(); }
+    el('dsPause').classList.remove('hidden');
+  }
+  function dsResume() {
+    if (!ds || !ds.paused) return;
+    const d = ds, go = () => d.ctx.resume().then(() => { if (ds !== d) return; d.paused = false; dsPlayerSync(); });
+    el('dsPause').classList.add('hidden');
+    // Con la canción ya empezada, primero arranca el audio y luego los demás sonidos
+    if (d.player && d.player.currentTime > 0) d.player.play().then(go, go); else go();
+  }
+  el('dsTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dsSel.cat = +b.dataset.c; if (DS_CATS[dsSel.cat]) dsSel.ex = DS_CATS[dsSel.cat].ex[0][0]; dsMenuPaint(); });
+  el('dsExs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dsSel.ex = b.dataset.e; dsMenuPaint(); } });
+  el('dsFL').addEventListener('change', () => { dsSel.L = el('dsFL').value; dsMenuPaint(); });
+  el('dsFR').addEventListener('change', () => { dsSel.R = el('dsFR').value; dsMenuPaint(); });
+  el('dsAcc').addEventListener('change', () => { sgSet('disocAcc', el('dsAcc').value); dsMenuPaint(); });
+  el('dsBpm').addEventListener('input', () => { dsSel.bpm[dsExercise().id] = +el('dsBpm').value; el('dsBpmTxt').textContent = el('dsBpm').value; });
+  el('dsSpeed').addEventListener('click', e => { const b = e.target.closest('button'), s = dsAcc(); if (b && s) { dsSel.sp[s.id + '|' + dsExercise().id] = +b.dataset.m; dsMenuPaint(); } });
+  [['dsClick', 'disocNoClick'], ['dsGuide', 'disocNoGuide'], ['dsSteps', 'disocNoSteps']].forEach(([id, k]) => el(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sgSet(k, b.dataset.v === '1' ? 0 : 1); dsMenuPaint(); } }));
+  el('dsSwap').addEventListener('click', e => { if (e.target.closest('button')) { dsSel.swap = !dsSel.swap; dsMenuPaint(); } });
+  el('dsListen').addEventListener('click', () => dsStart(true));
+  ['dsPlay', 'dsAgain'].forEach(id => el(id).addEventListener('click', () => dsStart(false)));
+  el('dsRestart').addEventListener('click', () => dsStart(ds && ds.listen));
+  el('dsNext').addEventListener('click', () => { const e = DS_ALL[DS_ALL.findIndex(x => x.id === dsSel.ex) + 1]; dsSel.ex = e.id; dsSel.cat = e.ci; dsMenu(); });
+  ['dsToMenu', 'dsEndMenu', 'dsStopBtn'].forEach(id => el(id).addEventListener('click', dsMenu));
+  el('dsPauseBtn').addEventListener('click', dsPause);
+  el('dsResume').addEventListener('click', dsResume);
+  ['dsPadL', 'dsPadR'].forEach((id, h) => { el(id).addEventListener('pointerdown', e => { e.preventDefault(); dsTap(h, e.timeStamp); }); el(id).addEventListener('contextmenu', e => e.preventDefault()); });
+  const DS_KEYS = { KeyA: 0, KeyS: 0, KeyD: 0, KeyF: 0, KeyJ: 1, KeyK: 1, KeyL: 1, Semicolon: 1 };
+  document.addEventListener('keydown', e => {
+    if (mode !== 'disoc' || !ds) return;
+    if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { e.preventDefault(); ds.paused ? dsResume() : dsPause(); return; }
+    if (e.code in DS_KEYS && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); dsTap(DS_KEYS[e.code], e.timeStamp); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'disoc') dsPause(); });
 
   // ---------- Soroban: Sorobanes cayendo ----------
   let sc = null;
@@ -7212,7 +7658,7 @@
   // Cada demo es un guion async sobre un escenario pequeño (280×170) con una mano 👆 que toca y un texto abajo.
   // Se detiene sola cuando su menú se oculta (al empezar a jugar) y vuelve a empezar cuando el menú aparece.
   const DW = 280, DH = 170, DSTOP = { demoStop: true };
-  const DEMO_PANEL = { grid: 'sMenu', puzzle: 'pzMenu', key: 'kMenu', fit: 'fMenu', ritmo: 'rcMenu', fall: 'scMenu', memory: 'mmMenu', msoroban: 'msMenu',
+  const DEMO_PANEL = { grid: 'sMenu', puzzle: 'pzMenu', key: 'kMenu', fit: 'fMenu', ritmo: 'rcMenu', disoc: 'dsMenu', fall: 'scMenu', memory: 'mmMenu', msoroban: 'msMenu',
     marathon: 'arcMenu', thunder: 'arcMenu', faster: 'arcMenu', balance: 'duMenu', tbattle: 'duMenu', sbattle: 'duMenu', bbattle: 'duMenu',
     lazos: 'lzMenu', nudos: 'ndMenu', mapache: 'mpMenu', bombas: 'bbMenu', flecha: 'flMenu', cuchillos: 'kvMenu', color: 'dcMenu' };
   let demoCur = null;
@@ -7445,6 +7891,32 @@
       }
       await D.wait(700);
       D.say('Cuando la nota llega a la línea roja, ¡haz ese gesto!');
+      await D.wait(1500);
+    },
+    disoc: async D => {
+      D.bg('concert');
+      const X = b => 48 + 54 * b, rows = [[DS_COL[1], 50, 1 / 3, '🫱'], [DS_COL[0], 105, 1, '🫲']], hits = [];
+      rows.forEach(([c, y, d, h]) => {
+        D.add(h, 20, y, '', {}).style.fontSize = '24px';
+        for (let b = 0; b < 3.99; b += d) { const n = D.add('', X(b), y, 'gddot'); n.style.background = c; hits.push({ b, n }); }
+      });
+      const head = D.add('', X(0), 78, 'gdrline');
+      D.say('Derecha: 3 toques por tiempo. Izquierda: 1 toque por tiempo');
+      await D.wait(1200);
+      for (let r = 0; r < 2; r++) {
+        D.put(head, { x: X(0) });
+        hits.forEach(o => o.n.classList.remove('hit'));
+        D.mv(head, { x: X(4) }, 4800, 'linear');
+        let t = 0;
+        for (const o of [...hits].sort((a, b) => a.b - b.b)) {
+          const at = o.b * 1200;
+          if (at - t > 5) { await D.wait(at - t); t = at; }
+          o.n.classList.add('hit');
+          if (Number.isInteger(o.b)) D.say('Las dos manos se juntan en cada tiempo: ' + '<b>' + (o.b + 1) + '</b>');
+        }
+        await D.wait(4800 - t);
+      }
+      D.say('Toca cada tambor cuando la línea pase por su nota');
       await D.wait(1500);
     },
     fall: async D => {
@@ -8526,7 +8998,8 @@
         { m: 'cuchillos', i: '🔪', n: 'Cuchillos a la diana', d: 'Clava todos sin que choquen', st: () => '🏆 ' + uGet('cuchillosBest') + ' niveles · ' + uStat('cuchillosPlays') + ' partidas' },
         { m: 'color', i: '🎨', n: 'Dale al color', d: 'Dispara solo al color que se indica', st: () => '🏆 ' + uGet('colorBest') + ' puntos · ' + uStat('colorPlays') + ' partidas' }] },
       { group: '🎵 Coordinación', items: [
-        { m: 'ritmo', i: '🥁', n: 'Ritmo corporal', d: 'Sonidos con el cuerpo al ritmo de la música', st: () => '🏆 Nivel ' + uGet('ritmoBest') + ' · ' + uStat('ritmo') + ' canciones' }] }]
+        { m: 'ritmo', i: '🥁', n: 'Ritmo corporal', d: 'Sonidos con el cuerpo al ritmo de la música', st: () => '🏆 Nivel ' + uGet('ritmoBest') + ' · ' + uStat('ritmo') + ' canciones' },
+        { m: 'disoc', i: '🥢', n: 'Disociación rítmica', d: 'Cada mano toca un ritmo distinto', st: () => '⭐ ' + dsMastered() + ' de ' + DS_ALL.length + ' dominados · ' + uStat('disocPlays') + ' partidas' }] }]
   };
   let curSec = 'soroban', newAvatar = AVATARS[0];
 
@@ -8655,7 +9128,7 @@
 
   function renderSections() {
     el('hello').textContent = '¡Hola, ' + cur.name + '! ' + cur.avatar;
-    const done = ['practice', 'test', 'quiz', 'mental', 'msoroban', 'fall', 'memory', 'marathon', 'thunder', 'faster', 'grid', 'fit', 'hole', 'key', 'puzzle', 'lazos', 'nudos', 'mapache', 'bombas', 'flecha', 'cuchillos', 'color', 'ritmo'].reduce((a, key) => a + uStat(key), 0);
+    const done = ['practice', 'test', 'quiz', 'mental', 'msoroban', 'fall', 'memory', 'marathon', 'thunder', 'faster', 'grid', 'fit', 'hole', 'key', 'puzzle', 'lazos', 'nudos', 'mapache', 'bombas', 'flecha', 'cuchillos', 'color', 'ritmo', 'disoc'].reduce((a, key) => a + uStat(key), 0);
     el('uStats').innerHTML = '<span>⭐ ' + score + ' puntos</span><span>🏆 Récord ' + best + '</span><span>✔ ' + done + ' logros</span><span>❌ ' + totalErrors + ' errores</span>';
     // Seguir jugando: las últimas actividades abiertas
     const all = ['soroban', 'cog'].flatMap(sec => ACTS[sec].flatMap(g => g.items.map(a => ({ ...a, sec, cat: g.group || '🧮 Soroban' }))));
@@ -8789,7 +9262,7 @@
     { id: 'vis', n: '👁️ Visualización', acts: [['fit', '🧩 Fichas y agujeros'], ['key', '🔑 Llaves'], ['puzzle', '🖼️ Rompecabezas'], ['nudos', '🪢 Nudos']] },
     { id: 'aten', n: '🎯 Atención', acts: [['lazos', '🐦 Lazos']] },
     { id: 'wait', n: '⏳ Atención con espera', acts: [['mapache', '🦝 Espera al mapache'], ['bombas', '💣 Espera a la bomba'], ['flecha', '🏹 Única flecha'], ['cuchillos', '🔪 Cuchillos a la diana'], ['color', '🎨 Dale al color']] },
-    { id: 'coord', n: '🎵 Coordinación', acts: [['ritmo', '🥁 Ritmo corporal']] }];
+    { id: 'coord', n: '🎵 Coordinación', acts: [['ritmo', '🥁 Ritmo corporal'], ['disoc', '🥢 Disociación rítmica']] }];
   const PG_METRICS = { a: ['Logros', 'logros'], p: ['Partidas', 'partidas'], pts: ['Puntos', 'puntos'], err: ['Errores', 'errores'] };
   const PG_PERIODS = { d: ['Días', 14], w: ['Semanas', 12], m: ['Meses', 12], y: ['Años', 5] };
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
