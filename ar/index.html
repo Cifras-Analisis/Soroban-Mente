@@ -769,7 +769,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
   <h2>🧠 MENTAL SOROBAN</h2>
   <div class="panel set-panel">
     <ul class="mental-rules">
-      <li>Las cuentas son <b>invisibles</b>: imagina el soroban y muévelas con los gestos de siempre.</li>
+      <li>Al empezar ves el soroban un momento; luego las cuentas se vuelven <b>invisibles</b>: imagínalas y muévelas con los gestos de siempre.</li>
       <li>Los lugares donde <b>puede</b> haber una cuenta están sombreados: 2 arriba y 5 abajo. Abajo solo hay 4 cuentas, así que <b>siempre queda un lugar vacío</b>. Detén el dedo donde creas que hay cuenta y empuja.</li>
       <li>Al moverla, su lugar <b>brilla</b> y el brillo va hasta donde queda. Empujar donde <b>no hay cuenta</b> también es un error.</li>
       <li>Si un movimiento no va, la primera vez en ese número verás <b>despacio</b> qué pasó y cómo se hace; si vuelves a fallar ahí, solo se deshace.</li>
@@ -4771,7 +4771,7 @@ function onbFinish(){
 // Cada ejercicio bien hecho infla un balon con la bomba; a los 5 explota. Cada error le hace un corte; con 5 se desinfla.
 // var y no const: paintSoroban() lo consulta y puede correr antes de que se ejecute este modulo.
 var MENTAL={on:false};
-const MENTAL_KEY='321',MENTAL_PEEK=3000,MENTAL_PEEKS=2,MENTAL_PER_BALL=5,MENTAL_MAX_CUTS=5,MENTAL_NEXT_MS=2600;
+const MENTAL_KEY='321',MENTAL_PEEK=3000,MENTAL_PEEKS=2,MENTAL_PER_BALL=5,MENTAL_MAX_CUTS=5,MENTAL_NEXT_MS=2600,MENTAL_INTRO=2000;
 const MENTAL_LOSE_SONG='assets/music/ivan_luzan-game-over-160612.mp3';
 const MENTAL_FORMS=[['D','Simple'],['SF','SF'],['BF','BF'],['BFSF','Mixed']];
 const MENTAL_STEP={D:'directo',SF:'amigo pequeño',BF:'amigo grande',BFSF:'amigo grande con amigo pequeño'};
@@ -4786,9 +4786,9 @@ const mentalOptEls=[];
 let mentalHov=[];
 
 function mentalOn(){return!!(MENTAL&&MENTAL.on)}
-function mentalShown(){const M=MENTAL;return!!(M.teacher||M.peek||M.done||M.reveal)}
+function mentalShown(){const M=MENTAL;return!!(M.teacher||M.peek||M.done||M.reveal||M.intro)}
 function mentalHidden(){return mentalOn()&&!mentalShown()}
-function mentalLocked(){return mentalOn()&&!!(MENTAL.busy||MENTAL.done)}
+function mentalLocked(){return mentalOn()&&!!(MENTAL.busy||MENTAL.done||MENTAL.intro)}
 function mentalBoardCls(){return mentalOn()?(mentalShown()?'':' invis')+(MENTAL.slow?' slow':''):''}
 function mentalCfgOf(){return user&&user.mental?user.mental.cfg:MENTAL_DEFAULT}
 function mentalSig(c){return c.d+'|'+c.f.join('')+'|'+c.n+'|'+c.s}
@@ -4863,7 +4863,7 @@ function mentalChain(c){
 function startMental(){
   const c=mentalCfgOf();
   MENTAL={on:true,cfg:{d:c.d,f:c.f.slice(),n:c.n,s:c.s,c:c.c},teacher:false,bal:0,k:0,cuts:0,s:.01,ballName:'',ballHTML:'',
-    acc:0,runSince:0,tok:{},terms:[],ti:0,result:0,busy:false,done:false,reveal:false,peek:false,slow:false,
+    acc:0,runSince:0,tok:{},terms:[],ti:0,result:0,busy:false,done:false,reveal:false,peek:false,slow:false,intro:false,
     peekLeft:MENTAL_PEEKS,shown:new Set(),good:null,allowed:null,hadError:false,peekT:0,nextT:0,clock:0};
   document.getElementById('side').classList.add('on');
   document.getElementById('retoEnd').className='';
@@ -4900,9 +4900,25 @@ function mentalNewEx(){
   M.peekLeft=MENTAL_PEEKS;M.shown=new Set();
   clearTimeout(M.peekT);clearTimeout(M.nextT);
   cols.forEach(k=>k.el.classList.remove('mbad','mgood'));
-  if(!M.runSince)M.runSince=Date.now();
+  // El tiempo no corre mientras se muestra como empieza el soroban
+  if(M.runSince){M.acc+=Date.now()-M.runSince;M.runSince=0}
   mentalLoadTerm(true);
-  mentalSay(M.ti===0?'Pon el '+M.terms[0].b+' en el soroban (las cuentas no se ven).':'El '+M.terms[0].b+' ya está puesto: sigue con '+mentalTermText(M.terms[1])+'.');
+  mentalIntro(M.ti===0?'Pon el '+M.terms[0].b+' en el soroban (las cuentas no se ven).':'El '+M.terms[0].b+' ya está puesto: sigue con '+mentalTermText(M.terms[1])+'.');
+}
+
+// Al empezar se ve el soroban como arranca (en 0 o con el primer numero); solo despues se esconden las cuentas y se juega
+function mentalIntro(text){
+  const M=MENTAL,tok=M.tok={},end=()=>{
+    if(!mentalOn()||MENTAL!==M||M.tok!==tok)return;
+    M.intro=false;
+    if(!M.runSince)M.runSince=Date.now();
+    mentalVis();mentalSay(text);
+  };
+  if(M.teacher){end();return}
+  M.intro=true;M.peek=false;clearTimeout(M.peekT);
+  mentalVis();
+  mentalSay('👀 Así empieza el soroban: en '+String(getValue()).padStart(COLS,'0')+'. Ahora se esconden las cuentas…');
+  setTimeout(end,MENTAL_INTRO);
 }
 
 // Numero de la cadena que toca: estados validos (como en los ejercicios) y ultimo estado bueno para deshacer
@@ -4916,10 +4932,10 @@ function mentalLoadTerm(reset){
 
 function mentalRestart(){
   const M=MENTAL;
-  if(M.busy||M.done)return;
+  if(mentalLocked())return;
   M.tok={};M.ti=M.cfg.s?1:0;
   mentalLoadTerm(true);
-  mentalSay('Empiezas otra vez el mismo ejercicio.');
+  mentalIntro('Empiezas otra vez el mismo ejercicio.');
 }
 
 function mentalSkip(){
@@ -4936,7 +4952,7 @@ function mentalVis(){
   const M=MENTAL;
   board.className='shape-'+currentSkin().shape+mentalBoardCls();
   document.getElementById('hintFront').innerHTML=M.peekLeft>0?'👁 Ver 3 s · '+M.peekLeft+'<small>puño · clic · P</small>':'👁 Sin pistas<small>máximo '+MENTAL_PEEKS+' por ejercicio</small>';
-  if(M.peekLeft<=0||M.teacher||M.busy||M.done)hintCard.classList.add('off');else hintCard.classList.remove('off');
+  if(M.peekLeft<=0||M.teacher||mentalLocked())hintCard.classList.add('off');else hintCard.classList.remove('off');
   if(!mentalHidden())mentalHover([]);
 }
 
@@ -5124,7 +5140,7 @@ function mentalSolved(){
 // ----- Pista y clave de la profe -----
 function mentalPeek(){
   const M=MENTAL;
-  if(!mentalOn()||M.busy||M.done||M.teacher||M.peek||M.peekLeft<=0)return;
+  if(!mentalOn()||mentalLocked()||M.teacher||M.peek||M.peekLeft<=0)return;
   M.peek=true;M.peekLeft--;
   sfx.flip();mentalVis();
   clearTimeout(M.peekT);
