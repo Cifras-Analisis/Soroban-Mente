@@ -551,6 +551,27 @@
   .dsstars { font-size: 2.6rem; line-height: 1.1; }
   .dsstars span { filter: grayscale(1); opacity: .3; }
   .dsstars span.on { filter: none; opacity: 1; }
+  /* Volumen de la canción: en el menú y mientras se juega */
+  .sgvolw { display: inline-flex; align-items: center; gap: 6px; font-weight: bold; }
+  .sgvolw input { width: 120px; accent-color: #FFC300; cursor: pointer; }
+  @media (max-width: 600px) { #rcMenu .rclv { flex-wrap: wrap; justify-content: center; } #rcMenu .fseg { border-radius: 24px; max-width: 100%; box-sizing: border-box; } }
+  .sgrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+  .sgrow .sgvolw input { width: 90px; }
+  .rcmid { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .rcmid .sgvolw { color: #fff; font-size: .85rem; }
+  body.th .rcmid .sgvolw { color: var(--ink); }
+  /* Mini tutorial de cada figura */
+  #dsTut { width: min(100%, 780px); }
+  #dsTut h2 { font-size: 1.6rem; margin: 0; }
+  .dstutx { margin: 4px 0 8px; font-size: 1.1rem; line-height: 1.35; color: #fff; }
+  body.th .dstutx, body.th .dstsay { color: var(--ink); }
+  .dstsay { margin: 8px 0; font-size: 1.05rem; font-weight: bold; color: #fff; }
+  #dsTutPad { width: min(100%, 330px); height: 112px; margin: 0 auto; }
+  #dsTutPad .dshand { font-size: 1.9rem; }
+  .dstb.hit rect { stroke: #FFC300; stroke-width: 5; }
+  .dstdots { min-height: 22px; display: flex; gap: 7px; justify-content: center; align-items: center; margin: 8px 0 4px; }
+  .dstdots i { width: 15px; height: 15px; border-radius: 50%; background: rgba(255,255,255,.2); box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+  .dstdots i.on { background: #4dff88; }
   .rcgest { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 8px; }
   .rcgest span { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px 10px 3px 3px; font-size: .82rem; font-weight: bold; }
   .rcgest span.off { opacity: .35; }
@@ -2245,7 +2266,7 @@
       </ol>
       <div class="rcgest" id="rcGest"></div>
       <div class="seg fseg"><span>Nivel</span><div class="rclv" id="rcLevels"></div></div>
-      <div class="seg fseg" id="rcGuide"><span>Sonido guía de los gestos</span><button data-v="1">🔊 Sí</button><button data-v="0">🔇 No</button></div>
+      <div class="sgrow"><div class="seg fseg" id="rcGuide"><span>Sonido guía</span><button data-v="1">🔊 Sí</button><button data-v="0">🔇 No</button></div><div class="seg fseg sgvolw"><span>🔉 Música</span><input type="range" class="sgvol" min="0" max="100" step="5" aria-label="Volumen de la música"></div></div>
       <div class="seg fseg"><span>🎵 Canción</span><select class="sgsel" id="rcPick" aria-label="Canción"></select></div>
       <div class="rec" id="rcRecord"></div>
       <button class="next" id="rcPlay">▶ Empezar canción</button>
@@ -2262,7 +2283,7 @@
       </div>
     </div>
     <div class="pzone rcplay hidden" id="rcPlayArea">
-      <div class="rctop"><button class="pausebtn" id="rcPauseBtn" title="Pausar">⏸</button><div class="rcsong" id="rcSongName"></div><button class="pausebtn" id="rcStopBtn" title="Salir">✖</button></div>
+      <div class="rctop"><button class="pausebtn" id="rcPauseBtn" title="Pausar">⏸</button><div class="rcmid"><div class="rcsong" id="rcSongName"></div><label class="sgvolw">🔉 <input type="range" class="sgvol" min="0" max="100" step="5" aria-label="Volumen de la música"></label></div><button class="pausebtn" id="rcStopBtn" title="Salir">✖</button></div>
       <div class="rcprog"><i id="rcProg"></i></div>
       <div class="rcnow" id="rcNow"></div>
       <svg class="rcstaff" id="rcStaff"></svg>
@@ -2289,6 +2310,7 @@
         <div class="seg fseg"><span>🎵 Con</span><select class="sgsel" id="dsAcc" aria-label="Metrónomo o canción"></select></div>
         <div class="seg fseg" id="dsBpmSeg"><span>Velocidad</span><input type="range" id="dsBpm" min="40" max="160" step="5" aria-label="Velocidad en pulsos por minuto"><b id="dsBpmTxt"></b></div>
         <div class="seg fseg" id="dsSpeed"></div>
+        <div class="seg fseg sgvolw" id="dsVolSeg"><span>🔉 Música</span><input type="range" class="sgvol" min="0" max="100" step="5" aria-label="Volumen de la música"></div>
       </div>
       <div class="dsrow">
         <div class="seg fseg" id="dsClick"><span>Metrónomo</span><button data-v="1">Sí</button><button data-v="0">No</button></div>
@@ -2297,7 +2319,17 @@
         <div class="seg fseg" id="dsSwap"><button>🔄 Cambiar de mano</button></div>
       </div>
       <div class="rec" id="dsRecord"></div>
-      <div class="sbtns"><button class="next sbtn2" id="dsListen">👂 Escuchar primero</button><button class="next" id="dsPlay">▶ Empezar</button></div>
+      <div class="sbtns"><button class="next sbtn2" id="dsLearn">📖 Tutorial</button><button class="next sbtn2" id="dsListen">👂 Escuchar primero</button><button class="next" id="dsPlay">▶ Empezar</button></div>
+    </div>
+    <div class="spanel hidden" id="dsTut">
+      <h2 id="dsTutT"></h2>
+      <div class="dsintro" id="dsTutN"></div>
+      <p class="dstutx" id="dsTutTxt"></p>
+      <svg class="dsscore" id="dsTutScore"></svg>
+      <div class="dstsay" id="dsTutSay"></div>
+      <button class="dspad" id="dsTutPad"><span class="dsfb"></span><span class="dshand"></span><b></b><kbd></kbd></button>
+      <div class="dstdots" id="dsTutDots"></div>
+      <div class="sbtns"><button class="next sbtn2" id="dsTutMenu">🏠 Menú</button><button class="next sbtn2" id="dsTutHear">👂 Oírla otra vez</button><button class="next sbtn2" id="dsTutSkip">Ya la conozco ⏭</button><button class="next" id="dsTutGo"></button></div>
     </div>
     <div class="spanel pause hidden" id="dsPause">
       <h2>⏸ Pausa</h2>
@@ -2308,7 +2340,7 @@
       </div>
     </div>
     <div class="pzone dsplay hidden" id="dsPlayArea">
-      <div class="rctop"><button class="pausebtn" id="dsPauseBtn" title="Pausar">⏸</button><div class="rcsong" id="dsName"></div><button class="pausebtn" id="dsStopBtn" title="Salir">✖</button></div>
+      <div class="rctop"><button class="pausebtn" id="dsPauseBtn" title="Pausar">⏸</button><div class="rcmid"><div class="rcsong" id="dsName"></div><label class="sgvolw" id="dsVolW">🔉 <input type="range" class="sgvol" min="0" max="100" step="5" aria-label="Volumen de la música"></label></div><button class="pausebtn" id="dsStopBtn" title="Salir">✖</button></div>
       <div class="rcprog"><i id="dsProg"></i></div>
       <div class="dsphase" id="dsPhase"></div>
       <svg class="dsscore" id="dsScore"></svg>
@@ -6457,6 +6489,20 @@
   }
   // Preferencias de los juegos de música: las del perfil, o en memoria si juega el invitado
   const sgMem = {}, sgGet = k => cur ? uGet(k) : (sgMem[k] || 0), sgSet = (k, v) => { sgMem[k] = v; uSet(k, v); };
+  // Volumen de la canción (0-100, por perfil). Curva cuadrada: así el cambio se oye parejo
+  const sgVol = () => sgGet('cancionVol') ? sgGet('cancionVol') - 1 : 50;
+  function sgVolApply(d) {
+    if (!d || !d.player) return;
+    const g = (sgVol() / 100) ** 2, p = d.player;
+    p.volume = g;
+    // En iPhone y iPad el volumen del reproductor no se puede cambiar: se pasa por el mezclador de sonido
+    if (Math.abs(p.volume - g) > 0.01 && location.protocol.startsWith('http')) {
+      if (!d.mus) { d.mus = d.ctx.createGain(); d.ctx.createMediaElementSource(p).connect(d.mus); d.mus.connect(d.ctx.destination); }
+      d.mus.gain.value = g;
+    }
+  }
+  function sgVolSync() { document.querySelectorAll('.sgvol').forEach(i => { i.value = sgVol(); }); }
+  document.querySelectorAll('.sgvol').forEach(i => i.addEventListener('input', () => { sgSet('cancionVol', +i.value + 1); sgVolSync(); sgVolApply(rc); sgVolApply(ds); }));
   // Lista desplegable de canciones, por estilo
   function sgOptions(first) {
     return first + [...new Set(SONGS.map(s => s.style))].map(st => '<optgroup label="' + st + '">' +
@@ -6687,6 +6733,7 @@
     const lv = RC_LV[rcLevel];
     el('rcGest').innerHTML = Object.entries(RC_G).map(([k, g]) => '<span class="' + (lv.g.includes(k) ? '' : 'off') + '"><i style="background:' + g.c + '">' + rcIcon(k) + '</i>' + g.n +
       (g.hold ? ' <small>(se sostiene)</small>' : '') + '</span>').join('');
+    sgVolSync();
     el('rcPick').innerHTML = sgOptions('<option value="">🎲 Sorpresa (una distinta cada vez)</option>');
     el('rcPick').value = SONGS.some(s => s.id === sgGet('ritmoSong')) ? sgGet('ritmoSong') : '';
     const best = uGet('ritmoBest');
@@ -6773,7 +6820,7 @@
     rc = { S, ctx, t0, out, dead: false, paused: false, guide: !sgGet('ritmoNoGuide'), gi: 0 };
     // El primer pulso de la canción coincide con el final de la cuenta 1-2-3-4
     rc.player = new Audio(S.song.file);
-    rc.player.volume = 1;
+    sgVolApply(rc);
     rc.player.addEventListener('error', () => { if (rc && rc.S === S) el('rcSongName').innerHTML = '⚠️ No encuentro <b>' + S.song.file + '</b>: abre la app desde su carpeta.'; });
     rcPlayerSync();
     track('ritmoPlays');
@@ -6979,48 +7026,52 @@
       h += '<line x1="' + X(b) + '" x2="' + X(b) + '" y1="' + (DS_Y[1] + 14) + '" y2="' + (DS_Y[0] - 56) + '" stroke="#e6dfcc" stroke-width="2" stroke-dasharray="3 5"/>' +
         '<text class="dscnt" data-b="' + b + '" x="' + X(b) + '" y="218" font-size="22" font-weight="900" fill="#8d8570" text-anchor="middle" dominant-baseline="central">' + (b % 4 + 1) + '</text>';
     }
-    E.v.forEach((ns, k) => {
-      const y = DS_Y[k], c = DS_COL[k], top = y - 42, ln = (x1, y1, x2, y2, w, cap) => '<line x1="' + x1.toFixed(1) + '" y1="' + y1 + '" x2="' + x2.toFixed(1) + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + w + '"' + (cap ? ' stroke-linecap="round"' : '') + '/>';
-      const g = ns.map(() => ''), sx = n => X(n.t) + 7;
-      ns.forEach((n, i) => {
-        const x = X(n.t), f = n.fig[0], dot = n.fig.endsWith('.') ? '<circle class="f" cx="' + (x + 16) + '" cy="' + (y - 6) + '" r="3.2" fill="' + c + '"/>' : '';
-        if (n.rest) {
-          g[i] = f === 'q' ? '<path d="M' + (x - 5) + ' ' + (y - 18) + 'l10 11l-8 8l9 10q-12 -6 -8 7" fill="none" stroke="' + c + '" stroke-width="3.6" stroke-linejoin="round"/>' + dot
-            : '<circle class="f" cx="' + (x - 4) + '" cy="' + (y - 9) + '" r="3.8" fill="' + c + '"/><path d="M' + (x - 4) + ' ' + (y - 7) + 'q6 3 11 -5l-7 23" fill="none" stroke="' + c + '" stroke-width="3"/>';
-          return;
-        }
-        const open = f === 'h' || f === 'w';
-        g[i] = '<ellipse class="' + (open ? '' : 'f') + '" cx="' + x + '" cy="' + y + '" rx="8.5" ry="6.4" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + (open ? '#fffdf6' : c) + '" stroke="' + c + '" stroke-width="' + (open ? 3 : 1) + '"/>' + dot +
-          (f === 'w' ? '' : ln(sx(n), y - 3, sx(n), top, 2.6));
-      });
-      // Barras: figuras cortas seguidas dentro del mismo tiempo; si queda sola, corchete
-      let i = 0;
-      while (i < ns.length) {
-        const n = ns[i];
-        if (n.rest || n.d >= 1 || n.fig === 'T') { i++; continue; }
-        const beat = Math.floor(n.t + 1e-6);
-        let j = i;
-        while (j + 1 < ns.length && !ns[j + 1].rest && ns[j + 1].d < 1 && ns[j + 1].fig !== 'T' && Math.floor(ns[j + 1].t + 1e-6) === beat) j++;
-        if (j === i) g[i] += '<path d="M' + sx(n) + ' ' + top + 'q3 11 11 16q4 6 0 14" fill="none" stroke="' + c + '" stroke-width="3"/>';
-        else for (let q = i; q < j; q++) {
-          g[q] += ln(sx(ns[q]) - 1, top + 2, sx(ns[q + 1]) + 1, top + 2, 6);
-          if (ns[q].fig === 's' && ns[q + 1].fig === 's') g[q] += ln(sx(ns[q]) - 1, top + 11, sx(ns[q + 1]) + 1, top + 11, 5);
-        }
-        for (let q = i; j > i && q <= j; q++) if (ns[q].fig === 's' && (q === i || ns[q - 1].fig !== 's') && (q === j || ns[q + 1].fig !== 's'))
-          g[q] += ln(sx(ns[q]) + (q === i ? -1 : -11), top + 11, sx(ns[q]) + (q === i ? 11 : 1), top + 11, 5);
-        if (n.fig === 't') h += '<text x="' + sx(ns[Math.min(j, i + 1)]) + '" y="' + (top - 9) + '" font-size="17" font-weight="900" font-style="italic" fill="' + c + '" text-anchor="middle" dominant-baseline="central">3</text>';
-        i = j + 1;
-      }
-      // Tresillo de negras: corchete con 3
-      const T = ns.filter(n => n.fig === 'T');
-      for (let q = 0; q + 2 < T.length; q += 3) {
-        const a = X(T[q].t) - 4, b = sx(T[q + 2]) + 3, m = (a + b) / 2;
-        h += '<path d="M' + a + ' ' + (top - 3) + 'v-7H' + (m - 11) + 'M' + (m + 11) + ' ' + (top - 10) + 'H' + b + 'v7" fill="none" stroke="' + c + '" stroke-width="2"/><text x="' + m + '" y="' + (top - 9) + '" font-size="17" font-weight="900" font-style="italic" fill="' + c + '" text-anchor="middle" dominant-baseline="central">3</text>';
-      }
-      h += g.map((x, q) => '<g class="dsn" data-h="' + k + '" data-i="' + q + '">' + x + '</g>').join('');
-    });
+    E.v.forEach((ns, k) => { h += dsNotes(ns, k, DS_Y[k], X); });
     h += '<line class="dshead" x1="0" x2="0" y1="14" y2="228" stroke="#1d9b50" stroke-width="5" stroke-linecap="round" opacity="0"/>';
     return { html: h, H, X };
+  }
+  // Las notas de una mano, con barras, corchetes y silencios
+  function dsNotes(ns, k, y, X) {
+    let h = '';
+    const c = DS_COL[k], top = y - 42, ln = (x1, y1, x2, y2, w, cap) => '<line x1="' + x1.toFixed(1) + '" y1="' + y1 + '" x2="' + x2.toFixed(1) + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + w + '"' + (cap ? ' stroke-linecap="round"' : '') + '/>';
+    const g = ns.map(() => ''), sx = n => X(n.t) + 7;
+    ns.forEach((n, i) => {
+      const x = X(n.t), f = n.fig[0], dot = n.fig.endsWith('.') ? '<circle class="f" cx="' + (x + 16) + '" cy="' + (y - 6) + '" r="3.2" fill="' + c + '"/>' : '';
+      if (n.rest) {
+        g[i] = f === 'q' ? '<path d="M' + (x - 5) + ' ' + (y - 18) + 'l10 11l-8 8l9 10q-12 -6 -8 7" fill="none" stroke="' + c + '" stroke-width="3.6" stroke-linejoin="round"/>' + dot
+          : '<circle class="f" cx="' + (x - 4) + '" cy="' + (y - 9) + '" r="3.8" fill="' + c + '"/><path d="M' + (x - 4) + ' ' + (y - 7) + 'q6 3 11 -5l-7 23" fill="none" stroke="' + c + '" stroke-width="3"/>';
+        return;
+      }
+      const open = f === 'h' || f === 'w';
+      g[i] = '<ellipse class="' + (open ? '' : 'f') + '" cx="' + x + '" cy="' + y + '" rx="8.5" ry="6.4" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + (open ? '#fffdf6' : c) + '" stroke="' + c + '" stroke-width="' + (open ? 3 : 1) + '"/>' + dot +
+        (f === 'w' ? '' : ln(sx(n), y - 3, sx(n), top, 2.6));
+    });
+    // Barras: figuras cortas seguidas dentro del mismo tiempo; si queda sola, corchete
+    let i = 0;
+    while (i < ns.length) {
+      const n = ns[i];
+      if (n.rest || n.d >= 1 || n.fig === 'T') { i++; continue; }
+      const beat = Math.floor(n.t + 1e-6);
+      let j = i;
+      while (j + 1 < ns.length && !ns[j + 1].rest && ns[j + 1].d < 1 && ns[j + 1].fig !== 'T' && Math.floor(ns[j + 1].t + 1e-6) === beat) j++;
+      if (j === i) g[i] += '<path d="M' + sx(n) + ' ' + top + 'q3 11 11 16q4 6 0 14" fill="none" stroke="' + c + '" stroke-width="3"/>';
+      else for (let q = i; q < j; q++) {
+        g[q] += ln(sx(ns[q]) - 1, top + 2, sx(ns[q + 1]) + 1, top + 2, 6);
+        if (ns[q].fig === 's' && ns[q + 1].fig === 's') g[q] += ln(sx(ns[q]) - 1, top + 11, sx(ns[q + 1]) + 1, top + 11, 5);
+      }
+      for (let q = i; j > i && q <= j; q++) if (ns[q].fig === 's' && (q === i || ns[q - 1].fig !== 's') && (q === j || ns[q + 1].fig !== 's'))
+        g[q] += ln(sx(ns[q]) + (q === i ? -1 : -11), top + 11, sx(ns[q]) + (q === i ? 11 : 1), top + 11, 5);
+      if (n.fig === 't') h += '<text x="' + sx(ns[Math.min(j, i + 1)]) + '" y="' + (top - 9) + '" font-size="17" font-weight="900" font-style="italic" fill="' + c + '" text-anchor="middle" dominant-baseline="central">3</text>';
+      i = j + 1;
+    }
+    // Tresillo de negras: corchete con 3
+    const T = ns.filter(n => n.fig === 'T');
+    for (let q = 0; q + 2 < T.length; q += 3) {
+      const a = X(T[q].t) - 4, b = sx(T[q + 2]) + 3, m = (a + b) / 2;
+      h += '<path d="M' + a + ' ' + (top - 3) + 'v-7H' + (m - 11) + 'M' + (m + 11) + ' ' + (top - 10) + 'H' + b + 'v7" fill="none" stroke="' + c + '" stroke-width="2"/><text x="' + m + '" y="' + (top - 9) + '" font-size="17" font-weight="900" font-style="italic" fill="' + c + '" text-anchor="middle" dominant-baseline="central">3</text>';
+    }
+    h += g.map((x, q) => '<g class="dsn" data-h="' + k + '" data-i="' + q + '">' + x + '</g>').join('');
+    return h;
   }
   function dsPaint(svg, E) { const S = dsScore(E); svg.setAttribute('viewBox', '0 0 ' + DS_W + ' ' + S.H); svg.innerHTML = S.html; return S; }
 
@@ -7039,6 +7090,175 @@
     else if (hand) { tone(980, 0.06, 'sine', 0.5); noise(0.02, 0.5, 'bandpass', 2200); }
     else { tone(190, 0.17, 'sine', 0.85, 105); noise(0.02, 0.35, 'lowpass', 1200); }
   }
+
+  // ---- Mini tutorial de cada figura: sale la primera vez que aparece en un ejercicio ----
+  // Pedido de la profesora (2026-12-24). [explicación, sílabas de cada nota o silencio (· = silencio)]
+  const DS_T = {
+    conteo: ['Una <b>negra</b> dura <b>1 tiempo</b>. Es un toque en cada número: 1, 2, 3, 4.', '1 2 3 4'],
+    redonda: ['La <b>redonda</b> dura <b>4 tiempos</b>. Toca en el 1 y espera, contando, hasta el próximo 1.', 'taaa-aaa-aaa-aaa'],
+    blancas: ['La <b>blanca</b> dura <b>2 tiempos</b>, como dos negras. Toca en el 1 y en el 3.', 'taa-aa taa-aa'],
+    dos4: ['La mano <b>espera en el 1</b> y toca en el 2; espera en el 3 y toca en el 4.', '· ta · ta'],
+    corcheas: ['En cada tiempo caben <b>2 corcheas</b> iguales. Di «ti-ti» en cada número.', 'ti ti ti ti ti ti ti ti'],
+    contra: ['En el <b>contratiempo</b> callas en el número y tocas <b>justo en la mitad</b>, entre un número y el otro.', '· ti · ti · ti · ti'],
+    tresillos: ['En cada tiempo caben <b>3 notas</b> iguales. Di «tre-si-llo» en cada número.', 'tre si llo tre si llo tre si llo tre si llo'],
+    tresNegras: ['Son <b>3 notas iguales repartidas en 2 tiempos</b>. Di «tre-si-llo» despacio, sin apurarte en el 2.', 'tre si llo tre si llo'],
+    semis: ['En cada tiempo caben <b>4 semicorcheas</b>. Di «ti-ri-ti-ri» en cada número.', 'ti ri ti ri ti ri ti ri ti ri ti ri ti ri ti ri'],
+    galopa: ['Una <b>larga y dos cortas</b> en cada tiempo. Di «ti, ti-ri», como un caballo al galope.', 'ti ti ri ti ti ri ti ti ri ti ti ri'],
+    galopa2: ['<b>Dos cortas y una larga</b> en cada tiempo. Di «ti-ri, ti».', 'ti ri ti ti ri ti ti ri ti ti ri ti'],
+    saltillo: ['Una nota <b>larga y una cortica</b>, que da un saltico al número siguiente. Di «tim-ri».', 'tim ri tim ri tim ri tim ri'],
+    puntillo: ['El <b>puntillo</b> alarga la nota: dura tiempo y medio, y luego viene una corta. Di «taa-a, ti».', 'taa-a ti taa-a ti'],
+    sincopa: ['<b>Corta, larga, corta</b>. La larga empieza entre dos números. Di «ti-taa-ti».', 'ti taa ti ti taa ti'],
+    tres3: ['Son 3 toques: cuenta <b>1-2-3, 1-2-3, 1-2</b> rapidito y toca en cada «1».', '1-2-3 1-2-3 1-2'],
+    clave: ['La <b>clave</b> es el corazón de la salsa: <b>3 toques</b> en el primer compás y <b>2 toques</b> en el segundo.', 'pam pam pam · pam pam ·'],
+    cascara: ['Es lo que toca el <b>timbal</b> en los lados del tambor. Apréndelo en dos partes: primero un compás y luego el otro.', 'pam pa ca · pa · pa pam pam pa ca · pa'],
+    campana: ['La <b>campana</b> marca el 1 y el 3 con un toque largo, y el 2 y el 4 con dos cortos. Di «tan, ta-ca».', 'tan ta ca tan ta ca'],
+    tumbao: ['La <b>conga</b> da un golpe en el 2 y dos seguidos en el 4. Di «tas… tum-pa».', '· tas · tum pa'],
+    bajo: ['El <b>bajo</b> de la salsa no toca en el 1: entra <b>después del 2</b> y luego en el 4.', '· dum dum'],
+    llamador: ['El <b>llamador</b> de la cumbia toca siempre <b>entre los números</b>, nunca encima.', '· tum · tum · tum · tum'],
+    guacharaca: ['La <b>guacharaca</b> raspa una larga y dos cortas en cada tiempo. Di «chu, cu-chu».', 'chu cu chu chu cu chu chu cu chu chu cu chu']
+  };
+  let dt = null;
+  const dsSeen = f => !!sgGet('disocT_' + f);
+  // Figuras del ejercicio con su mano: primero el conteo, luego la que tenga menos notas
+  function dsFigs(E) {
+    const n = f => f === 'conteo' ? 0 : dsVoice(f).notes.filter(x => !x.rest).length;
+    return [...new Set(E.f)].sort((a, b) => n(a) - n(b)).map(f => ({ f, h: E.f.indexOf(f) }));
+  }
+  // Empezar: si el ejercicio trae figuras que no se han visto, primero su tutorial
+  function dsGo() {
+    const L = dsFigs(dsExercise()).filter(x => !dsSeen(x.f));
+    if (L.length) dsTut(L, true); else dsStart(false);
+  }
+  function dsTutScore(ns, h, len, syl) {
+    const step = (DS_W - DS_X0 - 26) / len, X = t => DS_X0 + 12 + t * step, H = 236, y = 76, c = DS_COL[h], x1 = X(len) - 16;
+    let s = '<rect width="' + DS_W + '" height="' + H + '" rx="16" fill="#fffdf6"/><line x1="' + (DS_X0 - 10) + '" x2="' + (DS_W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="#c9c2b0" stroke-width="2"/>' +
+      '<circle cx="42" cy="' + (y - 10) + '" r="24" fill="' + c + '"/><text x="42" y="' + (y - 9) + '" font-size="28" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">' + (h ? 'D' : 'I') + '</text>';
+    for (let b = 0; b <= len; b += 4) { const x = X(b) - 16; s += '<line x1="' + x + '" x2="' + x + '" y1="24" y2="172" stroke="#8d8570" stroke-width="' + (b && b < len ? 2 : 4) + '"/>'; }
+    for (let b = 0; b < len; b++) s += '<text class="dscnt" data-b="' + b + '" x="' + X(b) + '" y="204" font-size="24" font-weight="900" fill="#8d8570" text-anchor="middle" dominant-baseline="central">' + (b % 4 + 1) + '</text>';
+    s += dsNotes(ns, h, y, X);
+    // Bloques: el ancho es lo que dura cada nota; los silencios van con línea punteada
+    ns.forEach((n, i) => {
+      const x = X(n.t) - 12, w = Math.min(X(n.t + n.d) - 12, x1) - x - 4, t = syl[i];
+      s += '<g class="dstb' + (n.rest ? ' rest' : '') + '" data-i="' + i + '"><rect x="' + x.toFixed(1) + '" y="112" width="' + w.toFixed(1) + '" height="50" rx="10" fill="' + (n.rest ? 'none' : c) + '" stroke="' + c + '" stroke-width="2"' + (n.rest ? ' stroke-dasharray="4 5" opacity=".5"' : '') + '/>' +
+        '<text x="' + (x + w / 2).toFixed(1) + '" y="138" font-size="' + (n.rest ? 18 : w < 60 ? 19 : 24) + '" font-weight="900" fill="' + (n.rest ? c : '#fff') + '" text-anchor="middle" dominant-baseline="central">' + (n.rest ? (w > 70 ? 'espera' : '·') : t) + '</text></g>';
+    });
+    s += '<line class="dshead" x1="0" x2="0" y1="14" y2="224" stroke="#1d9b50" stroke-width="5" stroke-linecap="round" opacity="0"/>';
+    return { s, H, X };
+  }
+  // list: [{ f, h }] · play: al terminar empieza el ejercicio (si no, vuelve al menú)
+  function dsTut(list, play) {
+    dsStop();
+    audio.ensure(); audio.setMuted(true);
+    const ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), out = ctx.createGain();
+    out.gain.value = Math.max(0.2, el('volFx').value / 100); out.connect(ctx.destination);
+    dt = { list, play, k: 0, ctx, out, lag: Math.min(0.3, ctx.outputLatency || ctx.baseLatency || 0), cal: sgGet('disocCal') / 1000 };
+    ['dsMenu', 'dsEnd', 'dsPlayArea'].forEach(id => el(id).classList.add('hidden'));
+    el('dsTut').classList.remove('hidden');
+    dsTutShow();
+    dt.iv = setInterval(dsTutSched, 50);
+    const me = dt, loop = () => { if (dt !== me) return; dsTutFrame(); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  function dsTutStop() {
+    if (!dt) return;
+    clearInterval(dt.iv);
+    try { dt.ctx.close(); } catch (e) { }
+    dt = null;
+    el('dsTut').classList.add('hidden');
+  }
+  function dsTutShow() {
+    const d = dt, { f, h } = d.list[d.k], V = dsVoice(f), hits = V.notes.map((n, i) => ({ t: n.t, i, rest: n.rest })).filter(n => !n.rest);
+    const gap = Math.min(...hits.map((n, i) => (i + 1 < hits.length ? hits[i + 1].t : hits[0].t + V.len) - n.t));
+    d.f = f; d.h = h; d.len = V.len; d.hits = hits;
+    d.spb = 60 / Math.min(dsExercise().bpm, V.len > 4 ? 85 : 65);
+    d.win = Math.min(0.16, gap * d.spb * 0.45);
+    d.need = hits.length === 1 ? 3 : Math.max(4, Math.min(8, hits.length));
+    d.good = 0; d.done = new Set(); d.cyc = -1; d.last = -1; d.seen = -1; d.nb = 0; d.nh = 0;
+    d.t0 = d.ctx.currentTime + 0.5;
+    el('dsTutT').textContent = (dsSeen(f) ? '📖 ' : '✨ Figura nueva: ') + DS_F[f].n;
+    el('dsTutN').textContent = d.list.length > 1 ? 'Figura ' + (d.k + 1) + ' de ' + d.list.length : '';
+    el('dsTutTxt').innerHTML = DS_T[f][0];
+    const S = dsTutScore(V.notes, h, V.len, DS_T[f][1].split(' ')), svg = el('dsTutScore');
+    svg.setAttribute('viewBox', '0 0 ' + DS_W + ' ' + S.H); svg.innerHTML = S.s;
+    d.X = S.X; d.head = svg.querySelector('.dshead'); d.cnt = [...svg.querySelectorAll('.dscnt')];
+    d.els = V.notes.map((_, i) => [...svg.querySelectorAll('[data-i="' + i + '"]')]);
+    const p = el('dsTutPad');
+    p.classList.toggle('r', !!h);
+    p.querySelector('.dshand').textContent = h ? '🫱' : '🫲'; p.querySelector('b').textContent = h ? 'DERECHA' : 'IZQUIERDA'; p.querySelector('kbd').textContent = h ? 'J' : 'F';
+    dsTutPhase('ver');
+  }
+  function dsTutPhase(p) {
+    const d = dt, lastOne = d.k === d.list.length - 1;
+    d.p = p;
+    if (p === 'tocar') { d.good = 0; d.done.clear(); }
+    if (p === 'listo') sgSet('disocT_' + d.f, 1);
+    el('dsTutSay').textContent = p === 'ver' ? '👂 Mira y escucha. Repite las sílabas en voz alta.' : p === 'tocar' ? '🥁 Tócala tú cuando la línea pase por cada nota.' : '🎉 ¡Ya la tienes!';
+    el('dsTutPad').classList.toggle('off', p === 'ver');
+    el('dsTutGo').textContent = p === 'ver' ? '🥁 Ahora yo ▶' : !lastOne ? 'Siguiente figura ▶' : d.play ? '▶ Empezar el ejercicio' : '🏠 Volver al menú';
+    el('dsTutGo').classList.toggle('hidden', p === 'tocar');
+    el('dsTutSkip').classList.toggle('hidden', p === 'listo');
+    el('dsTutHear').classList.toggle('hidden', p === 'ver');
+    dsTutDots();
+  }
+  function dsTutDots() { el('dsTutDots').innerHTML = dt.p === 'ver' ? '' : Array.from({ length: dt.need }, (_, i) => '<i class="' + (i < dt.good ? 'on' : '') + '"></i>').join(''); }
+  // La figura actual quedó vista: sigue otra, el ejercicio o el menú
+  function dsTutNext() {
+    const d = dt;
+    sgSet('disocT_' + d.f, 1);
+    if (d.k < d.list.length - 1) { d.k++; dsTutShow(); }
+    else if (d.play) dsStart(false);
+    else dsMenu();
+  }
+  function dsTutSched() {
+    const d = dt;
+    if (!d || d.ctx.state !== 'running') return;
+    d.lag += (Math.min(0.3, d.ctx.outputLatency || d.lag) - d.lag) * 0.1;
+    const ct = d.ctx.currentTime, ahead = ct + 0.2, at = g => d.t0 + g * d.spb, quiet = d.p === 'listo';
+    for (; at(d.nb) < ahead; d.nb++) if (!quiet && at(d.nb) > ct - 0.03) rcTone(d.ctx, d.out, d.nb % 4 ? 1150 : 1650, Math.max(ct, at(d.nb)), 0.06, 'square', 0.13);
+    const G = j => Math.floor(j / d.hits.length) * d.len + d.hits[j % d.hits.length].t;
+    // Mientras toca el estudiante, la figura se oye bajita como guía
+    for (; at(G(d.nh)) < ahead; d.nh++) { const t = at(G(d.nh)); if (!quiet && t > ct - 0.03) dsHit(d.ctx, d.out, d.f, d.h, Math.max(ct, t), d.p === 'ver' ? 0.85 : 0.22); }
+  }
+  function dsTutFrame() {
+    dsTutSched();
+    const d = dt, g = (d.ctx.currentTime - d.lag - d.t0) / d.spb, cyc = Math.max(0, Math.floor(g / d.len)), q = Math.max(0, g - cyc * d.len);
+    if (cyc !== d.cyc) { d.cyc = cyc; d.seen = -1; d.els.forEach((e, i) => e.forEach(x => x.classList.toggle('hit', d.p === 'tocar' && d.done.has(cyc + ':' + i)))); }
+    if (d.p === 'ver' && g >= 0) d.hits.forEach((n, j) => {
+      if (j <= d.seen || n.t > q) return;
+      d.seen = j; d.els[n.i].forEach(x => x.classList.add('hit'));
+      const p = el('dsTutPad'); p.classList.add('down'); clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove('down'), 90);
+    });
+    const x = d.X(Math.min(q, d.len)).toFixed(1);
+    d.head.setAttribute('x1', x); d.head.setAttribute('x2', x); d.head.setAttribute('opacity', g < 0 ? '.35' : '.85');
+    const b = g < 0 ? -1 : Math.floor(q);
+    if (b !== d.last) { d.last = b; d.cnt.forEach((c, i) => c.classList.toggle('on', i === b)); }
+  }
+  function dsTutTap(h, stamp) {
+    const d = dt, p = el('dsTutPad'), say = t => { const f = p.querySelector('.dsfb'); f.textContent = t; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+    if (d.p !== 'tocar') return;
+    if (h !== d.h) { say('Con la ' + (d.h ? 'derecha' : 'izquierda')); return; }
+    p.classList.add('down'); clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove('down'), 90);
+    dsHit(d.ctx, d.out, d.f, d.h, d.ctx.currentTime, 0.9);
+    const late = Math.max(0, Math.min(0.1, (performance.now() - stamp) / 1000)) || 0, g = (d.ctx.currentTime - late - d.lag - d.t0) / d.spb - d.cal / d.spb;
+    let key = '', err = 9, bi = 0;
+    for (let c = Math.max(0, Math.floor(g / d.len) - 1), e = c + 3; c < e; c++) d.hits.forEach(n => {
+      const x = (g - c * d.len - n.t) * d.spb, k = c + ':' + n.i;
+      if (!d.done.has(k) && Math.abs(x) < Math.abs(err)) { err = x; key = k; bi = n.i; }
+    });
+    if (Math.abs(err) > d.win) { say(err < 0 ? 'Espera un poquito' : 'Un poco tarde'); return; }
+    d.done.add(key); d.good++;
+    if (+key.split(':')[0] === d.cyc) d.els[bi].forEach(x => x.classList.add('hit'));
+    say(Math.abs(err) <= Math.min(0.07, d.win * 0.6) ? '✨ ¡Eso!' : err < 0 ? '👍 Un poco antes' : '👍 Un poco después');
+    dsTutDots();
+    if (d.good >= d.need) { dsTutPhase('listo'); audio.setMuted(false); audio.point(); audio.setMuted(true); }
+  }
+  el('dsTutGo').addEventListener('click', () => { if (dt) dt.p === 'ver' ? dsTutPhase('tocar') : dsTutNext(); });
+  el('dsTutSkip').addEventListener('click', () => { if (dt) dsTutNext(); });
+  el('dsTutHear').addEventListener('click', () => { if (dt) dsTutPhase('ver'); });
+  el('dsTutMenu').addEventListener('click', dsMenu);
+  el('dsLearn').addEventListener('click', () => dsTut(dsFigs(dsExercise()), false));
+  el('dsTutPad').addEventListener('pointerdown', e => { e.preventDefault(); if (dt) dsTutTap(dt.h, e.timeStamp); });
+  el('dsTutPad').addEventListener('contextmenu', e => e.preventDefault());
 
   // ---- Menú ----
   const dsAcc = () => SONGS.find(s => s.id === sgGet('disocAcc')) || null;
@@ -7074,10 +7294,12 @@
       el('dsSpeed').innerHTML = '<span>Velocidad</span>' + song.sp.map((m, i) => '<button data-m="' + m + '" class="' + (m === cur ? 'on' : '') + '">' + (i ? '🐇 ' : '🐢 ') + Math.round(song.bpm * m) + '</button>').join('');
     }
     el('dsClick').classList.toggle('hidden', !song);
+    ['dsVolSeg', 'dsVolW'].forEach(id => el(id).classList.toggle('hidden', !song));
+    sgVolSync();
     [['dsClick', 'disocNoClick'], ['dsGuide', 'disocNoGuide'], ['dsSteps', 'disocNoSteps']].forEach(([id, k]) => el(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !sgGet(k))));
     el('dsSwap').classList.toggle('hidden', E.free);
     const b = dsBest(E.id);
-    el('dsRecord').textContent = (b ? '🏆 Tu mejor marca en este ejercicio: ' + b + ' % · ' : '') + '⭐ ' + dsMastered() + ' de ' + DS_ALL.length + ' ejercicios dominados (' + DS_OK + ' % o más)';
+    el('dsRecord').textContent = (b ? '🏆 Tu mejor marca en este ejercicio: ' + b + ' % · ' : '') + '⭐ ' + dsMastered() + ' de ' + DS_ALL.length + ' ejercicios dominados (' + DS_OK + ' % o más) · 📖 ' + Object.keys(DS_F).filter(dsSeen).length + ' de ' + Object.keys(DS_F).length + ' figuras aprendidas';
   }
 
   // ---- Reloj: g = tiempos del ejercicio desde el primer pulso, tal como se oyen ----
@@ -7105,6 +7327,7 @@
     }
   }
   function dsStop() {
+    dsTutStop();
     if (!ds) return;
     clearInterval(ds.iv);
     if (ds.player) { clearTimeout(ds.pTimer); ds.player.pause(); ds.player.removeAttribute('src'); }
@@ -7142,6 +7365,7 @@
     if (song) {
       ds.off = song.offset - ds.t0;
       const P = ds.player = new Audio(song.file);
+      sgVolApply(ds);
       P.addEventListener('error', () => { if (ds && ds.player === P) el('dsName').innerHTML = '⚠️ No encuentro <b>' + song.file + '</b>: abre la app desde su carpeta.'; });
       dsPlayerSync();
     }
@@ -7269,7 +7493,7 @@
   [['dsClick', 'disocNoClick'], ['dsGuide', 'disocNoGuide'], ['dsSteps', 'disocNoSteps']].forEach(([id, k]) => el(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sgSet(k, b.dataset.v === '1' ? 0 : 1); dsMenuPaint(); } }));
   el('dsSwap').addEventListener('click', e => { if (e.target.closest('button')) { dsSel.swap = !dsSel.swap; dsMenuPaint(); } });
   el('dsListen').addEventListener('click', () => dsStart(true));
-  ['dsPlay', 'dsAgain'].forEach(id => el(id).addEventListener('click', () => dsStart(false)));
+  ['dsPlay', 'dsAgain'].forEach(id => el(id).addEventListener('click', dsGo));
   el('dsRestart').addEventListener('click', () => dsStart(ds && ds.listen));
   el('dsNext').addEventListener('click', () => { const e = DS_ALL[DS_ALL.findIndex(x => x.id === dsSel.ex) + 1]; dsSel.ex = e.id; dsSel.cat = e.ci; dsMenu(); });
   ['dsToMenu', 'dsEndMenu', 'dsStopBtn'].forEach(id => el(id).addEventListener('click', dsMenu));
@@ -7278,11 +7502,16 @@
   ['dsPadL', 'dsPadR'].forEach((id, h) => { el(id).addEventListener('pointerdown', e => { e.preventDefault(); dsTap(h, e.timeStamp); }); el(id).addEventListener('contextmenu', e => e.preventDefault()); });
   const DS_KEYS = { KeyA: 0, KeyS: 0, KeyD: 0, KeyF: 0, KeyJ: 1, KeyK: 1, KeyL: 1, Semicolon: 1 };
   document.addEventListener('keydown', e => {
+    if (mode === 'disoc' && dt) {
+      if (e.key === 'Escape') { e.preventDefault(); dsMenu(); }
+      else if (e.code in DS_KEYS && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); dsTutTap(DS_KEYS[e.code], e.timeStamp); }
+      return;
+    }
     if (mode !== 'disoc' || !ds) return;
     if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { e.preventDefault(); ds.paused ? dsResume() : dsPause(); return; }
     if (e.code in DS_KEYS && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); dsTap(DS_KEYS[e.code], e.timeStamp); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'disoc') dsPause(); });
+  document.addEventListener('visibilitychange', () => { if (dt) document.hidden ? dt.ctx.suspend() : dt.ctx.resume(); else if (document.hidden && mode === 'disoc') dsPause(); });
 
   // ---------- Soroban: Sorobanes cayendo ----------
   let sc = null;
