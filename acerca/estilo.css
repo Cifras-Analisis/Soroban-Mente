@@ -1,0 +1,51 @@
+/* Página de Soroban y Mente: el azul noche de la app y las cuentas de colores del soroban. Todo se sirve desde esta carpeta. */
+@font-face { font-family: 'Chakra Petch'; src: url('chakra-petch-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('chakra-petch-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('chakra-petch-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --bg: #070c1d; --panel: #111a38; --ink: #eef3ff; --dim: #adbadd; --cyan: #2be4f0; --pink: #ff6bd6; --gold: #ffc53d; --line: #26335f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.09rem/1.55 'Chakra Petch', system-ui, sans-serif; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.04; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); } h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem); } h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
+p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+a { color: var(--cyan); text-underline-offset: .18em; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.w { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.saltar { position: absolute; left: -999px; } .saltar:focus { left: 10px; top: 10px; z-index: 9; background: var(--gold); color: #000; padding: 10px 14px; }
+.alto { padding: 20px 0 0; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 11px; } .alto svg { width: 32px; height: 32px; }
+
+/* Portada: el soroban para mover */
+.titular { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px clamp(28px, 5vw, 72px); align-items: end; padding-top: clamp(22px, 3vw, 40px); }
+.titular p { font-size: 1.14rem; color: var(--dim); }
+.reto { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; margin-top: clamp(20px, 2.6vw, 34px); }
+.reto .pide { font-size: 1.35rem; font-weight: 600; } .reto .pide b { font-size: 2.3rem; color: var(--gold); margin-left: .3em; font-variant-numeric: tabular-nums; vertical-align: -.06em; }
+.reto .dice { color: var(--dim); } .reto .dice.bien { color: #6cf0a3; font-weight: 600; }
+.reto div { display: flex; gap: 10px; }
+.reto button { min-height: 46px; padding: 8px 18px; border-radius: 10px; border: 1.5px solid #4b5c98; background: none; color: var(--ink); font-weight: 600; } .reto button:hover { border-color: var(--cyan); } .reto button.sigue { background: var(--gold); border-color: var(--gold); color: #221700; }
+.soroban { margin-top: 14px; padding: clamp(9px, 1.3vw, 18px); border-radius: 18px; background: linear-gradient(#c0803f, #8d5627); box-shadow: inset 0 2px 0 rgb(255 226 178 / .55), inset 0 -3px 0 rgb(60 30 8 / .5), 0 26px 50px -24px #000; }
+.soroban svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fbecd2; box-shadow: inset 0 3px 12px rgb(84 48 14 / .35); touch-action: manipulation; user-select: none; }
+.soroban .varilla { fill: #6b4120; } .soroban .barra { fill: #5a3417; } .soroban .punto { fill: #fff3dc; }
+.soroban .cuenta { cursor: pointer; transition: transform .16s cubic-bezier(.3, 1.3, .6, 1); } .soroban .cuenta:hover { filter: brightness(1.08); }
+.soroban .rod:focus-visible { outline: none; } .soroban .rod:focus-visible .foco { stroke: #1b4fd6; }
+.soroban .foco { fill: transparent; stroke: transparent; stroke-width: 4; }
+.soroban text { font: 700 26px 'Chakra Petch', sans-serif; fill: #6b4120; text-anchor: middle; } .soroban text.cero { opacity: .35; }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 26px; border-radius: 12px; background: var(--cyan); color: #03222b; font-weight: 700; text-decoration: none; } .boton:hover { background: #8df4fa; }
+.botones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; } .botones span { color: var(--dim); }
+section { padding: clamp(66px, 9vw, 122px) 0 0; }
+.marco { border: 1px solid var(--line); border-radius: 16px; background: #050a16; }
+.par { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 5vw, 72px); align-items: center; } .par.al { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.par p { margin-top: 16px; color: var(--dim); }
+.pasos { margin: 24px 0 0; padding: 0; list-style: none; } .pasos li { padding: 13px 0; border-top: 1px solid var(--line); color: var(--dim); } .pasos b { color: var(--ink); }
+.entrada { margin-top: 14px; color: var(--dim); font-size: 1.14rem; }
+.mente { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 26px; margin-top: 32px; } .mente > div { display: grid; gap: 26px; align-content: start; }
+figure { margin: 0; } figcaption { margin-top: 11px; color: var(--dim); } figcaption b { color: var(--ink); }
+.todas { margin: 36px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); } .todas div { border-top: 1px solid var(--line); padding: 16px 0 20px; } .todas dt { font-weight: 700; } .todas dd { margin: 3px 0 0; color: var(--dim); }
+.preguntas { margin-top: 26px; } details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); } summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 1.14rem; } details p { padding: 0 0 20px; color: var(--dim); }
+footer { margin-top: clamp(70px, 9vw, 120px); background: var(--panel); padding: 36px 0 54px; font-size: 1rem; } footer .w { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 5vw, 72px); } footer ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; } footer p + p { margin-top: 8px; }
+@media (max-width: 860px) { .titular, .par, .par.al, .mente, .todas, footer .w { grid-template-columns: minmax(0, 1fr); } .par.al > :last-child { order: -1; } .reto { grid-template-columns: minmax(0, 1fr) auto; } .reto .dice { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 620px) { .w { width: calc(100% - 32px); } .boton { width: 100%; } .reto { grid-template-columns: minmax(0, 1fr); gap: 8px; } .reto .dice { grid-row: auto; min-height: 3.1em; } .reto div button { flex: 1; padding-inline: 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .soroban .cuenta { transition: none; } }
