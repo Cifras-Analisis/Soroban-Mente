@@ -627,6 +627,21 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 .mental-rules{margin:0;padding-left:20px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ui-muted)}
 .mental-rules b{color:var(--ui-text)}
 #mnRec{min-height:1em}
+/* ---------- Abaco mental en los demas modos (modulo 25h) ---------- */
+#veilPeek{display:none;margin:8px auto 0}
+#game.veil #mentalMsg{display:block}
+#game.veil #veilPeek{display:block}
+#veilPeek.off{opacity:.45}
+#veilPeek.aim{background:var(--ui-accent);color:var(--ink)}
+#game.mode-comp #veilBtn,#game.mode-mental #veilBtn,#game.mode-tutorial #veilBtn,#game.onb #veilBtn{display:none}
+#game.veil.mode-free #exOp,#game.veil.mode-free #exStars,#game.veil.mode-free #howBtn,#game.veil.mode-free #hintCard{display:none!important}
+:is([data-layout=portrait],[data-layout=short]) #veilPeek{font-size:.5rem;padding:7px 6px;white-space:nowrap}
+[data-layout=portrait] #veilBtn{order:1}
+[data-layout=portrait] #game.veil #exercise{flex:2.2}
+[data-layout=portrait] #game.veil #hintCard{flex:.9;min-width:0}
+[data-layout=portrait] #game.veil #hintCard .front{font-size:.55rem}
+[data-layout=portrait] #game.veil #mentalMsg{min-height:5.4em}
+.veil-row{width:min(920px,100%);z-index:56;padding:10px 16px}
 [data-layout=portrait] #mentalSvg{max-width:110px}
 [data-layout=portrait] #game.mode-mental #exercise{flex:2.2}
 [data-layout=portrait] #game.mode-mental #hintCard{flex:.9;min-width:0}
@@ -695,6 +710,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
 <div id="practiceScreen" class="screen">
   <button id="practiceBack" class="back-btn">◀ Menú</button>
   <h2 class="title">Práctica libre</h2>
+  <div class="panel veil-row"><div class="opt-row"><span><b>🧠 Ábaco mental</b> · esconde las cuentas en ábaco libre, ejercicios, reto y carrera</span><div class="seg"><button id="veilP1" class="seg-btn">Sí</button><button id="veilP0" class="seg-btn on">No</button></div></div></div>
   <div class="mode-cards">
     <button id="freeBtn" class="mode-card"><i>🧮</i><b>Ábaco libre</b><span>Mueve las cuentas como quieras y mira el valor. Sin consignas.</span></button>
     <button id="drillBtn" class="mode-card"><i>🎯</i><b>Ejercicios</b><span>Ciclos con el método, las fórmulas y las cifras que elijas arriba. No cambia tu carrera; vale la mitad de puntos.</span></button>
@@ -805,6 +821,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
     <h3>JUEGO</h3>
     <div class="opt-row"><span>Mascota</span><div class="seg"><button id="setMascotOn" class="seg-btn">Sí</button><button id="setMascotOff" class="seg-btn">No</button></div></div>
     <div class="opt-row"><span>Guía de gestos</span><div class="seg"><button id="setGuideOn" class="seg-btn">Sí</button><button id="setGuideOff" class="seg-btn">No</button></div></div>
+    <div class="opt-row"><span>🧠 Ábaco mental (cuentas invisibles)</span><div class="seg"><button id="veilS1" class="seg-btn">Sí</button><button id="veilS0" class="seg-btn on">No</button></div></div>
     <h3>SENSIBILIDAD DE LOS GESTOS</h3>
     <div id="setSliders"></div>
     <div id="setHelp" class="help">Señala o toca un control para ver qué hace.</div>
@@ -860,6 +877,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
     <span id="pointsChip" class="tb-chip">⭐ 0</span>
     <button id="skinBtn" class="tb-btn" title="Cambiar estética">🎨</button>
     <button id="perfBtn" class="tb-btn"></button>
+    <button id="veilBtn" class="tb-btn" title="Ábaco mental: esconde las cuentas para imaginarlas">🧠 Mental</button>
     <div class="tb-gap"></div>
     <div id="compBar"><span id="compMe"></span><span id="compClock">0:00</span><span id="compThem"></span></div>
     <div id="methodBtns" class="tb-group"><span>Método</span></div>
@@ -886,6 +904,7 @@ html,body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
       <div id="exOp"></div>
       <div id="exStars"></div>
       <div id="mentalMsg"></div>
+      <button id="veilPeek" class="tb-btn" title="Ver las cuentas 3 segundos: puño sobre el botón, clic o V">👁 Ver 3 s</button>
       <button id="howBtn">▶ Cómo se hace</button>
       <div id="retoEnd"><button id="retoAgain" class="tb-btn">🔁 Otra vez</button><button id="retoNew" class="tb-btn">📝 Otro reto</button></div>
     </div>
@@ -1033,7 +1052,7 @@ const PLACE_H=EARTH_H/5,PLACE_PAD=(PLACE_H-BEAD_H)/2;
 function placeTop(type,j){return(type==='heaven'?(j?HEAVEN_H-PLACE_H:0):HEAVEN_H+BEAM_H+j*PLACE_H)+PLACE_PAD}
 // Altura de una cuenta en el tablero. low=1: abajo (la superior, junto a la viga; las inferiores, sin contar).
 function beadTop(type,idx,low){
-  if(mentalOn())return placeTop(type,type==='heaven'?low:idx+low);
+  if(mentalOn()||veilOn())return placeTop(type,type==='heaven'?low:idx+low);
   return(type==='heaven'?0:HEAVEN_H+BEAM_H+idx*SLOT)+(low?TRAVEL:0)+BEAD_PAD;
 }
 // ---------- Gestos ----------
@@ -1150,7 +1169,7 @@ function renderCol(c){
 }
 
 function getValue(){let v=0;for(let c=0;c<COLS;c++)v=v*10+state[c].heaven*5+state[c].earth;return v}
-function refreshValue(){valueDisplay.textContent='Valor: '+getValue()}
+function refreshValue(){valueDisplay.textContent='Valor: '+(veilOn()&&mentalHidden()?'?':getValue())}
 
 function setActiveCol(p){
   if(activeCol===p)return;
@@ -1453,10 +1472,10 @@ function decidePush(active,pos,bs,now){
 }
 
 function applyPush(fire,now){
-  if(mentalOn()){
-    // Mental Soroban: sin cambios mientras se muestra una correccion o el resultado; empujar una sombra sin cuenta es error
+  if(mentalOn()||veilOn()){
+    // Cuentas invisibles: sin cambios mientras se muestra una correccion o el resultado; empujar una sombra sin cuenta es error
     if(mentalLocked())return;
-    if(mentalHidden()&&fire.some(s=>!mentalReal(s))){colLastAction[fire[0].col]=now;mentalMiss(fire[0]);return}
+    if(mentalHidden()&&fire.some(s=>!mentalReal(s))){colLastAction[fire[0].col]=now;if(veilOn())veilMiss(fire[0]);else mentalMiss(fire[0]);return}
   }
   const col=fire[0].col,st=state[col],parts=[],before={heaven:st.heaven,earth:st.earth};
   for(const s of fire){
@@ -1470,7 +1489,7 @@ function applyPush(fire,now){
     }
   }
   renderCol(col);
-  if(mentalOn())mentalGlow(col,before,st);
+  if(mentalOn()||veilOn())mentalGlow(col,before,st);
   colLastAction[col]=now;
   refreshValue();
   flashCol(col);
@@ -1483,7 +1502,7 @@ function applyPush(fire,now){
 }
 
 function setTouchedBeads(els){
-  if(!els.length&&mentalOn())mentalHover([]);
+  if(!els.length&&(mentalOn()||veilOn()))mentalHover([]);
   if(els.length===touchedEls.length&&els.every((e,i)=>e===touchedEls[i]))return;
   touchedEls.forEach(e=>e.classList.remove('touched'));
   els.forEach(e=>e.classList.add('touched'));
@@ -1972,6 +1991,8 @@ async function enterGame(mode){
   // Sin avance previo, la carrera empieza con el tutorial de movimientos.
   else if(needsOnboarding())startOnboarding('career');
   else startCareer();
+  // La tarjeta ya tiene su contenido: el soroban se acomoda debajo sin quedar tapado (celular)
+  scaleSoroban();
   setGestureLabel('hold','Activando cámara...');
   if(!await startCameraStream())return;
   setGestureLabel('hold','Cargando detector de manos...');
@@ -1985,6 +2006,7 @@ function leaveGame(){
   EX.on=false;clearTimeout(exTimer);
   stopReto();
   mentalStop();
+  veilLeave();
   compStop();compClosePeer();
   onbStop();
   closeTutorial();closeFormulaPop(false);toggleSkinPop(false);
@@ -2024,22 +2046,26 @@ function palmPoint(lm){
 
 // Mientras haya puno se pausan los gestos sobre cuentas; sostenerlo sobre la pista la voltea una vez.
 function handleFist(lm,now){
-  if(!(EX.on||mentalOn())||!isFist(lm)){
-    if(fistSince||fistFired){fistSince=0;fistFired=false;hintCard.classList.remove('aim')}
+  // Con el abaco mental el puno tambien sirve sobre el boton para ver las cuentas 3 segundos
+  const peekBtn=document.getElementById('veilPeek'),clearAim=()=>{hintCard.classList.remove('aim');peekBtn.classList.remove('aim')};
+  if(!(EX.on||mentalOn()||veilOn())||!isFist(lm)){
+    if(fistSince||fistFired){fistSince=0;fistFired=false;clearAim()}
     return false;
   }
-  const p=palmPoint(lm),r=hintCard.getBoundingClientRect(),pad=16;
-  const over=p.x>=r.left-pad&&p.x<=r.right+pad&&p.y>=r.top-pad&&p.y<=r.bottom+pad;
+  const p=palmPoint(lm),pad=16;
+  const inside=el=>{const r=el.getBoundingClientRect();return r.width>0&&p.x>=r.left-pad&&p.x<=r.right+pad&&p.y>=r.top-pad&&p.y<=r.bottom+pad};
+  const over=veilOn()&&inside(peekBtn)?peekBtn:inside(hintCard)?hintCard:null;
   resetSlots();setActiveCol(null);setTouchedBeads([]);
   hideColIndicator();
   if(over){
-    hintCard.classList.add('aim');
+    if(!over.classList.contains('aim')){clearAim();fistSince=0;fistFired=false}
+    over.classList.add('aim');
     if(!fistSince)fistSince=now;
-    if(!fistFired&&now-fistSince>=FIST_DWELL){fistFired=true;holdBar.style.display='none';flipHint()}
+    if(!fistFired&&now-fistSince>=FIST_DWELL){fistFired=true;holdBar.style.display='none';if(over===peekBtn)veilPeek();else flipHint()}
     else if(!fistFired)showHold((now-fistSince)/FIST_DWELL);
     setGestureLabel('hold','Puño sobre la pista');
   }else{
-    hintCard.classList.remove('aim');fistSince=0;fistFired=false;holdBar.style.display='none';
+    clearAim();fistSince=0;fistFired=false;holdBar.style.display='none';
     setGestureLabel('idle','Lleva el puño a la pista para voltearla');
   }
   ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);
@@ -2228,6 +2254,7 @@ function showBigMsg(text){
 
 function renderCard(){
   if(mentalOn()){renderMental();return}
+  veilVis();
   if(RETO.on){renderRetoCard();return}
   document.getElementById('howBtn').style.display='';
   document.getElementById('exOp').className='';
@@ -2275,10 +2302,12 @@ function loadExercise(){
   renderCard();
   setHint(false);
   if(EX.mode==='career')saveCareer();
+  veilStep(true);
 }
 
 function checkExercise(){
   if(mentalOn()){mentalCheck();return}
+  if(veilOn()&&veilCheck())return;
   if(!EX.on||!EX.cur||EX.done)return;
   if(getValue()===EX.cur.result){exerciseDone();return}
   const bad=!isAllowed();
@@ -2444,6 +2473,7 @@ function onRetoCopy(){
 }
 
 function startReto(){
+  VEIL.id='';
   RETO.on=true;RETO.i=0;RETO.res=[];RETO.finished=false;
   EX.on=true;EX.seen=new Set();
   document.getElementById('side').classList.add('on');
@@ -2477,6 +2507,7 @@ function loadRetoStep(){
   EX.bad=false;EX.done=false;
   renderCard();
   setHint(false);
+  veilStep(RETO.s===1);
 }
 
 function retoStepDone(){
@@ -3331,10 +3362,10 @@ function sanitizeUser(u){
   u.career=u.career&&typeof u.career==='object'&&!Array.isArray(u.career)?u.career:{};
   for(const s in u.career){const p=u.career[s];if(!p||typeof p!=='object'||!Array.isArray(p.list))delete u.career[s]}
   u.hist=u.hist&&typeof u.hist==='object'&&!Array.isArray(u.hist)?u.hist:{};
-  // Mental Soroban: ajustes elegidos, mejor tiempo por ajustes y balones completos
+  // Mental Soroban: ajustes elegidos, mejor tiempo por ajustes y balones completos. hide: abaco mental en los demas modos
   const mn=u.mental&&typeof u.mental==='object'?u.mental:{},mc=mn.cfg||{},pick=(v,lo,hi,d)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:d;
   const forms=['D','SF','BF','BFSF'].filter(k=>Array.isArray(mc.f)&&mc.f.includes(k));
-  u.mental={cfg:{d:pick(mc.d,1,4,1),f:forms.length?forms:['D','SF'],n:pick(mc.n,1,5,2),s:pick(mc.s,0,1,0),c:pick(mc.c,0,1,0)},best:{},balls:pick(mn.balls,0,1e6,0)};
+  u.mental={cfg:{d:pick(mc.d,1,4,1),f:forms.length?forms:['D','SF'],n:pick(mc.n,1,5,2),s:pick(mc.s,0,1,0),c:pick(mc.c,0,1,0)},best:{},balls:pick(mn.balls,0,1e6,0),hide:pick(mn.hide,0,1,0)};
   if(mn.best&&typeof mn.best==='object')for(const k in mn.best){const v=mn.best[k];if(/^[1-4]\|(D|SF|BF|BFSF)+\|[1-5]\|[01]$/.test(k)&&Number.isFinite(v)&&v>0&&v<1e5)u.mental.best[k]=Math.round(v*10)/10}
   for(const k in u.hist){if(!(k==='D'||ALL_KEYS.includes(k))||!Array.isArray(u.hist[k]))delete u.hist[k];else u.hist[k]=u.hist[k].filter(s=>typeof s==='string'&&/^\d{1,5}[+-]\d{1,5}$/.test(s)).slice(-HIST_MAX)}
   return u;
@@ -3583,7 +3614,7 @@ function showMenu(){
   document.getElementById('menuUser').textContent=user.avatar+' '+user.name;
   document.getElementById('menuShowcase').innerHTML=miniSoroban(currentSkin(),[5,8,3]);
   document.getElementById('playBtn').textContent=careerLabel();
-  updatePointsUI();
+  updatePointsUI();renderVeilUI();
   showScreen('menu');
   renderMenuSkin();
   preloadHands();
@@ -3717,6 +3748,7 @@ function onKey(e){
   else if(key==='r')restartExercise();
   else if(key==='n')skipExercise();
   else if(key==='p')flipHint();
+  else if(key==='v')veilPeek();
 }
 // ---------- Modos de juego: carrera, practica con ejercicios y abaco libre ----------
 // Carrera: los ciclos por formula de siempre, con el progreso guardado en el usuario para seguir donde quedo.
@@ -3801,6 +3833,7 @@ function startFree(){
   document.getElementById('side').classList.remove('on');
   setValue(0);
   showBigMsg('Ábaco libre');
+  veilStep(true);
 }
 
 function careerLabel(){
@@ -4792,9 +4825,9 @@ let mentalHov=[];
 
 function mentalOn(){return!!(MENTAL&&MENTAL.on)}
 function mentalShown(){const M=MENTAL;return!!(M.teacher||M.peek||M.done||M.reveal||M.intro)}
-function mentalHidden(){return mentalOn()&&!mentalShown()}
-function mentalLocked(){return mentalOn()&&!!(MENTAL.busy||MENTAL.done||MENTAL.intro)}
-function mentalBoardCls(){return mentalOn()?(mentalShown()?'':' invis')+(MENTAL.slow?' slow':''):''}
+function mentalHidden(){return veilOn()?!veilShown():mentalOn()&&!mentalShown()}
+function mentalLocked(){return veilLocked()||(mentalOn()&&!!(MENTAL.busy||MENTAL.done||MENTAL.intro))}
+function mentalBoardCls(){return veilOn()||mentalOn()?(mentalHidden()?' invis':'')+((veilOn()?VEIL:MENTAL).slow?' slow':''):''}
 function mentalCfgOf(){return user&&user.mental?user.mental.cfg:MENTAL_DEFAULT}
 function mentalSig(c){return c.d+'|'+c.f.join('')+'|'+c.n+'|'+c.s}
 function mentalFmt(t){const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
@@ -5087,40 +5120,7 @@ async function mentalWrong(miss){
   M.shown.add(M.ti);
   M.busy=true;clearTimeout(M.peekT);M.peek=false;
   renderMental();
-  if(miss){
-    mentalSay('✖ Ahí no había ninguna cuenta. Mira dónde están…',true);
-    M.reveal=true;M.slow=true;mentalVis();
-    cols[miss.col].el.classList.add('mbad');
-    await mentalWait(2600);if(!alive())return;
-    cols[miss.col].el.classList.remove('mbad');
-  }else{
-    const bad=mentalSnap(),v=getValue(),moved=bad.map((s,c)=>s.heaven!==M.good[c].heaven||s.earth!==M.good[c].earth?c:-1).filter(c=>c>=0);
-    mentalSay('✖ Ese movimiento no va. Mira despacio qué pasó…',true);
-    mentalRestore(M.good);
-    await mentalWait(700);if(!alive())return;
-    M.reveal=true;mentalVis();
-    await mentalWait(900);if(!alive())return;
-    M.slow=true;mentalVis();
-    moved.forEach(c=>cols[c].el.classList.add('mbad'));
-    mentalRestore(bad);
-    mentalSay('Moviste las '+moved.map(c=>(COL_NAMES[COLS-1-c]||'').toLowerCase()).join(' y ')+' y quedó '+v+': '+(T.first?'para poner el '+T.b:'con '+mentalTermText(T))+' no va así.',true);
-    await mentalWait(3000);if(!alive())return;
-    moved.forEach(c=>cols[c].el.classList.remove('mbad'));
-  }
-  // Como se hace: vuelve al numero de antes y se muestran los pasos uno a uno
-  M.slow=true;mentalVis();
-  mentalSay('Así se hace '+mentalTermLabel(T)+':');
-  setValue(T.from);
-  await mentalWait(1400);if(!alive())return;
-  const steps=solve(T.from,T.b,T.op);
-  for(let i=0;i<steps.length;i++){
-    const sp=steps[i],c=COLS-1-sp.p,st=state[c],dd=st.heaven*5+st.earth+sp.delta/10**sp.p,h=dd>=5?1:0;
-    cols.forEach(k=>k.el.classList.remove('mgood'));cols[c].el.classList.add('mgood');
-    mentalSay('Paso '+(i+1)+' de '+steps.length+': '+(sp.delta>0?'+':MINUS)+Math.abs(sp.delta)+' en las '+(COL_NAMES[sp.p]||'').toLowerCase()+' ('+MENTAL_STEP[sp.type]+')');
-    if(h!==st.heaven){st.heaven=h;renderCol(c);refreshValue();await mentalWait(1300);if(!alive())return}
-    if(dd%5!==st.earth){st.earth=dd%5;renderCol(c);refreshValue();await mentalWait(1300);if(!alive())return}
-  }
-  cols.forEach(k=>k.el.classList.remove('mgood'));
+  if(!await mentalCorrect(M,T,miss,alive,mentalSay,mentalVis))return;
   if(!lost){mentalSay('Ahora tú: otra vez '+mentalTermLabel(T)+'.');await mentalWait(1600);if(!alive())return}
   // Se esconden y el soroban vuelve (invisible) al numero de antes
   M.reveal=false;mentalVis();
@@ -5128,6 +5128,46 @@ async function mentalWrong(miss){
   M.slow=false;M.busy=false;
   mentalLoadTerm(true);
   if(lost)mentalDeflate();
+}
+
+// Correccion animada, compartida con el abaco mental (25h): lo que hizo y luego los pasos correctos. M guarda reveal,
+// slow y good; T es la operacion {from,b,op,first}. Devuelve false si se cancelo (alive) antes de terminar.
+async function mentalCorrect(M,T,miss,alive,say,vis){
+  if(miss){
+    say('✖ Ahí no había ninguna cuenta. Mira dónde están…',true);
+    M.reveal=true;M.slow=true;vis();
+    cols[miss.col].el.classList.add('mbad');
+    await mentalWait(2600);if(!alive())return false;
+    cols[miss.col].el.classList.remove('mbad');
+  }else{
+    const bad=mentalSnap(),v=getValue(),moved=bad.map((s,c)=>s.heaven!==M.good[c].heaven||s.earth!==M.good[c].earth?c:-1).filter(c=>c>=0);
+    say('✖ Ese movimiento no va. Mira despacio qué pasó…',true);
+    mentalRestore(M.good);
+    await mentalWait(700);if(!alive())return false;
+    M.reveal=true;vis();
+    await mentalWait(900);if(!alive())return false;
+    M.slow=true;vis();
+    moved.forEach(c=>cols[c].el.classList.add('mbad'));
+    mentalRestore(bad);
+    say('Moviste las '+moved.map(c=>(COL_NAMES[COLS-1-c]||'').toLowerCase()).join(' y ')+' y quedó '+v+': '+(T.first?'para poner el '+T.b:'con '+mentalTermText(T))+' no va así.',true);
+    await mentalWait(3000);if(!alive())return false;
+    moved.forEach(c=>cols[c].el.classList.remove('mbad'));
+  }
+  // Como se hace: vuelve al numero de antes y se muestran los pasos uno a uno
+  M.slow=true;vis();
+  say('Así se hace '+mentalTermLabel(T)+':');
+  setValue(T.from);
+  await mentalWait(1400);if(!alive())return false;
+  const steps=solve(T.from,T.b,T.op);
+  for(let i=0;i<steps.length;i++){
+    const sp=steps[i],c=COLS-1-sp.p,st=state[c],dd=st.heaven*5+st.earth+sp.delta/10**sp.p,h=dd>=5?1:0;
+    cols.forEach(k=>k.el.classList.remove('mgood'));cols[c].el.classList.add('mgood');
+    say('Paso '+(i+1)+' de '+steps.length+': '+(sp.delta>0?'+':MINUS)+Math.abs(sp.delta)+' en las '+(COL_NAMES[sp.p]||'').toLowerCase()+' ('+MENTAL_STEP[sp.type]+')');
+    if(h!==st.heaven){st.heaven=h;renderCol(c);refreshValue();await mentalWait(1300);if(!alive())return false}
+    if(dd%5!==st.earth){st.earth=dd%5;renderCol(c);refreshValue();await mentalWait(1300);if(!alive())return false}
+  }
+  cols.forEach(k=>k.el.classList.remove('mgood'));
+  return true;
 }
 
 function mentalSolved(){
@@ -5322,6 +5362,154 @@ function mentalDeflate(){
     mentalNewEx();
   },3300);
 }
+// ---------- Abaco mental (cuentas invisibles en los demas modos) ----------
+// Pedido de la profesora (2026-12-31): poder usar el abaco mental en el AR, no solo en la actividad Mental Soroban (25g).
+// Es una opcion del usuario (user.mental.hide) para abaco libre, ejercicios, carrera y reto. Mismas reglas que 25g:
+// se ve como empieza el soroban y luego se esconde, las sombras son iguales haya o no cuenta, 2 pistas por ejercicio y
+// la correccion animada solo la primera vez en cada paso. No se usa en competencia ni en el tutorial.
+const VEIL_MODES=['career','practice','free','reto'],VEIL_INTRO=2000;
+var VEIL=veilFresh();
+function veilFresh(){return{on:false,id:'',tok:{},peekT:0,peekLeft:MENTAL_PEEKS,shown:new Set(),good:null,intro:false,peek:false,reveal:false,slow:false,busy:false}}
+
+function veilOn(){return!!(VEIL&&VEIL.on)}
+function veilPref(){return!!(user&&user.mental&&user.mental.hide)}
+function veilWant(){return veilPref()&&gameOn&&VEIL_MODES.includes(gameMode)&&!ONB.on&&!mentalOn()}
+function veilFree(){return gameMode==='free'}
+function veilShown(){const V=VEIL;return!!(V.intro||V.peek||V.reveal||(EX.on&&EX.done))}
+function veilLocked(){return veilOn()&&(VEIL.busy||VEIL.intro)}
+// El mismo ejercicio conserva sus pistas y sus correcciones aunque se reinicie o se apague y encienda la opcion
+function veilId(){return veilFree()?'free':RETO.on?'reto '+RETO.i:EX.cycleNo+' '+EX.idx+' '+(EX.cur?exSig(EX.cur):'')}
+
+function veilSay(text,bad){const m=document.getElementById('mentalMsg');m.textContent=text;m.className=bad?'bad':''}
+
+function veilVis(){
+  if(!veilOn())return;
+  const V=VEIL,b=document.getElementById('veilPeek'),n=veilFree()?'':' · '+V.peekLeft;
+  board.className='shape-'+currentSkin().shape+mentalBoardCls();
+  b.textContent=V.peekLeft>0?'👁 Ver 3 s'+n:'👁 Sin pistas';
+  if(V.peekLeft<=0||V.intro||V.busy||V.peek)b.classList.add('off');else b.classList.remove('off');
+  if(!mentalHidden())mentalHover([]);
+  refreshValue();
+}
+
+// Al cargar un ejercicio (fresh), al pasar al siguiente numero de un reto (sin fresh) o al abrir el abaco libre
+function veilStep(fresh){
+  if(!veilWant()){veilStop();return}
+  const V=VEIL,start=fresh||!V.on,id=veilId();
+  V.on=true;V.tok={};clearTimeout(V.peekT);
+  V.intro=V.reveal=V.slow=V.busy=false;
+  if(id!==V.id){V.id=id;V.shown=new Set();V.peekLeft=veilFree()?Infinity:MENTAL_PEEKS}
+  if(start)V.peek=false;
+  else if(V.peek)V.peekT=setTimeout(veilPeekEnd,MENTAL_PEEK);
+  document.getElementById('game').classList.add('veil');
+  if(veilFree()){
+    document.getElementById('side').classList.add('on');
+    document.getElementById('exProgress').textContent='Ábaco mental';
+    document.getElementById('exercise').className='';
+  }
+  cols.forEach((k,c)=>{k.el.classList.remove('mbad','mgood');renderCol(c)});
+  mentalGhosts();
+  V.good=mentalSnap();
+  if(start){veilIntro();scaleSoroban()}
+  else{veilVis();veilSay('✔ Bien. Sigue con '+(EX.cur.op==='+'?'+ ':MINUS+' ')+EX.cur.b+'.')}
+}
+
+// Se ve el soroban como empieza y despues se esconden las cuentas. El tiempo cuenta desde que no lo tapa nada (el aviso
+// grande del centro o el tutorial de la formula).
+function veilIntro(){
+  const V=VEIL,tok=V.tok={};
+  let since=Date.now();
+  V.intro=true;veilVis();
+  veilSay('👀 El soroban empieza en '+String(getValue()).padStart(COLS,'0')+'. Ahora se esconden las cuentas…');
+  const step=()=>{
+    if(VEIL!==V||!V.on||V.tok!==tok)return;
+    if(TUT.open||document.getElementById('bigMsg').className==='show')since=Date.now();
+    if(Date.now()-since<VEIL_INTRO){setTimeout(step,150);return}
+    V.intro=false;veilVis();
+    veilSay(veilFree()?'Las cuentas no se ven: imagínalas y muévelas.':'Imagina las cuentas y haz la operación.');
+  };
+  step();
+}
+
+function veilStop(){
+  if(!veilOn())return;
+  const V=VEIL;
+  V.on=V.intro=V.peek=V.reveal=V.slow=V.busy=false;V.tok={};
+  clearTimeout(V.peekT);
+  document.getElementById('game').classList.remove('veil');
+  board.className='shape-'+currentSkin().shape;
+  cols.forEach((k,c)=>{k.el.classList.remove('mbad','mgood');renderCol(c)});
+  mentalHover([]);veilSay('');refreshValue();
+  if(veilFree())document.getElementById('side').classList.remove('on');
+  if(gameOn)scaleSoroban();
+}
+function veilLeave(){veilStop();VEIL=veilFresh()}
+
+// Movimiento revisado por checkExercise. true: ya quedo atendido aqui
+function veilCheck(){
+  if(!EX.on||!EX.cur||EX.done)return false;
+  if(getValue()===EX.cur.result){veilSay('🎉 ¡Correcto! Así se ve en el soroban.');return false}
+  if(VEIL.busy)return true;
+  if(isAllowed())VEIL.good=mentalSnap();else veilWrong(null);
+  return true;
+}
+
+function veilMiss(s){
+  if(EX.on&&EX.cur&&!EX.done){veilWrong({col:s.col,miss:true});return}
+  sfx.miss();veilSay('✖ Ahí no hay ninguna cuenta. Inténtalo otra vez.',true);
+}
+
+async function veilWrong(miss){
+  const V=VEIL,tok=V.tok={},alive=()=>VEIL===V&&V.on&&V.tok===tok,phase=RETO.on?RETO.s:0,T={from:EX.cur.a,b:EX.cur.b,op:EX.cur.op};
+  EX.hadError=true;
+  sfx.miss();
+  if(V.shown.has(phase)){
+    if(!miss)mentalRestore(V.good);
+    veilSay(miss?'✖ Ahí no hay ninguna cuenta. Inténtalo otra vez.':'✖ Ese movimiento no va: se deshizo. Inténtalo otra vez.',true);
+    return;
+  }
+  V.shown.add(phase);
+  V.busy=true;clearTimeout(V.peekT);V.peek=false;
+  EX.bad=true;renderCard();
+  if(!await mentalCorrect(V,T,miss,alive,veilSay,veilVis))return;
+  veilSay('Ahora tú: otra vez '+mentalTermLabel(T)+'.');
+  await mentalWait(1600);if(!alive())return;
+  V.reveal=false;veilVis();
+  await mentalWait(400);if(!alive())return;
+  V.slow=false;V.busy=false;EX.bad=false;
+  setValue(T.from);V.good=mentalSnap();
+  renderCard();
+}
+
+function veilPeek(){
+  const V=VEIL;
+  if(!veilOn()||veilLocked()||V.peek||V.peekLeft<=0||!mentalHidden())return;
+  V.peek=true;V.peekLeft--;
+  sfx.flip();veilVis();
+  clearTimeout(V.peekT);
+  V.peekT=setTimeout(veilPeekEnd,MENTAL_PEEK);
+}
+function veilPeekEnd(){VEIL.peek=false;veilVis()}
+
+// ----- Opcion: barra del juego, Practica libre y Configuracion -----
+function renderVeilUI(){
+  const v=veilPref(),b=document.getElementById('veilBtn');
+  b.title='Ábaco mental: '+(v?'encendido (toca para ver las cuentas)':'apagado (toca para esconder las cuentas)');
+  b.className='tb-btn'+(v?' on':'');
+  segOn('veilP1',v);segOn('veilP0',!v);segOn('veilS1',v);segOn('veilS0',!v);
+}
+
+function setVeil(v){
+  if(!user)return;
+  if(veilPref()!==!!v){
+    user.mental.hide=v?1:0;saveStore();
+    // En un ejercicio a medias se empieza otra vez ese ejercicio; en el abaco libre se conserva el numero
+    if(gameOn&&!ONB.on&&VEIL_MODES.includes(gameMode)){
+      if(veilFree()||!EX.cur||EX.done)veilStep(true);else restartExercise();
+    }
+  }
+  renderVeilUI();
+}
 // ---------- Inicio ----------
 function on(id,ev,fn){document.getElementById(id).addEventListener(ev,fn)}
 
@@ -5363,6 +5551,10 @@ on('mentalKeyBtn','click',onMentalKeyBtn);
 on('mentalKeyOk','click',onMentalKeyOk);
 on('mentalKeyNo','click',closeMentalKey);
 buildMentalOptions();
+// Abaco mental: la misma opcion en la barra del juego, en Practica libre y en Configuracion
+on('veilBtn','click',()=>setVeil(!veilPref()));
+on('veilPeek','click',veilPeek);
+for(const k of['P','S']){on('veil'+k+'1','click',()=>setVeil(true));on('veil'+k+'0','click',()=>setVeil(false))}
 on('retoBack','click',()=>showScreen('practiceScreen'));
 on('retoGo','click',onRetoGo);
 on('retoCopy','click',onRetoCopy);
